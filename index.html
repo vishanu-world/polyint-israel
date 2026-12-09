@@ -1,0 +1,388 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLYINT Israel</title>
+<meta name="claude:search" content="POLYINT, evidence-based political intelligence on Israel from the official Knesset records: parties and every MK, cohorts and how parties vote together, scored forecasts for bills and votes, and the news sources and sourced claims behind it. A clean research site in white and deep teal with Hebrew and English.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="POLYINT: evidence-based political intelligence on Israel. Every MK, every vote, scored forecasts and sourced claims, from the official record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Serif+Hebrew:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a central-bank style bulletin on parliament, exact and calm
+   IDEA the parliamentary record as an instrument: thin rules, the POLYINT line logo, measured findings
+   PICTURE coalition vs opposition by what each vote decides; on each division its own working view
+   COLOUR white, ink, deep teal #0b5d63 (coalition, lead), plum #8a3b72 (opposition), rule grey
+   TYPE Libre Caslon Text (display) + Inter, Noto Hebrew for Hebrew names
+   LAYOUT thin header with logo and divisions; finding + figures across the top, picture full width beneath; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5a6470,#97a3a8);--rule:light-dark(#e1e5e8,#243035);--soft:light-dark(#f3f6f6,#132024);--teal:light-dark(#0b5d63,#4fb3a9);--teal2:light-dark(#dcecec,#173a3c);--plum:light-dark(#8a3b72,#d07ab5);--plum2:light-dark(#f4e6ef,#3a1f33);--warn:light-dark(#9a5b00,#e6a849)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Hebrew",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text","Noto Serif Hebrew",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:8px}h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}a{color:var(--teal)}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--rule);padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.brand{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.logo{width:170px;height:auto;display:block}.logo path,.logo circle{stroke-width:1.6px;vector-effect:non-scaling-stroke}.logo .dot{fill:currentColor;stroke:none}
+.brand span{font-size:12px;color:var(--mute);margin-top:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto;font-size:14px;font-weight:500}
+nav a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav a[aria-current=page]{border-color:var(--teal);color:var(--teal)}
+.eyebrow{font-size:14px;color:var(--teal);font-weight:600;margin-bottom:6px}
+.lede{color:var(--mute);font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:26px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.kpi b{display:block;font:700 clamp(26px,3vw,34px)/1.05 "Libre Caslon Text",Georgia,serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;background:var(--bg)}
+a.card{color:var(--ink);text-decoration:none;display:block}
+a.card:hover{border-color:var(--teal)}
+.card .go{color:var(--teal);font-weight:600;font-size:14px}
+.card b.big{display:block;font:700 28px/1.1 "Libre Caslon Text",Georgia,serif;margin:6px 0}
+.alt{background:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.note{font-size:14px;color:var(--mute)}
+.warn{border-left:3px solid var(--warn);padding:8px 12px;background:color-mix(in srgb,var(--warn) 10%,var(--bg));font-size:15px;margin:10px 0 14px}
+.key{display:flex;gap:18px;font-size:14px;margin:4px 0 8px;flex-wrap:wrap}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.db{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:6px 16px;align-items:center;font-size:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.track{position:relative;height:30px}
+.track::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--rule)}
+.track s{position:absolute;top:14px;height:2px;background:var(--mute);text-decoration:none}
+.dot{position:absolute;top:7px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--bg)}
+.dot.c{background:var(--teal)}.dot.o{background:var(--plum)}
+.dot b{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:16px;font-size:13px;color:var(--mute)}.axis div{display:flex;justify-content:space-between}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;color:var(--mute);text-align:left;font-size:13px;border-bottom:1px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.he{direction:rtl;text-align:right;unicode-bidi:plaintext}
+.pbar{display:inline-block;width:64px;height:7px;background:var(--rule);vertical-align:middle;margin-right:8px;border-radius:2px;position:relative}
+.pbar i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
+input,select,button{font:16px Inter,"Noto Sans Hebrew",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:5px;padding:8px 10px}
+button{cursor:pointer;background:var(--teal);color:var(--bg);border-color:var(--teal)}button.ghost{background:transparent;color:var(--teal)}
+input[type=search]{min-width:min(100%,22em)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:5px 10px;border-radius:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--teal2);border-color:var(--teal);color:var(--ink)}
+.chip.o[aria-pressed=true]{background:var(--plum2);border-color:var(--plum)}
+.hb{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.bar{height:14px;background:var(--rule);position:relative;border-radius:2px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:2px}.bar.o i{background:var(--plum)}
+.seat{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}.seat i{width:12px;height:12px;border-radius:50%;background:var(--teal)}.seat i.o{background:var(--plum)}
+.heat{display:grid;gap:2px;font-size:12px}
+.heat div{padding:4px 2px;text-align:center;border-radius:2px;font-variant-numeric:tabular-nums}
+.heat .lab{background:none;text-align:right;padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat .col{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;height:9em;white-space:nowrap;overflow:hidden;background:none}
+.law{border-bottom:1px solid var(--rule);padding:10px 0}
+.law .fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:4px 14px;margin-top:6px;font-size:13px}
+.law .fs span{display:flex;justify-content:space-between;gap:6px}
+.claim{border-left:3px solid var(--teal);padding:6px 0 6px 12px;margin:10px 0}.claim q{display:block;quotes:none}
+.meta{font-size:13px;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--teal2);margin-right:6px}
+.ev{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:22px}
+.list{max-height:560px;overflow:auto;border:1px solid var(--rule);border-radius:5px}
+.ent{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:9px 12px;font-size:15px}
+.ent:hover,.ent[aria-current=true]{background:var(--teal2)}.ent small{display:block;color:var(--mute);font-size:12px}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.top,.grid2,.ev{grid-template-columns:minmax(0,1fr)}.list{max-height:300px}nav{margin-left:0}}
+@media(max-width:600px){.db,.axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}.hb{grid-template-columns:minmax(0,1fr) 4em}.hb .bar{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}.logo{width:140px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<header><div class="wrap">
+  <a class="brand" href="#overview" aria-label="POLYINT home"><svg class="logo" viewBox="0 0 848 207" role="img" aria-label="POLYINT" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><title>POLYINT</title>
+    <path d="M33 103H812"/><circle cx="33" cy="103" r="6" class="dot"/><circle cx="812" cy="103" r="6" class="dot"/>
+    <path d="M100 63V141M100 63H131A21 21 0 0 1 131 105H100"/><circle cx="243" cy="103" r="58"/><path d="M243 18V188"/><circle cx="243" cy="103" r="9" class="dot"/>
+    <path d="M338 63V141H384M428 63L470 106L512 63M470 106V141M562 63V141M612 141V63L670 141V63M706 63H772M739 63V141"/></svg><span>evidence-based political intelligence · Israel</span></a>
+  <nav aria-label="Divisions"><a href="#overview">Overview</a><a href="#pol">POL INT</a><a href="#poll">POLL INT</a><a href="#forecasts">Forecasts</a><a href="#news">NEWS INT</a><a href="#method">Method</a></nav>
+</div></header>
+<main id="main"><section class="band"><div class="wrap"><p class="note">Loading the record…</p></div></section></main>
+<footer class="band"><div class="wrap" id="foot">POLYINT · Israel · data from the Knesset's official open-data service</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=n=>Number(n??0).toLocaleString("en-US");
+const pct=(x,d=0)=>x==null||isNaN(x)?"—":(100*x).toFixed(d)+"%";
+const per1k=(b,v)=>v?(1000*b/v).toFixed(1):"—";
+const ord=k=>k+(["th","st","nd","rd"][((k%100-20)%10+10)%10>3||[11,12,13].includes(k%100)?0:k%10]||"th");
+const TYPES={private:"Private member's bill",gov:"Government bill",committee:"Committee bill"};
+const STAGES=["Tabled","Passed preliminary reading","Passed first reading","Passed second reading"];
+const VT={preliminary_reading:"Preliminary reading",first_reading:"First reading",second_reading:"Second reading (clauses)",third_reading:"Third reading (final)",reservation:"Reservations (amendments)",no_confidence:"No-confidence motion",agenda_motion:"Motion for the agenda",committee_proposal:"Committee proposal",government_statement:"Government statement",continuity:"Continuity of a bill",back_or_remove:"Return or removal",other:"Other votes"};
+const BT={gov:"government bill",private:"private bill",committee:"committee bill",not_bill:""};
+const LANG={he:"Hebrew",en:"English",ru:"Russian",ar:"Arabic",fr:"French",other:"other"};
+const KIND={media:"News media",ngo:"NGOs",think_tank:"Think tanks",international_org:"International bodies",dataset:"Datasets",party:"Parties",local_government:"Local government",reference:"Reference",archive:"Archives",government:"Government",statistics:"Statistics",parliament:"Parliament",judiciary:"Courts",regulator:"Regulators",academic:"Academic",head_of_state:"Head of state",oversight:"Oversight",central_bank:"Central bank",election_authority:"Elections",military:"Military",media_watchdog:"Media watchdog",security:"Security",registry:"Registries"};
+const D={};
+const load=(f)=>fetch("data/"+f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const missing=(what)=>`<div class="warn">${esc(what)} arrives with the next data export from the research cluster.</div>`;
+const side=s=>s>0.5?"coalition":"opposition";
+
+/* ---------------------------------------------------------------- shared pictures */
+function dumbbell(K,kn){
+  const C={};(K.coalition_k25||[]).forEach(r=>{(C[r.vt+":"+r.bt]??={})[r.side]=r});
+  const order=["preliminary_reading:private","first_reading:gov","reservation:gov","second_reading:gov","third_reading:gov","first_reading:private","third_reading:private","no_confidence:not_bill","agenda_motion:not_bill"];
+  const rows=order.filter(k=>C[k]?.coalition&&C[k]?.opposition).map(k=>{
+    const c=C[k].coalition.for/C[k].coalition.n,o=C[k].opposition.for/C[k].opposition.n,[vt,bt]=k.split(":"),lo=Math.min(c,o),hi=Math.max(c,o);
+    return `<div class="db"><span>${esc(VT[vt])}${BT[bt]?", "+esc(BT[bt]):""}<span class="meta"> · ${nf(C[k].coalition.n+C[k].opposition.n)} MK votes</span></span><div class="track"><s style="left:${100*lo}%;width:${100*(hi-lo)}%"></s><span class="dot c" style="left:${100*c}%"><b>${pct(c)}</b></span><span class="dot o" style="left:${100*o}%"><b>${pct(o)}</b></span></div></div>`}).join("");
+  return `<div class="key"><span><i style="background:var(--teal)"></i>Coalition</span><span><i style="background:var(--plum)"></i>Opposition</span><span class="note">share of MKs voting for · ${ord(kn)} Knesset</span></div><div class="axis"><span></span><div><span>0% for</span><span>50%</span><span>100% for</span></div></div>${rows}`;
+}
+const scoreRows=(rows,cols)=>`<table><thead><tr>${cols.map(([h,n])=>`<th${n?' class="n"':""}>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+
+/* ---------------------------------------------------------------- overview */
+function overview(){
+  const K=D.k, VB=K.vote_backtest, best=VB&&VB.scores[VB.scores.length-1], base=VB&&VB.scores[0], BF=K.bill_forecast;
+  const bsc=Object.fromEntries(BF.scores.map(s=>[s.model,s])), bb=bsc["bill type + stage reached"];
+  const kn=K.knesset_shown||25, H=K.headline;
+  const sitting=(K.faction_list||[]).filter(f=>f.knesset===BF.sitting&&f.mk_votes>=50);
+  const lastP=K.mk_profiles&&K.mk_profiles.length?Math.max(...K.mk_profiles.map(m=>m.knesset)):null;
+  return `<section class="band"><div class="wrap">
+    <div class="top"><div><p class="eyebrow">Israel · the Knesset, read from its own records</p>
+      <h1>${best?`Knesset votes called right ${pct(best.accuracy)} of the time, before they were cast`:"The Knesset, read from its own records"}</h1>
+      <p class="lede">${best?`Tested on ${nf(VB.test_votes)} MK votes from ${esc(VB.test)} that the model never saw, using only what was known before each vote. The simple baseline gets ${pct(base.accuracy)}.`:""} Every MK, every party, every recorded vote since the 16th Knesset, from the Knesset's own open data.</p></div>
+      <div class="kpis">
+        <div class="kpi"><b>${nf(H.mk_votes)}</b><span>individual MK votes</span></div>
+        <div class="kpi"><b>${nf(H.plenum_votes)}</b><span>plenum votes</span></div>
+        <div class="kpi"><b>${nf(H.bills)}</b><span>bills</span></div>
+        <div class="kpi"><b>${bb?bb.auc.toFixed(2):"—"}</b><span>AUC forecasting which bills become law</span></div>
+      </div></div>
+    <h3>Two votes on the same bill, opposite meanings</h3>
+    <p class="note">The coalition votes for its bills and against nearly every reservation the opposition files. Reading each vote by what it decides is what makes the forecasts work.</p>
+    ${dumbbell(K,kn)}
+  </div></section>
+  <section class="band alt"><div class="wrap"><div class="grid3">
+    <a class="card" href="#pol"><p class="eyebrow">01 · Political intelligence</p><h3>POL INT</h3><b class="big">${nf(lastP?K.mk_profiles.filter(m=>m.knesset===lastP).length:H.mks_who_voted)}</b><p class="note">${lastP?`MKs of the ${ord(lastP)} Knesset with their full voting record`:"MKs with a recorded vote"}; parties, latest laws.</p><span class="go">Open POL INT →</span></a>
+    <a class="card" href="#poll"><p class="eyebrow">02 · Group intelligence</p><h3>POLL INT</h3><b class="big">${K.faction_agreement?nf(K.faction_agreement.length):"—"}</b><p class="note">${K.faction_agreement?"party pairs measured on how often they vote together":"cohorts of MKs and who votes with whom"}; build your own cohort.</p><span class="go">Open POLL INT →</span></a>
+    <a class="card" href="#forecasts"><p class="eyebrow">03 · Forecasts</p><h3>Forecasts</h3><b class="big">${nf(BF.open_bills)}</b><p class="note">open bills of the ${ord(BF.sitting)} Knesset with a scored chance of becoming law.</p><span class="go">Open forecasts →</span></a>
+    <a class="card" href="#news"><p class="eyebrow">04 · News intelligence</p><h3>NEWS INT</h3><b class="big">${D.s?nf(D.s.length):"—"}</b><p class="note">sources in the catalogue, in Hebrew, English, Arabic and Russian; a pilot of claims tied to their exact sentence.</p><span class="go">Open NEWS INT →</span></a>
+  </div>
+  ${sitting.length?`<p class="note" style="margin-top:16px">${ord(BF.sitting)} Knesset: ${sitting.filter(f=>f.coalition_share>0.5).length} coalition and ${sitting.filter(f=>f.coalition_share<=0.5).length} opposition factions in the record so far.</p>`:""}
+  </div></section>`;
+}
+
+/* ---------------------------------------------------------------- POL INT */
+function pol(){
+  const K=D.k, BF=K.bill_forecast, P=K.mk_profiles;
+  if(!P){return `<section class="band"><div class="wrap"><p class="eyebrow">01 · Political intelligence</p><h1>Parties and MKs</h1>${missing("The full MK directory")}
+    <h3>Party discipline, ${ord(K.knesset_shown||25)} Knesset</h3><p class="note">Votes against the majority of the MK's own faction, per 1,000 MK votes.</p>${facBars(K.factions_k25)}</div></section>`;}
+  const ks=[...new Set(P.map(m=>m.knesset))].sort((a,b)=>b-a);
+  return `<section class="band"><div class="wrap">
+    <p class="eyebrow">01 · Political intelligence</p><h1 id="pol-h">Parties and MKs</h1>
+    <p class="lede">Every MK's recorded voting, per Knesset: how often they voted for, how often they broke with their own party, and how much of their time was in the coalition.</p>
+    <div class="ctrl"><select id="pol-k" aria-label="Knesset">${ks.map(k=>`<option value="${k}">${ord(k)} Knesset</option>`).join("")}</select>${ks[0]<BF.sitting?`<span class="note">The ${ord(BF.sitting)} Knesset's MKs appear once each has 50 recorded votes.</span>`:""}</div>
+    <div id="pol-parties"></div>
+  </div></section>
+  <section class="band alt"><div class="wrap grid2">
+    <div><h2>MK directory</h2><div class="ctrl"><input type="search" id="pol-q" placeholder="Search MKs or parties" dir="auto"><select id="pol-f" aria-label="Party"></select></div><div class="scroll" id="pol-table"></div></div>
+    <div id="pol-mk" style="align-self:start;position:sticky;top:110px"><h2>An MK's record</h2><p class="note">Choose an MK in the directory to see their record across Knessets.</p></div>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Latest laws, and how each party voted</h2><p class="note">Third readings (the final vote), newest first. Share of each party's MKs voting for.</p><div id="pol-laws"></div></div></section>`;
+}
+function facBars(F){
+  if(!F||!F.length)return "";
+  const f=F.map(x=>({...x,r:1000*x.breaks/x.mk_votes})).sort((a,b)=>b.r-a.r),m=Math.max(...f.map(x=>x.r),1e-9);
+  return f.map(x=>`<div class="hb"><span class="he">${esc(x.name)}</span><div class="bar"><i style="width:${(100*x.r/m).toFixed(1)}%"></i></div><span class="n" style="text-align:right">${x.r.toFixed(1)}</span></div>`).join("");
+}
+function polBind(){
+  const K=D.k,P=K.mk_profiles; if(!P)return;
+  const facName=Object.fromEntries((K.faction_list||[]).map(f=>[f.id,f]));
+  const draw=()=>{
+    const k=+$("#pol-k").value, ms=P.filter(m=>m.knesset===k);
+    $("#pol-h").textContent=`Parties and MKs of the ${ord(k)} Knesset`;
+    const fl=(K.faction_list||[]).filter(f=>f.knesset===k&&f.mk_votes>=1000).sort((a,b)=>b.coalition_share-a.coalition_share||b.mks-a.mks);
+    $("#pol-parties").innerHTML=fl.length?`<div class="key"><span><i style="background:var(--teal)"></i>Coalition</span><span><i style="background:var(--plum)"></i>Opposition</span><span class="note">one dot per MK with a recorded vote; side = where the party's votes were mostly cast</span></div>`+
+      fl.map(f=>`<div class="hb" style="grid-template-columns:minmax(0,16em) minmax(0,1fr) 7.5em"><span class="he">${esc(f.name)}</span><div class="seat">${Array.from({length:f.mks},()=>`<i class="${f.coalition_share>0.5?"":"o"}"></i>`).join("")}</div><span class="note" style="text-align:right;white-space:nowrap">${pct(f.coalition_share)} coalition</span></div>`).join(""):"";
+    const fs=[...new Set(ms.map(m=>m.faction))].sort();
+    const cur=$("#pol-f").value; $("#pol-f").innerHTML=`<option value="">All parties</option>`+fs.map(f=>`<option${f===cur?" selected":""}>${esc(f)}</option>`).join("");
+    table();
+  };
+  let shown=25;
+  const table=()=>{
+    const k=+$("#pol-k").value,q=$("#pol-q").value.trim().toLowerCase(),f=$("#pol-f").value;
+    const ms=P.filter(m=>m.knesset===k&&(!f||m.faction===f)&&(!q||m.name.toLowerCase().includes(q)||m.faction.toLowerCase().includes(q))).sort((a,b)=>b.votes-a.votes);
+    $("#pol-table").innerHTML=scoreRows(ms.slice(0,shown).map(m=>`<tr class="click" data-mk="${esc(m.mk)}"><td class="he">${esc(m.name)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(m.breaks,m.votes)}</td></tr>`).join(""),[["MK"],["Party"],["Votes",1],["For",1],["Breaks /1,000",1]])+`<p class="note">${Math.min(shown,ms.length)} of ${ms.length} MKs, most votes first. Breaks: votes against the majority of the MK's own party.</p>`+(shown<ms.length?`<button class="ghost" type="button" id="pol-more">Show more MKs</button>`:"");
+    const more=$("#pol-more");if(more)more.onclick=()=>{shown+=50;table()};
+  };
+  $("#pol-table").addEventListener("click",e=>{const r=e.target.closest("tr[data-mk]");if(r)mk(+r.dataset.mk)});
+  $("#pol-k").onchange=()=>{shown=25;draw()};$("#pol-q").oninput=()=>{shown=25;table()};$("#pol-f").onchange=()=>{shown=25;table()};draw();
+  const L=K.recent_laws, idName=Object.fromEntries((K.faction_list||[]).map(f=>[f.id,f]));
+  $("#pol-laws").innerHTML=L?L.slice(0,20).map(l=>{const y=l.factions.reduce((s,f)=>s+f.for,0),n=l.factions.reduce((s,f)=>s+f.n,0);
+    return `<div class="law"><div class="he" style="font-weight:600">${esc(l.title)}</div><div class="meta">${esc((l.when||"").slice(0,10))} · ${nf(y)} for, ${nf(n-y)} against · ${y>n-y?"passed":"rejected"}</div><div class="fs">${l.factions.sort((a,b)=>b.n-a.n).map(f=>{const F=idName[f.faction];return `<span><span class="he">${esc(F?F.name:"faction "+f.faction)}</span><span><span class="pbar"><i style="width:${(100*f.for/f.n).toFixed(0)}%;background:${F&&F.coalition_share>0.5?"var(--teal)":"var(--plum)"}"></i></span>${pct(f.for/f.n)}</span></span>`}).join("")}</div></div>`}).join(""):missing("Latest laws with each party's vote");
+}
+function mk(id){
+  const P=D.k.mk_profiles.filter(m=>m.mk===id).sort((a,b)=>b.knesset-a.knesset); if(!P.length)return;
+  const tot=P.reduce((s,m)=>s+m.votes,0),br=P.reduce((s,m)=>s+m.breaks,0);
+  $("#pol-mk").innerHTML=`<h2 class="he" style="text-align:left">${esc(P[0].name)}</h2><p class="note">${nf(tot)} recorded votes in ${P.length} Knesset${P.length>1?"s":""}${P[0].gender?" · "+esc(P[0].gender):""} · ${per1k(br,tot)} breaks with own party per 1,000 votes</p>`+
+    scoreRows(P.map(m=>`<tr><td>${ord(m.knesset)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(m.breaks,m.votes)}</td><td class="n">${pct(m.coalition_share)}</td></tr>`).join(""),[["Knesset"],["Party"],["Votes",1],["For",1],["Breaks /1,000",1],["In coalition",1]])+
+    `<p class="note">"In coalition": share of the MK's votes cast while their party held a ministry. Dates of record: ${esc(P[P.length-1].first_day)} to ${esc(P[0].last_day)}.</p>`;
+  $("#pol-mk").scrollIntoView({block:"nearest"});
+}
+
+/* ---------------------------------------------------------------- POLL INT */
+function poll(){
+  const K=D.k;
+  if(!K.mk_profiles||!K.faction_agreement)return `<section class="band"><div class="wrap"><p class="eyebrow">02 · Group intelligence</p><h1>Cohorts and who votes with whom</h1>${missing("Cohorts and party agreement")}
+    <h3>Coalition and opposition</h3>${dumbbell(K,K.knesset_shown||25)}</div></section>`;
+  const ks=[...new Set(K.faction_agreement.map(a=>a.knesset))].sort((a,b)=>b-a);
+  return `<section class="band"><div class="wrap">
+    <p class="eyebrow">02 · Group intelligence</p><h1>Build a cohort of MKs</h1>
+    <p class="lede">Pick a Knesset and any mix of parties, sides${K.gender_known?" or gender":""}. The cohort's record is compared with the whole Knesset.</p>
+    <div class="ctrl"><select id="pl-k" aria-label="Knesset">${ks.map(k=>`<option value="${k}">${ord(k)} Knesset</option>`).join("")}</select>
+      <select id="pl-side" aria-label="Side"><option value="">Both sides</option><option value="coalition">Coalition</option><option value="opposition">Opposition</option></select>
+      ${K.gender_known?`<select id="pl-g" aria-label="Gender"><option value="">Any gender</option></select>`:""}
+      <button class="ghost" id="pl-clear" type="button">Clear parties</button></div>
+    <div class="chips" id="pl-chips"></div>
+    <div class="grid2" style="margin-top:18px"><div id="pl-out"></div><div id="pl-types"></div></div>
+  </div></section>
+  <section class="band alt"><div class="wrap"><h2 id="pl-mh">Who votes with whom</h2><p class="note">Share of votes in which the majorities of two parties voted the same way (both for, or both against). Parties with fewer than 30 shared votes are left out.</p><div class="scroll" id="pl-matrix"></div></div></section>`;
+}
+function pollBind(){
+  const K=D.k; if(!K.mk_profiles||!K.faction_agreement)return;
+  const FL=K.faction_list||[], byId=Object.fromEntries(FL.map(f=>[f.id,f]));
+  let chosen=new Set();
+  const chips=()=>{const k=+$("#pl-k").value;
+    $("#pl-chips").innerHTML=FL.filter(f=>f.knesset===k&&f.mk_votes>=1000).sort((a,b)=>b.mks-a.mks).map(f=>`<button type="button" class="chip ${f.coalition_share>0.5?"":"o"}" data-f="${f.id}" aria-pressed="${chosen.has(f.id)}"><span class="he">${esc(f.name)}</span> · ${f.mks}</button>`).join("");
+    if(K.gender_known){const gs=[...new Set(K.mk_profiles.filter(m=>m.knesset===k).map(m=>m.gender).filter(Boolean))];const g=$("#pl-g"),cur=g.value;g.innerHTML=`<option value="">Any gender</option>`+gs.map(x=>`<option${x===cur?" selected":""}>${esc(x)}</option>`).join("")}};
+  const out=()=>{
+    const k=+$("#pl-k").value, sd=$("#pl-side").value, g=K.gender_known?$("#pl-g").value:"";
+    const all=K.mk_profiles.filter(m=>m.knesset===k);
+    const coh=all.filter(m=>(!chosen.size||chosen.has(m.faction_id))&&(!sd||side(m.coalition_share)===sd)&&(!g||m.gender===g));
+    const agg=ms=>{const v=ms.reduce((s,m)=>s+m.votes,0);return {n:ms.length,v,f:ms.reduce((s,m)=>s+m.for,0)/(v||1),b:ms.reduce((s,m)=>s+m.breaks,0),c:ms.reduce((s,m)=>s+m.coalition_share*m.votes,0)/(v||1)}};
+    const a=agg(coh),w=agg(all);
+    $("#pl-out").innerHTML=`<h3>${chosen.size||sd||g?"Your cohort":"The whole Knesset"}</h3>`+scoreRows([["MKs",nf(a.n),nf(w.n)],["Recorded votes",nf(a.v),nf(w.v)],["Voted for",pct(a.f,1),pct(w.f,1)],["Breaks with own party /1,000",per1k(a.b,a.v),per1k(w.b,w.v)],["Votes cast in the coalition",pct(a.c),pct(w.c)]].map(r=>`<tr><td>${r[0]}</td><td class="n"><b>${r[1]}</b></td><td class="n">${r[2]}</td></tr>`).join(""),[["Measure"],["Cohort",1],["All",1]])+
+      `<p class="note">${coh.length?`Members: ${coh.slice(0,12).map(m=>esc(m.name)).join(" · ")}${coh.length>12?` and ${coh.length-12} more`:""}`:"No MK matches."}</p>`;
+    const T=(K.faction_vote_types||[]).filter(t=>t.knesset===k&&(!chosen.size||chosen.has(t.faction))&&(!sd||side((byId[t.faction]||{}).coalition_share||0)===sd));
+    const by={};T.forEach(t=>{const x=by[t.vtype]??={n:0,f:0};x.n+=t.n;x.f+=t.for});
+    const order=["third_reading","first_reading","preliminary_reading","second_reading","reservation","no_confidence","agenda_motion"];
+    $("#pl-types").innerHTML=`<h3>How the cohort's parties vote, by what is decided</h3>`+(Object.keys(by).length?order.filter(t=>by[t]).map(t=>`<div class="hb"><span>${esc(VT[t])}</span><div class="bar"><i style="width:${(100*by[t].f/by[t].n).toFixed(1)}%"></i></div><span style="text-align:right">${pct(by[t].f/by[t].n)}</span></div>`).join("")+`<p class="note">Share for, all MK votes of the chosen parties${g?" (gender is not broken down here)":""}.</p>`:`<p class="note">No party votes for this choice.</p>`);
+  };
+  const matrix=()=>{
+    const k=+$("#pl-k").value, A=K.faction_agreement.filter(a=>a.knesset===k);
+    const ids=[...new Set(A.flatMap(a=>[a.a,a.b]))].filter(i=>byId[i]).sort((x,y)=>(byId[y].coalition_share-byId[x].coalition_share)||(byId[y].mks-byId[x].mks));
+    const m={};A.forEach(a=>{m[a.a+"-"+a.b]=m[a.b+"-"+a.a]=a.agree/a.n});
+    $("#pl-mh").textContent=`Who votes with whom, ${ord(k)} Knesset`;
+    if(!ids.length){$("#pl-matrix").innerHTML='<p class="note">Not enough shared votes.</p>';return}
+    const cell=v=>v==null?`<div style="background:var(--soft)"></div>`:`<div title="${pct(v)}" style="background:color-mix(in srgb,var(--teal) ${Math.round(100*v)}%,var(--bg));color:${v>0.55?"var(--bg)":"var(--ink)"}">${Math.round(100*v)}</div>`;
+    $("#pl-matrix").innerHTML=`<div class="heat" style="grid-template-columns:minmax(8em,14em) repeat(${ids.length},minmax(28px,1fr));min-width:${200+ids.length*30}px"><div class="lab"></div>${ids.map(i=>`<div class="col he" title="${esc(byId[i].name)}">${esc(byId[i].name)}</div>`).join("")}`+
+      ids.map(i=>`<div class="lab he" title="${esc(byId[i].name)}" style="color:${byId[i].coalition_share>0.5?"var(--teal)":"var(--plum)"}">${esc(byId[i].name)}</div>`+ids.map(j=>i===j?`<div style="background:var(--rule)"></div>`:cell(m[i+"-"+j])).join("")).join("")+`</div><p class="note">Numbers are percent. Party names in teal were mostly in the coalition, plum mostly in opposition.</p>`;
+  };
+  const all=()=>{chips();out();matrix()};
+  $("#pl-chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=+b.dataset.f;chosen.has(f)?chosen.delete(f):chosen.add(f);b.setAttribute("aria-pressed",chosen.has(f));out()});
+  $("#pl-k").onchange=()=>{chosen=new Set();all()};$("#pl-side").onchange=out;if(K.gender_known)$("#pl-g").onchange=out;$("#pl-clear").onclick=()=>{chosen=new Set();chips();out()};
+  all();
+}
+
+/* ---------------------------------------------------------------- forecasts */
+function forecasts(){
+  const K=D.k,BF=K.bill_forecast,VB=K.vote_backtest,sc=Object.fromEntries(BF.scores.map(s=>[s.model,s]));
+  const best=sc["bill type + stage reached"],base=sc["base rate"],ty=sc["bill type only"],date=K.generated_at.slice(0,10);
+  const ps=s=>BF.per_stage_test.find(r=>r.type==="private"&&r.stage===s),p1=ps(1),p2=ps(2);
+  return `<section class="band"><div class="wrap">
+    <p class="eyebrow">03 · Forecasts</p><h1>Forecasts for the ${ord(BF.sitting)} Knesset</h1>
+    <p class="lede">For every open bill, the chance it becomes law; for every vote, how each MK will vote. Each model is tested on a later period than it learned from and shown beside a simple baseline. Forecasts below were made on ${esc(date)} and are scored as the Knesset decides.</p>
+    <div class="grid2">
+      <div><h3>Bills: tested on Knessets ${esc(BF.test_knessets.join(" and "))}</h3><p class="note">Learned from Knessets ${BF.train_knessets[0]}–${BF.train_knessets[1]}: ${nf(BF.test_instances)} forecasts, one per bill per stage it reached, made when it got there. AUC ${best.auc.toFixed(3)} (bill type alone ${ty.auc.toFixed(3)}); Brier ${best.brier.toFixed(3)} vs ${base.brier.toFixed(3)} for the base rate.</p>
+        <div class="scroll">${scoreRows(BF.per_stage_test.filter(r=>r.n>=50).map(r=>`<tr><td>${esc(TYPES[r.type])}, ${esc(STAGES[r.stage].toLowerCase())}</td><td class="n">${nf(r.n)}</td><td class="n">${pct(r.forecast)}</td><td class="n">${pct(r.became_law/r.n)}</td></tr>`).join(""),[["Bill type, stage reached"],["Bills",1],["Forecast",1],["Became law",1]])}</div>
+        ${p1&&p2?`<div class="warn">Weak spot: private bills past a preliminary or first reading. The model said about ${pct(p1.forecast)}; in Knessets ${esc(BF.test_knessets.join(" and "))}, ${pct(p1.became_law/p1.n)} and ${pct(p2.became_law/p2.n)} became law.</div>`:""}</div>
+      <div><h3>MK votes</h3>${VB?`<p class="note">Learned from votes ${esc(VB.train)} (${nf(VB.train_votes)} MK votes), tested on ${esc(VB.test)} (${nf(VB.test_votes)}).</p>
+        <div class="scroll">${scoreRows(VB.scores.map((s,i)=>`<tr${i==VB.scores.length-1?' style="font-weight:600"':""}><td>${esc(s.model)}</td><td class="n">${pct(s.accuracy,1)}</td><td class="n">${s.auc==null?"—":s.auc.toFixed(3)}</td><td class="n">${s.brier.toFixed(3)}</td></tr>`).join(""),[["What the model knows"],["Accuracy",1],["AUC",1],["Brier",1]])}</div>
+        <p class="note">MKs voted against the rest of their party in ${esc(VB.break_share_pct)}% of test votes; knowing how the rest of the party voted (hindsight, not a forecast) explains ${pct(VB.hindsight_faction_accuracy,1)}. The breaks are not yet predictable.</p>`:missing("The MK-vote scorecard")}</div>
+    </div></div></section>
+  <section class="band alt"><div class="wrap"><h2>Open bills, chance of becoming law</h2>
+    <div class="ctrl"><input type="search" id="fc-q" placeholder="Search bill names (Hebrew)" dir="auto"><select id="fc-s" aria-label="Stage"><option value="">All stages</option><option value="2">Passed first reading</option><option value="1">Passed preliminary reading</option><option value="0">Tabled only</option></select></div>
+    <div class="scroll" id="fc-t"></div><p class="note" id="fc-n"></p><button class="ghost" id="fc-more" type="button">Show more bills</button></div></section>`;
+}
+function forecastsBind(){
+  const K=D.k,BF=K.bill_forecast;let shown=15;
+  const draw=()=>{const q=$("#fc-q").value.trim(),st=$("#fc-s").value;
+    const sel=K.forecasts.filter(r=>(!q||r.name.includes(q))&&(st===""||String(r.stage)===st));
+    $("#fc-t").innerHTML=scoreRows(sel.slice(0,shown).map(r=>`<tr><td class="he">${esc(r.name)}</td><td>${esc(TYPES[r.type]||r.type)}</td><td>${esc(STAGES[r.stage])}${r.last_vote_day?'<div class="meta">last vote '+esc(r.last_vote_day)+"</div>":""}</td><td class="n"><span class="pbar"><i style="width:${(100*r.p).toFixed(1)}%"></i></span>${pct(r.p,1)}</td></tr>`).join(""),[["Bill"],["Type"],["Furthest stage"],["Chance",1]]);
+    const rest=BF.open_bills-K.forecasts.length;$("#fc-more").hidden=shown>=sel.length;
+    $("#fc-n").textContent=`Showing ${Math.min(shown,sel.length)} of ${sel.length}. ${BF.open_by_stage["2"]||0} open bills have passed a first reading, ${BF.open_by_stage["1"]||0} a preliminary reading, ${nf(BF.open_by_stage["0"]||0)} are tabled only.`+(rest>0?` ${nf(rest)} more tabled-only private bills, each at the same low chance, are not listed.`:"")};
+  $("#fc-q").oninput=()=>{shown=15;draw()};$("#fc-s").onchange=()=>{shown=15;draw()};$("#fc-more").onclick=()=>{shown+=50;draw()};draw();
+}
+
+/* ---------------------------------------------------------------- NEWS INT */
+function news(){
+  const S=D.s||[];
+  const kinds=Object.entries(S.reduce((a,s)=>(a[s.kind]=(a[s.kind]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
+  return `<section class="band"><div class="wrap">
+    <p class="eyebrow">04 · News intelligence</p><h1>A catalogue of ${nf(S.length)} sources</h1>
+    <p class="lede">The outlets, institutions and organisations Polina may read, chosen to cover the whole spectrum and every audience: Hebrew, Arabic and Russian speakers, Haredi and religious-Zionist communities, Palestinian and international views. A source is collected only after its robots.txt has been checked and it has been approved, and collection stops at any bot challenge.</p>
+    <div class="ctrl"><input type="search" id="nw-q" placeholder="Search sources" dir="auto"><select id="nw-k" aria-label="Kind"><option value="">All kinds</option>${kinds.map(([k,n])=>`<option value="${esc(k)}">${esc(KIND[k]||k)} (${n})</option>`).join("")}</select><select id="nw-l" aria-label="Language"><option value="">All languages</option>${["he","en","ar","ru"].map(l=>`<option value="${l}">${LANG[l]}</option>`).join("")}</select></div>
+    <div class="scroll" id="nw-t"></div></div></section>
+  <section class="band alt"><div class="wrap"><h2>Evidence: who said and did what</h2><div class="warn" id="ev-pilot">Pilot.</div>
+    <div class="ctrl"><input type="search" id="eq" placeholder="Search people, organisations, places or quotes" dir="auto"></div>
+    <div class="ev"><div><div class="list" id="elist"></div><p class="note" id="ecount"></p></div><div id="edetail"></div></div></div></section>`;
+}
+function newsBind(){
+  const S=D.s||[];
+  let shown=30;
+  const draw=()=>{const q=$("#nw-q").value.trim().toLowerCase(),k=$("#nw-k").value,l=$("#nw-l").value;
+    const sel=S.filter(s=>(!k||s.kind===k)&&(!l||(s.languages||[]).includes(l))&&(!q||s.name.toLowerCase().includes(q)||(s.homepage||"").includes(q)));
+    $("#nw-t").innerHTML=scoreRows(sel.slice(0,shown).map(s=>`<tr><td dir="auto">${esc(s.name)}</td><td>${esc(KIND[s.kind]||s.kind)}</td><td>${(s.languages||[]).map(x=>esc(LANG[x]||x)).join(", ")}</td><td>${/^https:\/\//.test(s.homepage||"")?`<a href="${esc(s.homepage)}" rel="noopener">${esc(s.homepage.replace(/^https:\/\/(www\.)?/,"").replace(/\/$/,""))}</a>`:esc(s.homepage)}</td></tr>`).join(""),[["Source"],["Kind"],["Languages"],["Site"]])+`<p class="note">Showing ${Math.min(shown,sel.length)} of ${sel.length} matching (${S.length} in all).</p>`+(shown<sel.length?'<button class="ghost" type="button" id="nw-more">Show more sources</button>':"");
+    const m=$("#nw-more");if(m)m.onclick=()=>{shown+=60;draw()}};
+  $("#nw-q").oninput=()=>{shown=30;draw()};$("#nw-k").onchange=()=>{shown=30;draw()};$("#nw-l").onchange=()=>{shown=30;draw()};draw();
+  if(D.e)evidence(D.e);else $("#elist").innerHTML='<p class="note" style="padding:10px">Evidence is loading…</p>';
+}
+function evidence(G){
+  const CL=Object.fromEntries(G.claims.map(c=>[c.id,c])),E=Object.fromEntries(G.entities.map(e=>[e.id,e]));
+  const latin=s=>/^[\p{Script=Latin}\s.'’-]+$/u.test(s),disp=e=>e.al.find(latin)||e.n;
+  const byNode={};G.connections.forEach(c=>{(byNode[c.f]??=[]).push(c);(byNode[c.t]??=[]).push(c)});
+  const actors=G.entities.filter(e=>e.k==="actor").sort((a,b)=>b.m-a.m);
+  $("#ev-pilot").textContent=`Pilot. ${nf(G.claims.length)} claims about ${nf(actors.length)} actors, extracted automatically from ${G.about.passages} news passages (about 4% of what is collected) and checked by people only in part. Every claim shows its exact source sentence, so it can be verified. Duplicate names across languages are not yet merged.`;
+  const link=u=>/^https:\/\//.test(u)?`<a href="${esc(u)}" rel="noopener">source</a>`:esc(u);
+  const card=c=>`<div class="claim"><q dir="auto">${esc(c.q)}</q><div class="meta">${c.p?'<span class="tag">'+esc(c.p.replace(/_/g," "))+"</span>":""}${esc(c.s)} · ${esc(c.d||"undated")} · ${esc(LANG[c.l]||c.l)} · ${link(c.u)}</div></div>`;
+  let cur=null;
+  const show=id=>{const e=E[id];if(!e)return;cur=id;const cons=(byNode[id]||[]).slice(0,10);
+    $("#edetail").innerHTML=`<h3 dir="auto">${esc(disp(e))}</h3><p class="meta">${esc(e.ty.replace(/_/g," "))} · ${nf(e.m)} mentions in ${nf(e.src)} sources${e.wd?' · <a href="https://www.wikidata.org/wiki/'+esc(e.wd)+'" rel="noopener">Wikidata</a>':""}</p>`+
+      (e.cl.length?e.cl.slice(0,10).map(i=>CL[i]?card(CL[i]):"").join(""):"")+
+      (cons.length?`<h3 style="margin-top:14px">Connections</h3>`+cons.map(c=>{const o=E[c.f===id?c.t:c.f],ev=c.e.map(i=>CL[i]).filter(Boolean)[0];return `<div class="claim" style="border-color:var(--plum)"><b dir="auto">${esc(disp(E[c.f]||{al:[],n:"?"}))}</b> <span class="tag">${esc(c.p.replace(/_/g," "))}</span> <b dir="auto">${esc(o?disp(o):"?")}</b>${ev?`<q dir="auto" style="display:block;margin-top:4px">${esc(ev.q)}</q><div class="meta">${esc(ev.s)} · ${link(ev.u)}</div>`:""}</div>`}).join(""):"");
+    document.querySelectorAll(".ent").forEach(b=>b.setAttribute("aria-current",b.dataset.id===id))};
+  const list=()=>{const q=$("#eq").value.trim().toLowerCase();
+    const ents=(q?G.entities.filter(e=>e.al.some(a=>a.toLowerCase().includes(q))).sort((a,b)=>b.m-a.m):actors).slice(0,80);
+    $("#elist").innerHTML=ents.map(e=>`<button class="ent" type="button" data-id="${esc(e.id)}"><span dir="auto">${esc(disp(e))}</span><small>${esc(e.ty.replace(/_/g," "))} · ${nf(e.m)} mentions · ${e.cl.length} claims</small></button>`).join("")||'<p class="note" style="padding:10px">No actor by that name.</p>';
+    const hits=q?G.claims.filter(c=>c.q.toLowerCase().includes(q)):[];
+    $("#ecount").textContent=q?`${ents.length} actors, ${hits.length} quotes match.`:`${nf(actors.length)} actors; most mentioned first.`;
+    if(q&&!ents.length&&hits.length)$("#edetail").innerHTML=hits.slice(0,12).map(card).join("");
+    else if(ents.length&&(!cur||!ents.some(e=>e.id===cur)))show(ents[0].id);else if(cur)show(cur)};
+  $("#elist").addEventListener("click",ev=>{const b=ev.target.closest(".ent");if(b)show(b.dataset.id)});
+  $("#eq").oninput=list;const nt=actors.find(a=>a.al.includes("Netanyahu"));if(nt)cur=nt.id;list();
+}
+
+/* ---------------------------------------------------------------- method */
+function method(){
+  const K=D.k;
+  return `<section class="band"><div class="wrap"><p class="eyebrow">Method</p><h1>Measured, not asserted</h1><div class="grid2" style="margin-top:16px">
+    <div><h3>Sources</h3><p>Knesset records come from the Knesset's own open-data service: bills, plenum votes, every MK's recorded vote, parties and positions, ${esc(K.headline.last_vote)} the latest vote included. News comes from public sites that allow automated reading; each site's robots.txt is respected and collection stops at any bot challenge.</p>
+      <h3>How forecasts are scored</h3><p>Every model learns from an earlier period and is scored on a later one it never saw, beside a simple baseline. Brier score (lower is better; 0.25 is a coin toss on an even question), accuracy, AUC (0.5 is chance, 1 is perfect ranking).</p>
+      <h3>What a vote means</h3><p>Each plenum vote is classified by what it decides: a reading of a bill, a reservation, a no-confidence motion, a procedural motion. "For" on a reservation is usually the opposition's side; "for" on a final reading the coalition's.</p></div>
+    <div><h3>Limits</h3><p>Bills merged into another count as not passed. A stage passed without a recorded vote is missed. MK-vote figures cover votes for and against; abstentions and absences are left out. A party's side is where most of its MKs' votes were cast, and a party counts as coalition while one of its members holds a ministry. The evidence section is a pilot.</p>
+      <h3>Independence</h3><p>The same analysis is offered to anyone and takes no side. A client never sees a forecast before it is public, and no client changes one.</p>
+      <h3>Built by</h3><p>Polina, the research engine behind POLYINT's Israel coverage, built at the Hebrew University of Jerusalem. Contact: anushka.shreyam@mail.huji.ac.il</p></div>
+  </div></div></section>`;
+}
+
+/* ---------------------------------------------------------------- router */
+const VIEWS={overview:[overview],pol:[pol,polBind],poll:[poll,pollBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],method:[method]};
+function route(){
+  const h=(location.hash||"#overview").slice(1),v=VIEWS[h]?h:"overview";
+  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
+  if(!D.k){return}
+  $("#main").innerHTML=VIEWS[v][0]();if(VIEWS[v][1])VIEWS[v][1]();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+Promise.all([load("knesset.json"),load("sources.json").catch(()=>null)]).then(([k,s])=>{D.k=k;D.s=s;
+  $("#foot").textContent=`POLYINT · Israel · Knesset data exported ${k.generated_at.slice(0,10)} from the Knesset's official open-data service`;route();
+  load("evidence.json").then(e=>{D.e=e;if((location.hash||"")==="#news"&&$("#elist"))evidence(e)}).catch(()=>{});
+}).catch(e=>{$("#main").innerHTML=`<section class="band"><div class="wrap"><p class="note">Could not load the data (${esc(e.message)}). Open this site from a web server, not from a file.</p></div></section>`});
+}
+</script>
