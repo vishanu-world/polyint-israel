@@ -99,6 +99,18 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 .lang svg{width:20px;height:20px;flex:none;color:var(--teal)}
 .lang select{font-size:14px;padding:5px 8px;border-color:var(--rule)}
 :root[dir=rtl] .card .go,:root[dir=rtl] .lede,:root[dir=rtl] p{text-align:start}
+.netgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:12px;align-items:start}
+#nt-g{width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+#nt-g text{font:12px Inter,"Noto Sans Hebrew","Noto Sans Arabic",sans-serif;fill:var(--ink)}#nt-g text.big{font-weight:700;font-size:15px}
+#nt-g .nd{cursor:pointer}#nt-g .nd:hover text,#nt-g .nd:focus text{fill:var(--teal);font-weight:600}
+.srch{position:relative;flex:1 1 22em;max-width:34em}.srch input{width:100%}
+.sugg{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 4px);background:var(--bg);border:1px solid var(--rule);border-radius:6px;max-height:380px;overflow:auto;box-shadow:0 6px 20px rgb(0 0 0/.12)}
+.sugg button{display:block;width:100%;text-align:start;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:8px 12px}
+.sugg button:hover,.sugg button:focus{background:var(--teal2)}.sugg small{display:block;color:var(--mute);font-size:12px}
+.chip .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
+.tie{border-inline-start:3px solid var(--rule);padding-block:5px;padding-inline:10px 0;margin:6px 0}.tie q{display:block;quotes:none;margin-top:3px;font-size:14px}
+.tie.k-member{border-color:var(--teal)}.tie.k-votes_like{border-color:var(--ink)}.tie.k-reported{border-color:var(--warn)}
+@media(max-width:860px){.netgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <header><div class="wrap">
@@ -106,7 +118,7 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
     <path d="M33 103H812"/><circle cx="33" cy="103" r="6" class="dot"/><circle cx="812" cy="103" r="6" class="dot"/>
     <path d="M100 63V141M100 63H131A21 21 0 0 1 131 105H100"/><circle cx="243" cy="103" r="58"/><path d="M243 18V188"/><circle cx="243" cy="103" r="9" class="dot"/>
     <path d="M338 63V141H384M428 63L470 106L512 63M470 106V141M562 63V141M612 141V63L670 141V63M706 63H772M739 63V141"/></svg><span id="tagline">evidence-based political intelligence · Israel</span></a>
-  <nav aria-label="Divisions"><a href="#overview" data-t="nav_overview">Overview</a><a href="#pol" data-t="nav_pol">POL INT</a><a href="#poll" data-t="nav_poll">POLL INT</a><a href="#forecasts" data-t="nav_forecasts">Forecasts</a><a href="#news" data-t="nav_news">NEWS INT</a><a href="#method" data-t="nav_method">Method</a></nav>
+  <nav aria-label="Divisions"><a href="#overview" data-t="nav_overview">Overview</a><a href="#pol" data-t="nav_pol">POL INT</a><a href="#poll" data-t="nav_poll">POLL INT</a><a href="#forecasts" data-t="nav_forecasts">Forecasts</a><a href="#news" data-t="nav_news">NEWS INT</a><a href="#network" data-t="nav_network">Network</a><a href="#method" data-t="nav_method">Method</a></nav>
   <label class="lang" id="lang-label"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option></select></label>
 </div></header>
 <main id="main"><section class="band"><div class="wrap"><p class="note" id="loading">Loading the record…</p></div></section></main>
@@ -792,6 +804,102 @@ function evidence(G){
   $("#eq").oninput=list;const nt=actors.find(a=>a.al.includes("Netanyahu"));if(nt)cur=nt.id;list();
 }
 
+const NET_I18N={"en": {"nav_network": "Network", "nw2_eb": "05 · Network", "nw2_h": "Who is connected to whom", "nw2_lede": "Search any person, party or organisation, in any language. Every tie comes from a record: the Knesset's own votes and memberships, or a news report with its exact sentence.", "search_net": "Search a name: Netanyahu, נתניהו, Нетаньяху…", "k_member": "Party", "k_votes_like": "Votes alike", "k_agrees": "Parties voting together", "k_reported": "In the news", "kind_person": "Person", "kind_party": "Party", "kind_organization": "Organisation", "kind_event": "Event", "kind_place": "Place", "role_mk": "Member of Knesset", "ties": "Ties", "t_member": "member, {k}", "t_votes_like": "voted the same way in {p} of {n} shared votes, {k}", "t_cross": "other party", "t_agrees": "majorities voted the same way in {p} of {n} shared votes, {k}", "src_knesset": "Knesset record", "src_news": "news, machine-extracted (pilot)", "no_votes_like": "Which MKs vote most alike is computed from every individual vote and appears after the next data update.", "net_note": "Knesset ties come from the official record. News ties are extracted automatically from a pilot of 300 passages and only partly checked by people; each shows its source sentence. A tie is a record that something happened, not a judgement.", "shown_ties": "Showing {a} of {b} ties.", "no_results": "No name matches.", "net_loading": "Loading the network…", "orig": "Recorded as", "party_mks": "MKs", "party_side": "Side", "mentions": "News mentions", "more_ties": "Show all ties", "knesset_col": "Knesset", "country": "Country"}, "he": {"nav_network": "רשת", "nw2_eb": "05 · רשת", "nw2_h": "מי קשור למי", "nw2_lede": "חפשו כל אדם, מפלגה או ארגון, בכל שפה. כל קשר מגיע מרשומה: ההצבעות והחברות בכנסת עצמה, או דיווח חדשותי עם המשפט המדויק שלו.", "search_net": "חיפוש שם: נתניהו, Netanyahu, Нетаньяху…", "k_member": "מפלגה", "k_votes_like": "מצביעים דומה", "k_agrees": "מפלגות שמצביעות יחד", "k_reported": "בחדשות", "kind_person": "אדם", "kind_party": "מפלגה", "kind_organization": "ארגון", "kind_event": "אירוע", "kind_place": "מקום", "role_mk": "חבר/ת כנסת", "ties": "קשרים", "t_member": "חבר/ה, {k}", "t_votes_like": "הצביעו באותו אופן ב-{p} מתוך {n} הצבעות משותפות, {k}", "t_cross": "מפלגה אחרת", "t_agrees": "הרוב בשתי הסיעות הצביע באותו אופן ב-{p} מתוך {n} הצבעות משותפות, {k}", "src_knesset": "רשומות הכנסת", "src_news": "חדשות, חילוץ אוטומטי (פיילוט)", "no_votes_like": "מי מצביע הכי דומה למי מחושב מכל ההצבעות האישיות ויופיע אחרי עדכון הנתונים הבא.", "net_note": "קשרי הכנסת מגיעים מהרשומות הרשמיות. קשרי החדשות חולצו אוטומטית מפיילוט של 300 קטעים ונבדקו בידי אנשים רק בחלקם; כל אחד מוצג עם משפט המקור שלו. קשר הוא תיעוד שמשהו קרה, לא שיפוט.", "shown_ties": "מוצגים {a} מתוך {b} קשרים.", "no_results": "אין שם תואם.", "net_loading": "טוען את הרשת…", "orig": "כפי שנרשם", "party_mks": "חברי כנסת", "party_side": "צד", "mentions": "אזכורים בחדשות", "more_ties": "הצגת כל הקשרים", "knesset_col": "כנסת", "country": "מדינה"}, "ru": {"nav_network": "Сеть", "nw2_eb": "05 · Сеть", "nw2_h": "Кто с кем связан", "nw2_lede": "Найдите любого человека, партию или организацию на любом языке. Каждая связь взята из записи: голосования и членство в самом Кнессете или новостное сообщение с точной фразой.", "search_net": "Поиск по имени: Нетаньяху, Netanyahu, נתניהו…", "k_member": "Фракция", "k_votes_like": "Голосуют похоже", "k_agrees": "Фракции голосуют вместе", "k_reported": "В новостях", "kind_person": "Человек", "kind_party": "Партия", "kind_organization": "Организация", "kind_event": "Событие", "kind_place": "Место", "role_mk": "Депутат Кнессета", "ties": "Связи", "t_member": "член фракции, {k}", "t_votes_like": "голосовали одинаково в {p} из {n} общих голосований, {k}", "t_cross": "другая фракция", "t_agrees": "большинство двух фракций голосовало одинаково в {p} из {n} общих голосований, {k}", "src_knesset": "данные Кнессета", "src_news": "новости, автоматическое извлечение (пилот)", "no_votes_like": "Кто из депутатов голосует похоже, вычисляется по всем индивидуальным голосам и появится после следующего обновления данных.", "net_note": "Связи из Кнессета взяты из официальных записей. Связи из новостей извлечены автоматически из пилота в 300 фрагментов и лишь частично проверены людьми; у каждой указана исходная фраза. Связь — это запись о том, что что-то произошло, а не оценка.", "shown_ties": "Показано {a} из {b} связей.", "no_results": "Совпадений нет.", "net_loading": "Загрузка сети…", "orig": "В оригинале", "party_mks": "Депутаты", "party_side": "Сторона", "mentions": "Упоминания в новостях", "more_ties": "Показать все связи", "knesset_col": "Созыв", "country": "Страна"}, "ar": {"nav_network": "الشبكة", "nw2_eb": "05 · الشبكة", "nw2_h": "من يرتبط بمن", "nw2_lede": "ابحث عن أي شخص أو حزب أو منظمة بأي لغة. كل رابط مصدره سجل: تصويتات الكنيست وعضويته نفسها، أو تقرير إخباري مع جملته الدقيقة.", "search_net": "ابحث عن اسم: نتنياهو، Netanyahu، נתניהו…", "k_member": "الكتلة", "k_votes_like": "يصوّتون بشكل متشابه", "k_agrees": "كتل تصوّت معًا", "k_reported": "في الأخبار", "kind_person": "شخص", "kind_party": "حزب", "kind_organization": "منظمة", "kind_event": "حدث", "kind_place": "مكان", "role_mk": "عضو كنيست", "ties": "الروابط", "t_member": "عضو، {k}", "t_votes_like": "صوّتا بالطريقة نفسها في {p} من {n} تصويتًا مشتركًا، {k}", "t_cross": "كتلة أخرى", "t_agrees": "صوّتت أغلبيتا الكتلتين بالطريقة نفسها في {p} من {n} تصويتًا مشتركًا، {k}", "src_knesset": "سجل الكنيست", "src_news": "الأخبار، استخراج آلي (نموذج تجريبي)", "no_votes_like": "من يصوّت بشكل أشبه بمن يُحسب من كل الأصوات الفردية ويظهر بعد تحديث البيانات القادم.", "net_note": "روابط الكنيست مصدرها السجل الرسمي. روابط الأخبار مستخرجة آليًا من نموذج تجريبي من 300 مقطع وراجعها أشخاص جزئيًا فقط؛ ويُعرض مع كل منها جملته المصدرية. الرابط سجلّ لحدوث أمر ما، لا حكم.", "shown_ties": "يُعرض {a} من {b} رابطًا.", "no_results": "لا يوجد اسم مطابق.", "net_loading": "جارٍ تحميل الشبكة…", "orig": "كما سُجّل", "party_mks": "الأعضاء", "party_side": "الجهة", "mentions": "الإشارات في الأخبار", "more_ties": "عرض كل الروابط", "knesset_col": "الكنيست", "country": "الدولة"}};
+Object.entries(NET_I18N).forEach(([l,o])=>Object.assign(I[l],o));
+/* ---------------------------------------------------------------- network */
+const tf=(k,o)=>String(t(k)).replace(/\{(\w+)\}/g,(_,x)=>o[x]??"");
+const NK={member:"--teal",votes_like:"--ink",agrees:"--mute",reported:"--warn"};
+const nodeName=n=>!n?"?":(n.names[lang]||(lang!=="he"&&n.names.en)||n.names.he||n.names.orig||Object.values(n.names)[0]||n.id);
+let NET=null,NETI=null;
+function netIndex(N){
+  const byId=new Map(N.nodes.map(n=>[n.id,n])),adj=new Map();
+  N.edges.forEach((e,i)=>{for(const [a,b] of [[e.s,e.t],[e.t,e.s]]){if(!adj.has(a))adj.set(a,[]);adj.get(a).push({e,o:b})}});
+  const keys=N.nodes.map(n=>[n,[...new Set(Object.values(n.names))].join(" ").toLowerCase()]);
+  return {byId,adj,keys};
+}
+function network(){
+  return `<section class="band"><div class="wrap">
+    <p class="eyebrow">${esc(t("nw2_eb"))}</p><h1>${esc(t("nw2_h"))}</h1><p class="lede">${esc(t("nw2_lede"))}</p>
+    <div class="ctrl"><div class="srch"><input type="search" id="nt-q" placeholder="${esc(t("search_net"))}" dir="auto" autocomplete="off" aria-label="${esc(t("search_net"))}"><div class="sugg" id="nt-s" hidden></div></div>
+      <span class="chip" aria-pressed="true" id="nt-c">${esc(t("country"))}: ${lang==="he"?"ישראל":lang==="ru"?"Израиль":lang==="ar"?"إسرائيل":"Israel"}</span></div>
+    <div class="chips" id="nt-k"></div>
+    <div class="netgrid"><div><svg id="nt-g" viewBox="0 0 760 620" role="img"></svg><div class="key" id="nt-key"></div></div><div id="nt-i"><p class="note">${esc(t("net_loading"))}</p></div></div>
+    <p class="note" style="margin-top:12px">${esc(t("net_note"))}</p>
+  </div></section>`;
+}
+function networkBind(){
+  const go=()=>{NETI??=netIndex(NET);netUI()};
+  if(NET)return go();
+  load("network.json").then(N=>{NET=N;go()}).catch(e=>{$("#nt-i").innerHTML=`<p class="note">${esc(t("loadErr",e.message))}</p>`});
+}
+const netKinds={member:true,votes_like:true,agrees:true,reported:true};
+function netUI(){
+  const {byId,adj,keys}=NETI,C=NET.countries.IL||{};
+  const kinds=["member","votes_like","agrees","reported"];
+  const count={};NET.edges.forEach(e=>count[e.kind]=(count[e.kind]||0)+1);
+  $("#nt-k").innerHTML=kinds.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${netKinds[k]}"><i class="sw" style="background:var(${NK[k]})"></i>${esc(t("k_"+k))} · ${nf(count[k]||0)}</button>`).join("")+(C.has_votes_like?"":`<span class="note" style="align-self:center">${esc(t("no_votes_like"))}</span>`);
+  $("#nt-k").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;netKinds[b.dataset.k]=!netKinds[b.dataset.k];b.setAttribute("aria-pressed",netKinds[b.dataset.k]);show(cur)};
+  const q=$("#nt-q"),S=$("#nt-s");
+  const search=()=>{const v=q.value.trim().toLowerCase();if(!v){S.hidden=true;return}
+    const hits=keys.filter(([n,k])=>k.includes(v)).map(([n])=>n).sort((a,b)=>(b.kind==="person")-(a.kind==="person")||b.degree-a.degree).slice(0,12);
+    S.innerHTML=hits.length?hits.map(n=>`<button type="button" data-id="${esc(n.id)}"><span dir="auto">${esc(nodeName(n))}</span><small>${esc(kindLabel(n))}</small></button>`).join(""):`<p class="note" style="padding:8px">${esc(t("no_results"))}</p>`;S.hidden=false};
+  q.oninput=search;q.onfocus=search;
+  q.onkeydown=e=>{if(e.key==="Enter"){const b=S.querySelector("[data-id]");if(b){pick(b.dataset.id)}}if(e.key==="Escape")S.hidden=true};
+  S.onclick=e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)};
+  if(!window._ntc){window._ntc=1;document.addEventListener("click",e=>{const s=$("#nt-s");if(s&&!e.target.closest(".srch"))s.hidden=true})}
+  const pick=id=>{S.hidden=true;q.value="";location.hash="#network/"+encodeURIComponent(id)};
+  $("#nt-g").onclick=e=>{const g=e.target.closest("[data-id]");if(g)pick(g.dataset.id)};
+  $("#nt-i").onclick=e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();pick(a.dataset.go)}};
+  const want=decodeURIComponent((location.hash.split("/")[1]||""));
+  let cur=byId.has(want)?want:(NET.nodes.find(n=>n.names.en==="Benjamin Netanyahu")||NET.nodes.find(n=>n.kind==="person")).id;
+  show(cur);
+  function show(id){
+    cur=id;const n=byId.get(id);if(!n)return;
+    const all=(adj.get(id)||[]).filter(x=>netKinds[x.e.kind]);
+    // strongest ties first within each kind; at most 40 drawn, so the picture stays readable
+    const rank=x=>x.e.kind==="member"?3e6+(x.e.knesset||0)*1e4+(x.e.w||0):x.e.kind==="votes_like"?2e6+x.e.w*1e5:x.e.kind==="reported"?1e6+(x.e.claims||[]).length:x.e.w*1e5;
+    const ties=all.slice().sort((a,b)=>rank(b)-rank(a));
+    const drawn=[],seenO=new Set();for(const x of ties){if(seenO.has(x.o))continue;seenO.add(x.o);drawn.push(x);if(drawn.length>=40)break}
+    draw(n,drawn);info(n,ties);
+  }
+  function kindLabel(n){
+    if(n.kind==="person"&&n.info.terms){const tm=n.info.terms[0],p=byId.get(`IL:party:${tm.faction_id}`);return `${t("role_mk")} · ${p?nodeName(p):""} · ${t("kn",tm.knesset)}`}
+    if(n.kind==="party"&&n.info.knesset)return `${t("kind_party")} · ${t("kn",n.info.knesset)}`;
+    return t("kind_"+n.kind)+(n.from==="news"?" · "+t("src_news"):"");
+  }
+  function draw(n,ties){
+    const W=760,H=620,cx=W/2,cy=H/2,svg=$("#nt-g");
+    const order=["member","votes_like","agrees","reported"],groups=order.map(k=>ties.filter(x=>x.e.kind===k)).filter(g=>g.length);
+    const total=ties.length||1;let a0=-Math.PI/2;const pos=[];
+    groups.forEach(g=>{const span=2*Math.PI*g.length/total;g.forEach((x,i)=>{const a=a0+span*(i+0.5)/g.length,r=(ties.length>20&&i%2)?245:190;pos.push({x,px:cx+r*Math.cos(a),py:cy+r*Math.sin(a),a})});a0+=span});
+    const col=x=>x.e.kind==="member"?(((byId.get(x.o)||{}).info||{}).coalition_share>0.5?"var(--teal)":"var(--plum)"):`var(${NK[x.e.kind]})`;
+    const shape=(m,x,y,r)=>m.kind==="party"?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="3"/>`:m.kind==="person"?`<circle cx="${x}" cy="${y}" r="${r}"/>`:`<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z"/>`;
+    const lab=s=>s.length>26?s.slice(0,25)+"…":s;
+    svg.setAttribute("aria-label",nodeName(n));
+    svg.innerHTML=pos.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p.px}" y2="${p.py}" stroke="${col(p.x)}" stroke-width="${p.x.e.kind==="votes_like"?1+3*Math.max(0,(p.x.e.w-0.5)*2):1.4}" stroke-opacity=".55"${p.x.e.kind==="reported"?' stroke-dasharray="4 3"':""}/>`).join("")+
+      pos.map(p=>{const m=byId.get(p.x.o)||{kind:"organization",names:{}},right=Math.cos(p.a)>=0,lx=p.px+(right?12:-12);
+        return `<g class="nd" data-id="${esc(p.x.o)}" tabindex="0"><g fill="${col(p.x)}">${shape(m,p.px,p.py,7)}</g><text x="${lx}" y="${p.py+4}" text-anchor="${right?"start":"end"}" direction="ltr" unicode-bidi="plaintext">${esc(lab(nodeName(m)))}</text><title>${esc(nodeName(m))}</title></g>`}).join("")+
+      `<g class="nd c"><g fill="var(--ink)">${shape(n,cx,cy,13)}</g><text x="${cx}" y="${cy+32}" text-anchor="middle" class="big" unicode-bidi="plaintext">${esc(lab(nodeName(n)))}</text></g>`;
+    $("#nt-key").innerHTML=`<span><i style="background:var(--teal)"></i>${esc(t("coalition"))}</span><span><i style="background:var(--plum)"></i>${esc(t("opposition"))}</span><span><i style="background:var(--ink)"></i>${esc(t("k_votes_like"))}</span><span><i style="background:var(--warn)"></i>${esc(t("k_reported"))}</span><span class="note">● ${esc(t("kind_person"))} ■ ${esc(t("kind_party"))} ◆ ${esc(t("kind_organization"))}</span>`;
+  }
+  function info(n,ties){
+    const nm0=nodeName(n),he=n.names.he&&n.names.he!==nm0?n.names.he:(n.names.orig&&n.names.orig!==nm0?n.names.orig:"");
+    let h=`<p class="eyebrow">${esc(kindLabel(n))}</p><h2 dir="auto" style="text-align:start">${esc(nm0)}</h2>`+(he?`<p class="meta">${esc(t("orig"))}: <span dir="auto">${esc(he)}</span></p>`:"");
+    if(n.info.wikidata)h+=`<p class="meta"><a href="https://www.wikidata.org/wiki/${esc(n.info.wikidata)}" rel="noopener">Wikidata ${esc(n.info.wikidata)}</a>${n.info.mentions?" · "+esc(t("mentions"))+": "+nf(n.info.mentions):""}</p>`;
+    else if(n.info.mentions)h+=`<p class="meta">${esc(t("mentions"))}: ${nf(n.info.mentions)}</p>`;
+    if(n.info.terms){h+='<div class="scroll">'+scoreRows(n.info.terms.map(tm=>{const p=byId.get(`IL:party:${tm.faction_id}`),d=tm.dissents!=null?[tm.dissents,tm.cast_votes]:[tm.breaks,tm.votes];
+      return `<tr><td>${esc(t("kn",tm.knesset))}</td><td>${p?`<a href="#" data-go="${esc(p.id)}" dir="auto">${esc(nodeName(p))}</a>`:""}</td><td class="n">${nf(tm.votes)}</td><td class="n">${pct(tm.for/tm.votes)}</td><td class="n">${per1k(...d)}</td><td class="n">${pct(tm.coalition_share)}</td></tr>`}).join(""),
+      [[t("knesset_col")],[t("col_party")],[t("col_votes"),1],[t("col_for"),1],[DL(),1],[t("col_incoal"),1]])+'</div>';}
+    if(n.kind==="party"&&n.info.knesset)h+=`<p class="meta">${esc(t("party_mks"))}: ${nf(n.info.mks)} · ${esc(t("pct_coal",pct(n.info.coalition_share)))}</p>`;
+    const CL=D.e?Object.fromEntries(D.e.claims.map(c=>[c.id,c])):{};
+    const line=x=>{const o=byId.get(x.o),e=x.e,K=e.knesset?t("kn",e.knesset):"";
+      const what=e.kind==="member"?tf("t_member",{k:K}):e.kind==="votes_like"?tf("t_votes_like",{p:pct(e.w),n:nf(e.n),k:K})+(e.same_party===false?" · "+t("t_cross"):""):e.kind==="agrees"?tf("t_agrees",{p:pct(e.w),n:nf(e.n),k:K}):(e.s===n.id?"→ ":"← ")+mp("PRED",e.p);
+      const cl=(e.claims||[]).map(i=>CL[i]).filter(Boolean)[0];
+      return `<div class="tie k-${e.kind}"><a href="#" data-go="${esc(x.o)}" dir="auto">${esc(nodeName(o))}</a> <span class="meta">${esc(what)} · ${esc(t(e.source==="news"?"src_news":"src_knesset"))}</span>${cl?`<q dir="auto">${esc(cl.q)}</q><div class="meta"><span dir="auto">${esc(cl.s)}</span> · ${esc(cl.d?ltr(cl.d):t("undated"))} · ${/^https:\/\//.test(cl.u)?`<a href="${esc(cl.u)}" rel="noopener">${esc(t("source"))}</a>`:""}</div>`:""}</div>`};
+    const max=60;h+=`<h3 style="margin-top:16px">${esc(t("ties"))}</h3>`+ties.slice(0,max).map(line).join("")+`<p class="note">${esc(tf("shown_ties",{a:nf(Math.min(max,ties.length)),b:nf(ties.length)}))}</p>`;
+    $("#nt-i").innerHTML=h;
+  }
+}
 /* ---------------------------------------------------------------- method */
 function method(){
   const K=D.k;
@@ -817,9 +925,12 @@ function applyLang(l){
   $("#foot").textContent=D.k?t("footer",ltr(D.k.generated_at.slice(0,10))):t("footer0");
   try{localStorage.setItem("polyint-lang",lang)}catch(e){}
 }
-const VIEWS={overview:[overview],pol:[pol,polBind],poll:[poll,pollBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],method:[method]};
+const VIEWS={overview:[overview],pol:[pol,polBind],poll:[poll,pollBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],network:[network,networkBind],method:[method]};
+let lastView=null;
 function route(keepScroll){
-  const h=(location.hash||"#overview").slice(1),v=VIEWS[h]?h:"overview";
+  const h=(location.hash||"#overview").slice(1).split("/")[0],v=VIEWS[h]?h:"overview";
+  if(v===lastView&&v==="network")keepScroll=true;
+  lastView=v;
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
   if(!D.k){return}
   $("#main").innerHTML=VIEWS[v][0]();if(VIEWS[v][1])VIEWS[v][1]();
