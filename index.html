@@ -207,7 +207,7 @@ function polBind(){
   const table=()=>{
     const k=+$("#pol-k").value,q=$("#pol-q").value.trim().toLowerCase(),f=$("#pol-f").value;
     const ms=P.filter(m=>m.knesset===k&&(!f||m.faction===f)&&(!q||m.name.toLowerCase().includes(q)||m.faction.toLowerCase().includes(q))).sort((a,b)=>b.votes-a.votes);
-    $("#pol-table").innerHTML=scoreRows(ms.slice(0,shown).map(m=>`<tr class="click" data-mk="${esc(m.mk)}"><td class="he">${esc(m.name)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(m.breaks,m.votes)}</td></tr>`).join(""),[["MK"],["Party"],["Votes",1],["For",1],["Breaks /1,000",1]])+`<p class="note">${Math.min(shown,ms.length)} of ${ms.length} MKs, most votes first. Breaks: votes against the majority of the MK's own party.</p>`+(shown<ms.length?`<button class="ghost" type="button" id="pol-more">Show more MKs</button>`:"");
+    $("#pol-table").innerHTML=scoreRows(ms.slice(0,shown).map(m=>`<tr class="click" data-mk="${esc(m.mk)}"><td class="he">${esc(m.name)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(...dz(m))}</td></tr>`).join(""),[["MK"],["Party"],["Votes",1],["For",1],[DL(),1]])+`<p class="note">${Math.min(shown,ms.length)} of ${ms.length} MKs, most votes first. ${DN()}</p>`+(shown<ms.length?`<button class="ghost" type="button" id="pol-more">Show more MKs</button>`:"");
     const more=$("#pol-more");if(more)more.onclick=()=>{shown+=50;table()};
   };
   $("#pol-table").addEventListener("click",e=>{const r=e.target.closest("tr[data-mk]");if(r)mk(+r.dataset.mk)});
@@ -216,12 +216,18 @@ function polBind(){
   $("#pol-laws").innerHTML=L?L.slice(0,20).map(l=>{const y=l.factions.reduce((s,f)=>s+f.for,0),n=l.factions.reduce((s,f)=>s+f.n,0);
     return `<div class="law"><div class="he" style="font-weight:600">${esc(l.title)}</div><div class="meta">${esc((l.when||"").slice(0,10))} · ${nf(y)} for, ${nf(n-y)} against · ${y>n-y?"passed":"rejected"}</div><div class="fs">${l.factions.sort((a,b)=>b.n-a.n).map(f=>{const F=idName[f.faction];return `<span><span class="he">${esc(F?F.name:"faction "+f.faction)}</span><span><span class="pbar"><i style="width:${(100*f.for/f.n).toFixed(0)}%;background:${F&&F.coalition_share>0.5?"var(--teal)":"var(--plum)"}"></i></span>${pct(f.for/f.n)}</span></span>`}).join("")}</div></div>`}).join(""):missing("Latest laws with each party's vote");
 }
+// Dissent as PolyInt defines it: the MK's for / against / abstain differs from the option chosen by more than half of
+// their party's members who cast one; not voting or only being present never counts. Older data has only "breaks".
+const HAS_DZ=()=>!!(D.k.mk_profiles||[]).some(m=>m.dissents!=null);
+const dz=m=>m.dissents!=null?[m.dissents,m.cast_votes]:[m.breaks,m.votes];
+const DL=()=>HAS_DZ()?"Dissent /1,000":"Breaks /1,000";
+const DN=()=>HAS_DZ()?"Dissent (PolyInt definition): the MK voted for, against or abstained differently from the option more than half of their party chose; absence and \"present\" never count; per 1,000 votes cast.":"Breaks: votes against the majority of the MK's own party.";
 function mk(id){
   const P=D.k.mk_profiles.filter(m=>m.mk===id).sort((a,b)=>b.knesset-a.knesset); if(!P.length)return;
-  const tot=P.reduce((s,m)=>s+m.votes,0),br=P.reduce((s,m)=>s+m.breaks,0);
-  $("#pol-mk").innerHTML=`<h2 class="he" style="text-align:left">${esc(P[0].name)}</h2><p class="note">${nf(tot)} recorded votes in ${P.length} Knesset${P.length>1?"s":""}${P[0].gender?" · "+esc(P[0].gender):""} · ${per1k(br,tot)} breaks with own party per 1,000 votes</p>`+
-    scoreRows(P.map(m=>`<tr><td>${ord(m.knesset)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(m.breaks,m.votes)}</td><td class="n">${pct(m.coalition_share)}</td></tr>`).join(""),[["Knesset"],["Party"],["Votes",1],["For",1],["Breaks /1,000",1],["In coalition",1]])+
-    `<p class="note">"In coalition": share of the MK's votes cast while their party held a ministry. Dates of record: ${esc(P[P.length-1].first_day)} to ${esc(P[0].last_day)}.</p>`;
+  const tot=P.reduce((s,m)=>s+m.votes,0),br=P.reduce((s,m)=>s+dz(m)[0],0),bd=P.reduce((s,m)=>s+dz(m)[1],0);
+  $("#pol-mk").innerHTML=`<h2 class="he" style="text-align:left">${esc(P[0].name)}</h2><p class="note">${nf(tot)} recorded votes in ${P.length} Knesset${P.length>1?"s":""}${P[0].gender?" · "+esc(P[0].gender):""} · ${per1k(br,bd)} ${HAS_DZ()?"dissents from":"breaks with"} own party per 1,000 votes</p>`+
+    scoreRows(P.map(m=>`<tr><td>${ord(m.knesset)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(...dz(m))}</td><td class="n">${pct(m.coalition_share)}</td></tr>`).join(""),[["Knesset"],["Party"],["Votes",1],["For",1],[DL(),1],["In coalition",1]])+
+    `<p class="note">${DN()} "In coalition": share of the MK's votes cast while their party held a ministry. Dates of record: ${esc(P[P.length-1].first_day)} to ${esc(P[0].last_day)}.</p>`;
   $("#pol-mk").scrollIntoView({block:"nearest"});
 }
 
