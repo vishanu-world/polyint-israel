@@ -82,8 +82,8 @@ input[type=search]{min-width:min(100%,22em)}
 .heat .lab{background:none;text-align:end;padding-inline-end:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .heat .col{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;height:9em;white-space:nowrap;overflow:hidden;background:none}
 .law{border-bottom:1px solid var(--rule);padding:10px 0}
-.law .fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:4px 14px;margin-top:6px;font-size:13px}
-.law .fs span{display:flex;justify-content:space-between;gap:6px}
+.law .fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20em),1fr));gap:4px 14px;margin-top:6px;font-size:13px}
+.law .fs span{display:flex;justify-content:space-between;gap:6px}.law .fs>span>span:last-child{flex:none;white-space:nowrap}.law .fs>span>span:first-child{min-width:0;overflow-wrap:anywhere}.law .pbar{width:44px}
 .claim{border-inline-start:3px solid var(--teal);padding-block:6px;padding-inline:12px 0;margin:10px 0}.claim q{display:block;quotes:none}
 .meta{font-size:13px;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
 .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--teal2);margin-inline-end:6px}
@@ -94,7 +94,7 @@ input[type=search]{min-width:min(100%,22em)}
 footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 @media(max-width:860px){.top,.grid2,.ev{grid-template-columns:minmax(0,1fr)}.list{max-height:300px}nav{margin-inline-start:0;order:3;width:100%}.lang{order:2;margin-inline-start:auto}}
 @media(max-width:600px){.db,.axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}.hb{grid-template-columns:minmax(0,1fr) 4em}.hb .bar{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}.logo{width:140px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.end{text-align:end}.mkname{text-align:start}.he-i{unicode-bidi:isolate}
+.end{text-align:end}.mkname{text-align:start}.tr{unicode-bidi:isolate}.he-i{unicode-bidi:isolate}
 .lang{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px}
 .lang svg{width:20px;height:20px;flex:none;color:var(--teal)}
 .lang select{font-size:14px;padding:5px 8px;border-color:var(--rule)}
@@ -200,7 +200,7 @@ en:{
   source:"source",undated:"undated",mentions_in:(m,s)=>`${m} mentions in ${s} sources`,connections:"Connections",
   ent_small:(m,c)=>`${m} mentions · ${c} claims`,no_actor:"No actor by that name.",
   ecount_q:(a,h)=>`${a} actors, ${h} quotes match.`,ecount:a=>`${a} actors; most mentioned first.`,
-  m_eb:"Method",m_h:"Measured, not asserted",m_src_h:"Sources",
+  tr_note:"Bill titles, party names and MK names are translated from the Hebrew record (machine translation, not yet reviewed by a native speaker). Hover over one to see the Hebrew original.",m_eb:"Method",m_h:"Measured, not asserted",m_src_h:"Sources",
   m_src:l=>`Knesset records come from the Knesset's own open-data service: bills, plenum votes, every MK's recorded vote, parties and positions, up to the latest vote on ${l}. News comes from public sites that allow automated reading; each site's robots.txt is respected and collection stops at any bot challenge.`,
   m_score_h:"How forecasts are scored",m_score:"Every model learns from an earlier period and is scored on a later one it never saw, beside a simple baseline. Brier score (lower is better; 0.25 is a coin toss on an even question), accuracy, AUC (0.5 is chance, 1 is perfect ranking).",
   m_vote_h:"What a vote means",m_vote:"Each plenum vote is classified by what it decides: a reading of a bill, a reservation, a no-confidence motion, a procedural motion. \"For\" on a reservation is usually the opposition's side; \"for\" on a final reading the coalition's.",
@@ -299,7 +299,7 @@ he:{
   source:"מקור",undated:"ללא תאריך",mentions_in:(m,s)=>`${m} אזכורים ב-${s} מקורות`,connections:"קשרים",
   ent_small:(m,c)=>`${m} אזכורים · ${c} טענות`,no_actor:"אין גורם בשם זה.",
   ecount_q:(a,h)=>`${a} גורמים, ${h} ציטוטים תואמים.`,ecount:a=>`${a} גורמים; המוזכרים ביותר קודם.`,
-  m_eb:"שיטה",m_h:"נמדד, לא נטען",m_src_h:"מקורות",
+  tr_note:"",m_eb:"שיטה",m_h:"נמדד, לא נטען",m_src_h:"מקורות",
   m_src:l=>`רשומות הכנסת מגיעות משירות המידע הפתוח של הכנסת עצמה: הצעות חוק, הצבעות במליאה, ההצבעה המתועדת של כל חבר כנסת, סיעות ותפקידים, עד ההצבעה האחרונה ב-${l}. החדשות מגיעות מאתרים ציבוריים שמתירים קריאה אוטומטית; קובץ ה-robots.txt של כל אתר מכובד, והאיסוף נעצר בכל בדיקת בוטים.`,
   m_score_h:"איך התחזיות מקבלות ציון",m_score:"כל מודל לומד מתקופה מוקדמת ומקבל ציון על תקופה מאוחרת שלא ראה, לצד מודל בסיס פשוט. ציון Brier (נמוך יותר עדיף; 0.25 הוא הטלת מטבע בשאלה מאוזנת), דיוק, AUC (0.5 הוא מקרי, 1 הוא דירוג מושלם).",
   m_vote_h:"מה הצבעה אומרת",m_vote:"כל הצבעה במליאה מסווגת לפי מה שהיא מכריעה: קריאה של הצעת חוק, הסתייגות, הצעת אי-אמון, הצעה פרוצדורלית. \"בעד\" בהסתייגות הוא בדרך כלל צד האופוזיציה; \"בעד\" בקריאה הסופית הוא צד הקואליציה.",
@@ -398,7 +398,7 @@ ru:{
   source:"источник",undated:"без даты",mentions_in:(m,s)=>`упоминаний: ${m}, источников: ${s}`,connections:"Связи",
   ent_small:(m,c)=>`упоминаний: ${m} · утверждений: ${c}`,no_actor:"Нет участника с таким именем.",
   ecount_q:(a,h)=>`Участников: ${a}, совпадающих цитат: ${h}.`,ecount:a=>`Участников: ${a}; сначала самые упоминаемые.`,
-  m_eb:"Метод",m_h:"Измерено, а не заявлено",m_src_h:"Источники",
+  tr_note:"Названия законопроектов, фракций и имена депутатов переведены с ивритского оригинала (машинный перевод, ещё не проверен носителем языка); где русского перевода пока нет, показан английский. Наведите курсор, чтобы увидеть оригинал на иврите.",m_eb:"Метод",m_h:"Измерено, а не заявлено",m_src_h:"Источники",
   m_src:l=>`Данные Кнессета берутся из его собственного сервиса открытых данных: законопроекты, голосования на пленуме, зарегистрированный голос каждого депутата, фракции и должности, вплоть до последнего голосования ${l}. Новости берутся с публичных сайтов, разрешающих автоматическое чтение; robots.txt каждого сайта соблюдается, а сбор останавливается при любой проверке на бота.`,
   m_score_h:"Как оцениваются прогнозы",m_score:"Каждая модель обучается на более раннем периоде и оценивается на более позднем, которого не видела, рядом с простой базовой моделью. Оценка Брайера (чем ниже, тем лучше; 0,25 — подбрасывание монеты в равновероятном вопросе), точность, AUC (0,5 — случайность, 1 — идеальное ранжирование).",
   m_vote_h:"Что означает голосование",m_vote:"Каждое голосование на пленуме классифицируется по тому, что в нём решается: чтение законопроекта, оговорка, вотум недоверия, процедурное предложение. «За» по оговорке — обычно сторона оппозиции; «за» в окончательном чтении — сторона коалиции.",
@@ -497,7 +497,7 @@ ar:{
   source:"المصدر",undated:"بلا تاريخ",mentions_in:(m,s)=>`الإشارات: ${m} في ${s} مصدرًا`,connections:"الروابط",
   ent_small:(m,c)=>`الإشارات: ${m} · الادعاءات: ${c}`,no_actor:"لا يوجد فاعل بهذا الاسم.",
   ecount_q:(a,h)=>`الفاعلون: ${a}، الاقتباسات المطابقة: ${h}.`,ecount:a=>`الفاعلون: ${a}؛ الأكثر ذكرًا أولًا.`,
-  m_eb:"المنهجية",m_h:"مقيس، لا مُدّعى",m_src_h:"المصادر",
+  tr_note:"عناوين مشاريع القوانين وأسماء الكتل والأعضاء مترجمة من السجل العبري (ترجمة آلية لم يراجعها ناطق باللغة بعد)؛ وحيث لا تتوفر ترجمة عربية بعد تُعرض الإنجليزية. مرّر المؤشر لرؤية الأصل العبري.",m_eb:"المنهجية",m_h:"مقيس، لا مُدّعى",m_src_h:"المصادر",
   m_src:l=>`تأتي سجلات الكنيست من خدمة البيانات المفتوحة للكنيست نفسه: مشاريع القوانين، تصويتات الهيئة العامة، الصوت المسجّل لكل عضو، الكتل والمناصب، حتى آخر تصويت في ${l}. وتأتي الأخبار من مواقع عامة تسمح بالقراءة الآلية؛ ويُحترم ملف robots.txt لكل موقع ويتوقف الجمع عند أي اختبار للروبوتات.`,
   m_score_h:"كيف تُقيَّم التوقعات",m_score:"يتعلّم كل نموذج من فترة سابقة ويُقيَّم على فترة لاحقة لم يرها، بجانب نموذج أساسي بسيط. مقياس Brier (الأقل أفضل؛ 0.25 يعادل رمي عملة في سؤال متوازن)، والدقة، وAUC (0.5 صدفة، و1 ترتيب مثالي).",
   m_vote_h:"ماذا يعني التصويت",m_vote:"يُصنَّف كل تصويت في الهيئة العامة بحسب ما يحسمه: قراءة لمشروع قانون، تحفظ، اقتراح حجب ثقة، اقتراح إجرائي. «التأييد» في التحفظ هو عادة موقف المعارضة؛ و«التأييد» في القراءة النهائية موقف الائتلاف.",
@@ -542,6 +542,16 @@ const missing=(what)=>`<div class="warn">${esc(t("missing",what))}</div>`;
 const side=s=>s>0.5?"coalition":"opposition";
 const kopt=k=>esc(t("kn",k));
 
+/* names and titles the Knesset records only in Hebrew: translated for en/ru/ar, the Hebrew original kept as a tooltip */
+const isHe=x=>/[\u0590-\u05FF]/.test(nmRaw(x));
+const TRN=()=>Object.assign({},(D.t||{}).names||{},((D.k||{}).i18n||{}).names||{});
+const TRT=()=>Object.assign({},(D.t||{}).titles||{},((D.k||{}).i18n||{}).titles||{});
+let _n=null,_t=null;
+const nmRaw=x=>{if(lang==="he")return x;_n??=TRN();const r=_n[x];return (r&&r[lang])||x};
+const nm=nmRaw;
+const ti=x=>{if(lang==="he")return x;_t??=TRT();const r=_t[x];return (r&&(r[lang]||r.en))||x};
+const resetTr=()=>{_n=null;_t=null};
+const hc=(x,title)=>{const shown=title?ti(x):nm(x);return /[\u0590-\u05FF]/.test(shown)?'class="he"':`class="tr" title="${esc(x)}"${title&&lang!=="en"&&shown===(TRT()[x]||{}).en?' lang="en"':""}`};
 /* ---------------------------------------------------------------- shared pictures */
 function dumbbell(K,kn){
   const C={};(K.coalition_k25||[]).forEach(r=>{(C[r.vt+":"+r.bt]??={})[r.side]=r});
@@ -597,15 +607,15 @@ function pol(){
     <div id="pol-parties"></div>
   </div></section>
   <section class="band alt"><div class="wrap grid2">
-    <div><h2>${esc(t("dir_h"))}</h2><div class="ctrl"><input type="search" id="pol-q" placeholder="${esc(t("search_mk"))}" dir="auto"><select id="pol-f" aria-label="${esc(t("party"))}"></select></div><div class="scroll" id="pol-table"></div></div>
+    <div><h2>${esc(t("dir_h"))}</h2>${t("tr_note")?`<p class="note">${esc(t("tr_note"))}</p>`:""}<div class="ctrl"><input type="search" id="pol-q" placeholder="${esc(t("search_mk"))}" dir="auto"><select id="pol-f" aria-label="${esc(t("party"))}"></select></div><div class="scroll" id="pol-table"></div></div>
     <div id="pol-mk" style="align-self:start;position:sticky;top:110px"><h2>${esc(t("mk_h"))}</h2><p class="note">${esc(t("mk_choose"))}</p></div>
   </div></section>
-  <section class="band"><div class="wrap"><h2>${esc(t("laws_h"))}</h2><p class="note">${esc(t("laws_p"))}</p><div id="pol-laws"></div></div></section>`;
+  <section class="band"><div class="wrap"><h2>${esc(t("laws_h"))}</h2><p class="note">${esc(t("laws_p"))}</p>${t("tr_note")?`<p class="note">${esc(t("tr_note"))}</p>`:""}<div id="pol-laws"></div></div></section>`;
 }
 function facBars(F){
   if(!F||!F.length)return "";
   const f=F.map(x=>({...x,r:1000*x.breaks/x.mk_votes})).sort((a,b)=>b.r-a.r),m=Math.max(...f.map(x=>x.r),1e-9);
-  return f.map(x=>`<div class="hb"><span class="he">${esc(x.name)}</span><div class="bar"><i style="width:${(100*x.r/m).toFixed(1)}%"></i></div><span class="n end">${fx(x.r,1)}</span></div>`).join("");
+  return f.map(x=>`<div class="hb"><span ${hc(x.name)}>${esc(nm(x.name))}</span><div class="bar"><i style="width:${(100*x.r/m).toFixed(1)}%"></i></div><span class="n end">${fx(x.r,1)}</span></div>`).join("");
 }
 // Dissent as PolyInt defines it: the MK's for / against / abstain differs from the option chosen by more than half of
 // their party's members who cast one; not voting or only being present never counts. Older data has only "breaks".
@@ -620,29 +630,29 @@ function polBind(){
     $("#pol-h").textContent=t("pol_h_k",k);
     const fl=(K.faction_list||[]).filter(f=>f.knesset===k&&f.mk_votes>=1000).sort((a,b)=>b.coalition_share-a.coalition_share||b.mks-a.mks);
     $("#pol-parties").innerHTML=fl.length?`<div class="key"><span><i style="background:var(--teal)"></i>${esc(t("coalition"))}</span><span><i style="background:var(--plum)"></i>${esc(t("opposition"))}</span><span class="note">${esc(t("seats_note"))}</span></div>`+
-      fl.map(f=>`<div class="hb" style="grid-template-columns:minmax(0,16em) minmax(0,1fr) 7.5em"><span class="he">${esc(f.name)}</span><div class="seat">${Array.from({length:f.mks},()=>`<i class="${f.coalition_share>0.5?"":"o"}"></i>`).join("")}</div><span class="note end" style="white-space:nowrap">${esc(t("pct_coal",pct(f.coalition_share)))}</span></div>`).join(""):"";
-    const fs=[...new Set(ms.map(m=>m.faction))].sort();
-    const cur=$("#pol-f").value; $("#pol-f").innerHTML=`<option value="">${esc(t("all_parties"))}</option>`+fs.map(f=>`<option${f===cur?" selected":""}>${esc(f)}</option>`).join("");
+      fl.map(f=>`<div class="hb" style="grid-template-columns:minmax(0,16em) minmax(0,1fr) 7.5em"><span ${hc(f.name)}>${esc(nm(f.name))}</span><div class="seat">${Array.from({length:f.mks},()=>`<i class="${f.coalition_share>0.5?"":"o"}"></i>`).join("")}</div><span class="note end" style="white-space:nowrap">${esc(t("pct_coal",pct(f.coalition_share)))}</span></div>`).join(""):"";
+    const fs=[...new Set(ms.map(m=>m.faction))].sort((a,b)=>nm(a).localeCompare(nm(b),loc()));
+    const cur=$("#pol-f").value; $("#pol-f").innerHTML=`<option value="">${esc(t("all_parties"))}</option>`+fs.map(f=>`<option value="${esc(f)}"${f===cur?" selected":""}>${esc(nm(f))}</option>`).join("");
     table();
   };
   let shown=25;
   const table=()=>{
     const k=+$("#pol-k").value,q=$("#pol-q").value.trim().toLowerCase(),f=$("#pol-f").value;
-    const ms=P.filter(m=>m.knesset===k&&(!f||m.faction===f)&&(!q||m.name.toLowerCase().includes(q)||m.faction.toLowerCase().includes(q))).sort((a,b)=>b.votes-a.votes);
-    $("#pol-table").innerHTML=scoreRows(ms.slice(0,shown).map(m=>`<tr class="click" data-mk="${esc(m.mk)}"><td class="he">${esc(m.name)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(...dz(m))}</td></tr>`).join(""),[[t("col_mk")],[t("col_party")],[t("col_votes"),1],[t("col_for"),1],[DL(),1]])+`<p class="note">${esc(t("shown_mks",nf(Math.min(shown,ms.length)),nf(ms.length)))} ${esc(DN())}</p>`+(shown<ms.length?`<button class="ghost" type="button" id="pol-more">${esc(t("more_mks"))}</button>`:"");
+    const ms=P.filter(m=>m.knesset===k&&(!f||m.faction===f)&&(!q||[m.name,m.faction,nm(m.name),nm(m.faction)].some(x=>x.toLowerCase().includes(q)))).sort((a,b)=>b.votes-a.votes);
+    $("#pol-table").innerHTML=scoreRows(ms.slice(0,shown).map(m=>`<tr class="click" data-mk="${esc(m.mk)}"><td ${hc(m.name)}>${esc(nm(m.name))}</td><td ${hc(m.faction)}>${esc(nm(m.faction))}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(...dz(m))}</td></tr>`).join(""),[[t("col_mk")],[t("col_party")],[t("col_votes"),1],[t("col_for"),1],[DL(),1]])+`<p class="note">${esc(t("shown_mks",nf(Math.min(shown,ms.length)),nf(ms.length)))} ${esc(DN())}</p>`+(shown<ms.length?`<button class="ghost" type="button" id="pol-more">${esc(t("more_mks"))}</button>`:"");
     const more=$("#pol-more");if(more)more.onclick=()=>{shown+=50;table()};
   };
   $("#pol-table").addEventListener("click",e=>{const r=e.target.closest("tr[data-mk]");if(r)mk(+r.dataset.mk)});
   $("#pol-k").onchange=()=>{shown=25;draw()};$("#pol-q").oninput=()=>{shown=25;table()};$("#pol-f").onchange=()=>{shown=25;table()};draw();
   const L=K.recent_laws, idName=Object.fromEntries((K.faction_list||[]).map(f=>[f.id,f]));
   $("#pol-laws").innerHTML=L?L.slice(0,20).map(l=>{const y=l.factions.reduce((s,f)=>s+f.for,0),n=l.factions.reduce((s,f)=>s+f.n,0);
-    return `<div class="law"><div class="he" style="font-weight:600">${esc(l.title)}</div><div class="meta">${esc(ltr((l.when||"").slice(0,10)))} · ${esc(t("for_against",nf(y),nf(n-y)))} · ${esc(t(y>n-y?"passed":"rejected"))}</div><div class="fs">${l.factions.sort((a,b)=>b.n-a.n).map(f=>{const F=idName[f.faction];return `<span><span class="he">${esc(F?F.name:t("faction_n",f.faction))}</span><span><span class="pbar"><i style="width:${(100*f.for/f.n).toFixed(0)}%;background:${F&&F.coalition_share>0.5?"var(--teal)":"var(--plum)"}"></i></span>${pct(f.for/f.n)}</span></span>`}).join("")}</div></div>`}).join(""):missing(t("m_laws"));
+    return `<div class="law"><div ${hc(l.title,1)} style="font-weight:600">${esc(ti(l.title))}</div><div class="meta">${esc(ltr((l.when||"").slice(0,10)))} · ${esc(t("for_against",nf(y),nf(n-y)))} · ${esc(t(y>n-y?"passed":"rejected"))}</div><div class="fs">${l.factions.sort((a,b)=>b.n-a.n).map(f=>{const F=idName[f.faction];return `<span>${F?`<span ${hc(F.name)}>${esc(nm(F.name))}</span>`:`<span>${esc(t("faction_n",f.faction))}</span>`}<span><span class="pbar"><i style="width:${(100*f.for/f.n).toFixed(0)}%;background:${F&&F.coalition_share>0.5?"var(--teal)":"var(--plum)"}"></i></span>${pct(f.for/f.n)}</span></span>`}).join("")}</div></div>`}).join(""):missing(t("m_laws"));
 }
 function mk(id){
   const P=D.k.mk_profiles.filter(m=>m.mk===id).sort((a,b)=>b.knesset-a.knesset); if(!P.length)return;
   const tot=P.reduce((s,m)=>s+m.votes,0),br=P.reduce((s,m)=>s+dz(m)[0],0),bd=P.reduce((s,m)=>s+dz(m)[1],0);
-  $("#pol-mk").innerHTML=`<h2 class="he mkname">${esc(P[0].name)}</h2><p class="note">${esc(t("mk_votes_in",nf(tot),P.length))}${P[0].gender?" · "+esc(mp("G",P[0].gender)):""} · ${esc(t(HAS_DZ()?"mk_rate_d":"mk_rate_b",per1k(br,bd)))}</p>`+
-    scoreRows(P.map(m=>`<tr><td>${kopt(m.knesset)}</td><td class="he">${esc(m.faction)}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(...dz(m))}</td><td class="n">${pct(m.coalition_share)}</td></tr>`).join(""),[[t("col_knesset")],[t("col_party")],[t("col_votes"),1],[t("col_for"),1],[DL(),1],[t("col_incoal"),1]])+
+  $("#pol-mk").innerHTML=`<h2 ${hc(P[0].name)} style="text-align:start">${esc(nm(P[0].name))}</h2><p class="note">${esc(t("mk_votes_in",nf(tot),P.length))}${P[0].gender?" · "+esc(mp("G",P[0].gender)):""} · ${esc(t(HAS_DZ()?"mk_rate_d":"mk_rate_b",per1k(br,bd)))}</p>`+
+    scoreRows(P.map(m=>`<tr><td>${kopt(m.knesset)}</td><td ${hc(m.faction)}>${esc(nm(m.faction))}</td><td class="n">${nf(m.votes)}</td><td class="n">${pct(m.for/m.votes)}</td><td class="n">${per1k(...dz(m))}</td><td class="n">${pct(m.coalition_share)}</td></tr>`).join(""),[[t("col_knesset")],[t("col_party")],[t("col_votes"),1],[t("col_for"),1],[DL(),1],[t("col_incoal"),1]])+
     `<p class="note">${esc(DN())} ${esc(t("mk_foot",ltr(P[P.length-1].first_day),ltr(P[0].last_day)))}</p>`;
   $("#pol-mk").scrollIntoView({block:"nearest"});
 }
@@ -670,7 +680,7 @@ function pollBind(){
   const FL=K.faction_list||[], byId=Object.fromEntries(FL.map(f=>[f.id,f]));
   let chosen=new Set();
   const chips=()=>{const k=+$("#pl-k").value;
-    $("#pl-chips").innerHTML=FL.filter(f=>f.knesset===k&&f.mk_votes>=1000).sort((a,b)=>b.mks-a.mks).map(f=>`<button type="button" class="chip ${f.coalition_share>0.5?"":"o"}" data-f="${f.id}" aria-pressed="${chosen.has(f.id)}"><span class="he">${esc(f.name)}</span> · ${nf(f.mks)}</button>`).join("");
+    $("#pl-chips").innerHTML=FL.filter(f=>f.knesset===k&&f.mk_votes>=1000).sort((a,b)=>b.mks-a.mks).map(f=>`<button type="button" class="chip ${f.coalition_share>0.5?"":"o"}" data-f="${f.id}" aria-pressed="${chosen.has(f.id)}"><span ${hc(f.name)}>${esc(nm(f.name))}</span> · ${nf(f.mks)}</button>`).join("");
     if(K.gender_known){const gs=[...new Set(K.mk_profiles.filter(m=>m.knesset===k).map(m=>m.gender).filter(Boolean))];const g=$("#pl-g"),cur=g.value;g.innerHTML=`<option value="">${esc(t("any_gender"))}</option>`+gs.map(x=>`<option value="${esc(x)}"${x===cur?" selected":""}>${esc(mp("G",x))}</option>`).join("")}};
   const out=()=>{
     const k=+$("#pl-k").value, sd=$("#pl-side").value, g=K.gender_known?$("#pl-g").value:"";
@@ -679,7 +689,7 @@ function pollBind(){
     const agg=ms=>{const v=ms.reduce((s,m)=>s+m.votes,0);return {n:ms.length,v,f:ms.reduce((s,m)=>s+m.for,0)/(v||1),b:ms.reduce((s,m)=>s+dz(m)[0],0),bv:ms.reduce((s,m)=>s+dz(m)[1],0),c:ms.reduce((s,m)=>s+m.coalition_share*m.votes,0)/(v||1)}};
     const a=agg(coh),w=agg(all);
     $("#pl-out").innerHTML=`<h3>${esc(t(chosen.size||sd||g?"your_cohort":"whole"))}</h3>`+scoreRows([[t("r_mks"),nf(a.n),nf(w.n)],[t("r_votes"),nf(a.v),nf(w.v)],[t("r_for"),pct(a.f,1),pct(w.f,1)],[t(HAS_DZ()?"r_dz_d":"r_dz_b"),per1k(a.b,a.bv),per1k(w.b,w.bv)],[t("r_coal"),pct(a.c),pct(w.c)]].map(r=>`<tr><td>${esc(r[0])}</td><td class="n"><b>${r[1]}</b></td><td class="n">${r[2]}</td></tr>`).join(""),[[t("col_measure")],[t("col_cohort"),1],[t("col_all"),1]])+
-      `<p class="note">${coh.length?t("members",coh.slice(0,12).map(m=>`<span class="he-i">${esc(m.name)}</span>`).join(" · "),coh.length>12?nf(coh.length-12):0):esc(t("no_match"))}</p>`;
+      `<p class="note">${coh.length?t("members",coh.slice(0,12).map(m=>`<span class="he-i">${esc(nm(m.name))}</span>`).join(" · "),coh.length>12?nf(coh.length-12):0):esc(t("no_match"))}</p>`;
     const T=(K.faction_vote_types||[]).filter(x=>x.knesset===k&&(!chosen.size||chosen.has(x.faction))&&(!sd||side((byId[x.faction]||{}).coalition_share||0)===sd));
     const by={};T.forEach(x=>{const y=by[x.vtype]??={n:0,f:0};y.n+=x.n;y.f+=x.for});
     const order=["third_reading","first_reading","preliminary_reading","second_reading","reservation","no_confidence","agenda_motion"];
@@ -692,8 +702,8 @@ function pollBind(){
     $("#pl-mh").textContent=t("matrix_h_k",k);
     if(!ids.length){$("#pl-matrix").innerHTML=`<p class="note">${esc(t("not_enough"))}</p>`;return}
     const cell=v=>v==null?`<div style="background:var(--soft)"></div>`:`<div title="${pct(v)}" style="background:color-mix(in srgb,var(--teal) ${Math.round(100*v)}%,var(--bg));color:${v>0.55?"var(--bg)":"var(--ink)"}">${Math.round(100*v)}</div>`;
-    $("#pl-matrix").innerHTML=`<div class="heat" style="grid-template-columns:minmax(8em,14em) repeat(${ids.length},minmax(28px,1fr));min-width:${200+ids.length*30}px"><div class="lab"></div>${ids.map(i=>`<div class="col he" title="${esc(byId[i].name)}">${esc(byId[i].name)}</div>`).join("")}`+
-      ids.map(i=>`<div class="lab he" title="${esc(byId[i].name)}" style="color:${byId[i].coalition_share>0.5?"var(--teal)":"var(--plum)"}">${esc(byId[i].name)}</div>`+ids.map(j=>i===j?`<div style="background:var(--rule)"></div>`:cell(m[i+"-"+j])).join("")).join("")+`</div><p class="note">${esc(t("matrix_note"))}</p>`;
+    $("#pl-matrix").innerHTML=`<div class="heat" style="grid-template-columns:minmax(8em,14em) repeat(${ids.length},minmax(28px,1fr));min-width:${200+ids.length*30}px"><div class="lab"></div>${ids.map(i=>`<div class="col${isHe(byId[i].name)?" he":""}" title="${esc(byId[i].name)}">${esc(nm(byId[i].name))}</div>`).join("")}`+
+      ids.map(i=>`<div class="lab${isHe(byId[i].name)?" he":""}" title="${esc(byId[i].name)}" style="color:${byId[i].coalition_share>0.5?"var(--teal)":"var(--plum)"}">${esc(nm(byId[i].name))}</div>`+ids.map(j=>i===j?`<div style="background:var(--rule)"></div>`:cell(m[i+"-"+j])).join("")).join("")+`</div><p class="note">${esc(t("matrix_note"))}</p>`;
   };
   const all=()=>{chips();out();matrix()};
   $("#pl-chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=+b.dataset.f;chosen.has(f)?chosen.delete(f):chosen.add(f);b.setAttribute("aria-pressed",chosen.has(f));out()});
@@ -718,15 +728,15 @@ function forecasts(){
         <div class="scroll">${scoreRows(VB.scores.map((s,i)=>`<tr${i==VB.scores.length-1?' style="font-weight:600"':""}><td>${esc(mp("MODEL",s.model)||s.model)}</td><td class="n">${pct(s.accuracy,1)}</td><td class="n">${s.auc==null?"—":fx(s.auc,3)}</td><td class="n">${fx(s.brier,3)}</td></tr>`).join(""),[[t("col_know")],[t("col_acc"),1],["AUC",1],["Brier",1]])}</div>
         <p class="note">${esc(t("mkv_note",ltr(fx(VB.break_share_pct,2)+"%"),pct(VB.hindsight_faction_accuracy,1)))}</p>`:missing(t("m_vb"))}</div>
     </div></div></section>
-  <section class="band alt"><div class="wrap"><h2>${esc(t("open_h"))}</h2>
+  <section class="band alt"><div class="wrap"><h2>${esc(t("open_h"))}</h2>${t("tr_note")?`<p class="note">${esc(t("tr_note"))}</p>`:""}
     <div class="ctrl"><input type="search" id="fc-q" placeholder="${esc(t("search_bill"))}" dir="auto"><select id="fc-s" aria-label="${esc(t("stage"))}"><option value="">${esc(t("all_stages"))}</option><option value="2">${esc(ST[2])}</option><option value="1">${esc(ST[1])}</option><option value="0">${esc(ST[0])}</option></select></div>
     <div class="scroll" id="fc-t"></div><p class="note" id="fc-n"></p><button class="ghost" id="fc-more" type="button">${esc(t("more_bills"))}</button></div></section>`;
 }
 function forecastsBind(){
   const K=D.k,BF=K.bill_forecast,ST=I[lang].STAGES||I.en.STAGES;let shown=15;
   const draw=()=>{const q=$("#fc-q").value.trim(),st=$("#fc-s").value;
-    const sel=K.forecasts.filter(r=>(!q||r.name.includes(q))&&(st===""||String(r.stage)===st));
-    $("#fc-t").innerHTML=scoreRows(sel.slice(0,shown).map(r=>`<tr><td class="he">${esc(r.name)}</td><td>${esc(mp("TYPES",r.type))}</td><td>${esc(ST[r.stage])}${r.last_vote_day?'<div class="meta">'+esc(t("last_vote",ltr(r.last_vote_day)))+"</div>":""}</td><td class="n"><span class="pbar"><i style="width:${(100*r.p).toFixed(1)}%"></i></span>${pct(r.p,1)}</td></tr>`).join(""),[[t("col_bill")],[t("col_type")],[t("col_stage")],[t("col_chance"),1]]);
+    const sel=K.forecasts.filter(r=>(!q||r.name.includes(q)||ti(r.name).toLowerCase().includes(q.toLowerCase()))&&(st===""||String(r.stage)===st));
+    $("#fc-t").innerHTML=scoreRows(sel.slice(0,shown).map(r=>`<tr><td ${hc(r.name,1)}>${esc(ti(r.name))}</td><td>${esc(mp("TYPES",r.type))}</td><td>${esc(ST[r.stage])}${r.last_vote_day?'<div class="meta">'+esc(t("last_vote",ltr(r.last_vote_day)))+"</div>":""}</td><td class="n"><span class="pbar"><i style="width:${(100*r.p).toFixed(1)}%"></i></span>${pct(r.p,1)}</td></tr>`).join(""),[[t("col_bill")],[t("col_type")],[t("col_stage")],[t("col_chance"),1]]);
     const rest=BF.open_bills-K.forecasts.length;$("#fc-more").hidden=shown>=sel.length;
     $("#fc-n").textContent=t("fc_n",nf(Math.min(shown,sel.length)),nf(sel.length),nf(BF.open_by_stage["2"]||0),nf(BF.open_by_stage["1"]||0),nf(BF.open_by_stage["0"]||0))+(rest>0?t("fc_rest",nf(rest)):"")};
   $("#fc-q").oninput=()=>{shown=15;draw()};$("#fc-s").onchange=()=>{shown=15;draw()};$("#fc-more").onclick=()=>{shown+=50;draw()};draw();
@@ -759,7 +769,7 @@ const SCRIPT={en:/^[\p{Script=Latin}\s.'’-]+$/u,he:/\p{Script=Hebrew}/u,ru:/\p
 function evidence(G){
   const CL=Object.fromEntries(G.claims.map(c=>[c.id,c])),E=Object.fromEntries(G.entities.map(e=>[e.id,e]));
   // show each actor in the reader's script when the record has such a name, else in Latin script, else as recorded
-  const disp=e=>(e.al||[]).find(a=>SCRIPT[lang].test(a))||(e.al||[]).find(a=>SCRIPT.en.test(a))||e.n;
+  const disp=e=>(e.al||[]).find(a=>SCRIPT[lang].test(a))||(lang!=="he"&&nm(e.n)!==e.n?nm(e.n):null)||(e.al||[]).find(a=>SCRIPT.en.test(a))||e.n;
   const byNode={};G.connections.forEach(c=>{(byNode[c.f]??=[]).push(c);(byNode[c.t]??=[]).push(c)});
   const actors=G.entities.filter(e=>e.k==="actor").sort((a,b)=>b.m-a.m);
   $("#ev-pilot").textContent=t("ev_pilot",nf(G.claims.length),nf(actors.length),nf(G.about.passages));
@@ -816,9 +826,9 @@ function route(keepScroll){
   if(!keepScroll)window.scrollTo(0,0);
 }
 applyLang(pickLang());
-$("#lang").addEventListener("change",e=>{applyLang(e.target.value);route(true)});
+$("#lang").addEventListener("change",e=>{applyLang(e.target.value);resetTr();route(true)});
 window.addEventListener("hashchange",()=>route());
-Promise.all([load("knesset.json"),load("sources.json").catch(()=>null)]).then(([k,s])=>{D.k=k;D.s=s;
+Promise.all([load("knesset.json"),load("sources.json").catch(()=>null),load("i18n.json").catch(()=>null)]).then(([k,s,tr])=>{D.k=k;D.s=s;D.t=tr;resetTr();
   applyLang(lang);route();
   load("evidence.json").then(e=>{D.e=e;if((location.hash||"")==="#news"&&$("#elist"))evidence(e)}).catch(()=>{});
 }).catch(e=>{$("#main").innerHTML=`<section class="band"><div class="wrap"><p class="note">${esc(t("loadErr",e.message))}</p></div></section>`});
