@@ -1022,9 +1022,9 @@ function netUI(){
     const colOf=l=>{if(NS.metric!=="issues")return NS.metric==="un"?"var(--plum)":"var(--teal)";const ag=l.meta.reduce((s,m)=>s+m.p.agree.length,0),di=l.meta.reduce((s,m)=>s+m.p.disagree.length,0);return ag>=di?"var(--teal)":"var(--plum)"};
     const arc=(p,q)=>{const mx_=(p[0]+q[0])/2,my=(p[1]+q[1])/2-Math.min(80,Math.hypot(q[0]-p[0],q[1]-p[1])/4);return `M${p[0]} ${p[1]}Q${mx_} ${my} ${q[0]} ${q[1]}`};
     const selSet=new Set(selIso);
-    svg.innerHTML=`<path d="${W.sphere}" fill="var(--soft)" stroke="var(--rule)"/>`+Object.entries(W.countries).map(([iso,c])=>c.dot?`<circle class="cty${selSet.has(iso)?" on":""}" data-iso="${esc(iso)}" cx="${c.c[0]}" cy="${c.c[1]}" r="2.6"><title>${esc(cName(iso,c.name))}</title></circle>`:`<path class="cty${selSet.has(iso)?" on":""}" data-iso="${esc(iso)}" d="${c.d}"><title>${esc(cName(iso,c.name))}</title></path>`).join("")+
+    svg.innerHTML=`<path d="${W.sphere}" fill="var(--soft)" stroke="var(--rule)"/>`+Object.entries(W.countries).map(([iso,c])=>c.dot?`<circle class="cty${selSet.has(iso)?" on":""}" data-iso="${esc(iso)}" data-r="2.6" cx="${c.c[0]}" cy="${c.c[1]}" r="2.6"><title>${esc(cName(iso,c.name))}</title></circle>`:`<path class="cty${selSet.has(iso)?" on":""}" data-iso="${esc(iso)}" d="${c.d}"><title>${esc(cName(iso,c.name))}</title></path>`).join("")+
       arr.map(l=>`<path class="geo-l" data-pair="${esc(l.a+"|"+l.b)}" d="${arc(at(l.a),at(l.b))}" fill="none" stroke="${colOf(l)}" stroke-opacity=".7" stroke-width="${0.8+4*Math.abs(l.v)/mx}"/>`).join("")+
-      selIso.map(iso=>C(iso)?`<circle cx="${C(iso)[0]}" cy="${C(iso)[1]}" r="4" fill="var(--ink)"/>`:"").join("");
+      selIso.map(iso=>C(iso)?`<circle cx="${C(iso)[0]}" cy="${C(iso)[1]}" data-r="4" r="4" fill="var(--ink)" pointer-events="none"/>`:"").join("");
     svg.onclick=e=>{const l=e.target.closest("[data-pair]");if(l)return pairInfo(...l.dataset.pair.split("|"));
       const p=e.target.closest("[data-iso]");if(!p)return;const c="C:"+p.dataset.iso;
       if(e.ctrlKey||e.metaKey||e.shiftKey){NS.sel=NS.sel.includes(c)?NS.sel.filter(x=>x!==c):[...NS.sel,c]}else NS.sel=[c];
@@ -1046,8 +1046,15 @@ function netUI(){
       z.innerHTML=`<button type="button" data-z="in" aria-label="${esc(t("zoom_in"))}" title="${esc(t("zoom_in"))}">+</button><button type="button" data-z="out" aria-label="${esc(t("zoom_out"))}" title="${esc(t("zoom_out"))}">−</button><button type="button" data-z="reset" aria-label="${esc(t("zoom_reset"))}" title="${esc(t("zoom_reset"))}">⟲</button>`;
       wrap.appendChild(z)}
     const set=v=>{const minW=W.w/24;let [x,y,w,h]=v;if(w<minW){const k=minW/w;x-=(w*k-w)/2;y-=(h*k-h)/2;w*=k;h*=k}if(w>W.w){w=W.w;h=W.h}
-      x=Math.max(-w*0.25,Math.min(W.w-w*0.75,x));y=Math.max(-h*0.25,Math.min(W.h-h*0.75,y));NS.vb=[x,y,w,h];svg.setAttribute("viewBox",NS.vb.join(" "))};
-    const zoomAt=(f,cx,cy)=>{const [x,y,w,h]=NS.vb;cx??=x+w/2;cy??=y+h/2;set([cx-(cx-x)*f,cy-(cy-y)*f,w*f,h*f])};
+      x=Math.max(-w*0.25,Math.min(W.w-w*0.75,x));y=Math.max(-h*0.25,Math.min(W.h-h*0.75,y));NS.vb=[x,y,w,h];svg.setAttribute("viewBox",NS.vb.join(" "));sizePts()};
+    const sizePts=()=>{const k=NS.vb[2]/W.w;svg.querySelectorAll("circle[data-r]").forEach(c=>c.setAttribute("r",(+c.dataset.r*k).toFixed(3)))};
+    sizePts();
+    const zoomAt=(f,cx,cy)=>{const [x,y,w,h]=NS.vb;
+      if(cx==null){const pts=NS.sel.map(c=>(W.countries[c.slice(2)]||{}).c).filter(Boolean);   // + and − zoom on the selected countries
+        const inView=pts.filter(p=>p[0]>=x&&p[0]<=x+w&&p[1]>=y&&p[1]<=y+h);
+        if(inView.length){cx=inView.reduce((a,p)=>a+p[0],0)/inView.length;cy=inView.reduce((a,p)=>a+p[1],0)/inView.length;
+          if(f<1){set([cx-w*f/2,cy-h*f/2,w*f,h*f]);return}}}
+      cx??=x+w/2;cy??=y+h/2;set([cx-(cx-x)*f,cy-(cy-y)*f,w*f,h*f])};
     z.onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const k=b.dataset.z;if(k==="reset")set([0,0,W.w,W.h]);else zoomAt(k==="in"?0.6:1/0.6)};
     const pt=e=>{const r=svg.getBoundingClientRect(),[x,y,w,h]=NS.vb;return [x+(e.clientX-r.left)/r.width*w,y+(e.clientY-r.top)/r.height*h]};
     svg.onwheel=e=>{if(NS.level!=="country")return;e.preventDefault();const [cx,cy]=pt(e);zoomAt(e.deltaY<0?0.8:1.25,cx,cy)};
