@@ -112,6 +112,7 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 .tie.k-member{border-color:var(--teal)}.tie.k-votes_like{border-color:var(--ink)}.tie.k-reported{border-color:var(--warn)}
 @media(max-width:860px){.netgrid{grid-template-columns:minmax(0,1fr)}}
 .pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.82em;border:1px solid var(--rule);margin-inline-end:6px}.pill.pos,b.pos{color:var(--teal)}.pill.pos{background:var(--teal2);border-color:transparent}.pill.neg,b.neg{color:var(--plum)}.pill.neg{background:var(--plum2);border-color:transparent}.pill.spl{border-style:dashed}.pill.warnp{color:var(--warn);border-color:var(--warn)}.iss{border-block-end:1px solid var(--rule);padding:10px 0}.iss-q{font-weight:600}.iss-s{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px}.iss.inf{opacity:.75}
+.netwin{border:1px solid var(--rule);border-radius:8px;padding:12px;background:var(--bg);margin-top:12px}.netwin.full{position:fixed;inset:0;z-index:50;overflow:auto;border-radius:0;margin:0;padding:16px 20px}.netwin.full .netgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.nwbar[hidden]{display:none}.nwbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}.nwbar .srch{flex:1 1 16em;min-width:12em}.nwbar .srch.sm{flex:0 1 14em}.nwcanvas{resize:vertical;overflow:auto;min-height:280px}.cty{fill:var(--rule);stroke:var(--bg);stroke-width:.4;cursor:pointer}.cty:hover{fill:var(--teal2)}.cty.on{fill:var(--teal)}.geo-l{cursor:pointer}.geo-l:hover{stroke-opacity:1}
 </style>
 
 <header><div class="wrap">
@@ -812,7 +813,7 @@ Object.entries(NET_I18N).forEach(([l,o])=>Object.assign(I[l],o));
 /* ---------------------------------------------------------------- network */
 const tf=(k,o)=>String(t(k)).replace(/\{(\w+)\}/g,(_,x)=>o[x]??"");
 const NK={member:"--teal",votes_like:"--ink",agrees:"--mute",reported:"--warn"};
-const nodeName=n=>!n?"?":(n.names[lang]||(lang!=="he"&&n.names.en)||n.names.he||n.names.orig||Object.values(n.names)[0]||n.id);
+const nodeName=n=>!n?"?":n.kind==="country"&&D.world?cName(n.id.slice(2),n.names.en):(n.names[lang]||(lang!=="he"&&n.names.en)||n.names.he||n.names.orig||Object.values(n.names)[0]||n.id);
 let NET=null,NETI=null;
 function netIndex(N){
   const byId=new Map(N.nodes.map(n=>[n.id,n])),adj=new Map();
@@ -820,13 +821,62 @@ function netIndex(N){
   const keys=N.nodes.map(n=>[n,[...new Set(Object.values(n.names))].join(" ").toLowerCase()]);
   return {byId,adj,keys};
 }
+const NET2_I18N={
+en:{lv:"Show ties between",lv_person:"People and bodies",lv_party:"Parties and organisations",lv_country:"Countries",enlarge:"Enlarge",shrink:"Close large view",
+ gA:"Members of",gB:"with members of",any:"anyone",g_pick:"Type a party, organisation or country",
+ mt:"Countries are linked by",mt_news:"Ties between their actors (news)",mt_issues:"Issues: agree and disagree",mt_un:"UN General Assembly voting disagreement",mt_border:"Shared border",mt_lang:"Common official language",mt_dist:"Distance",mt_trade:"Trade (not loaded yet)",
+ bloc:"Treat the selection as one bloc",sel_hint:"Click a country to focus on it; Ctrl- or Shift-click to add more (two: bilateral, three: trilateral, more: a bloc).",
+ agg_n:"{n} ties ({k})",drill:"The ties behind this link",no_geo:"No GeoInt data for this country yet.",
+ pair_h:"{a} and {b}",g_contig:"Shared border",g_lang:"Common official language",g_dist:"Distance",g_un:"UN voting disagreement ({y})",g_agree:"Issues they agree on",g_dis:"Issues they disagree on",
+ km:"{n} km",yes:"yes",no:"no",members_ties:"Ties between their actors",map_note:"Map: Natural Earth 1:110m (public domain). Lines are records, not judgements; trade appears once the trade data is loaded.",sel:"Selected",clear:"Clear"},
+he:{lv:"הצגת קשרים בין",lv_person:"אנשים וגופים",lv_party:"מפלגות וארגונים",lv_country:"מדינות",enlarge:"הגדלה",shrink:"סגירת התצוגה המוגדלת",
+ gA:"חברי",gB:"עם חברי",any:"כל אחד",g_pick:"הקלידו מפלגה, ארגון או מדינה",
+ mt:"המדינות מחוברות לפי",mt_news:"קשרים בין השחקנים שלהן (חדשות)",mt_issues:"סוגיות: הסכמה ואי-הסכמה",mt_un:"אי-הסכמה בהצבעות בעצרת הכללית של האו״ם",mt_border:"גבול משותף",mt_lang:"שפה רשמית משותפת",mt_dist:"מרחק",mt_trade:"סחר (טרם נטען)",
+ bloc:"התייחסות לבחירה כגוש אחד",sel_hint:"לחצו על מדינה כדי להתמקד בה; Ctrl או Shift ולחיצה להוספה (שתיים: דו-צדדי, שלוש: תלת-צדדי, יותר: גוש).",
+ agg_n:"{n} קשרים ({k})",drill:"הקשרים שמאחורי החיבור",no_geo:"אין עדיין נתוני GeoInt למדינה זו.",
+ pair_h:"{a} ו{b}",g_contig:"גבול משותף",g_lang:"שפה רשמית משותפת",g_dist:"מרחק",g_un:"אי-הסכמה בהצבעות באו״ם ({y})",g_agree:"סוגיות שבהן הן מסכימות",g_dis:"סוגיות שבהן הן חלוקות",
+ km:"{n} ק״מ",yes:"כן",no:"לא",members_ties:"קשרים בין השחקנים שלהן",map_note:"מפה: Natural Earth בקנה מידה 1:110 מיליון (נחלת הכלל). קווים הם רשומות, לא שיפוט; הסחר יופיע כשנתוני הסחר ייטענו.",sel:"נבחרו",clear:"ניקוי"},
+ru:{lv:"Показать связи между",lv_person:"Людьми и органами",lv_party:"Партиями и организациями",lv_country:"Странами",enlarge:"Увеличить",shrink:"Закрыть большой вид",
+ gA:"Члены",gB:"с членами",any:"кто угодно",g_pick:"Введите партию, организацию или страну",
+ mt:"Страны связаны по",mt_news:"Связям между их акторами (новости)",mt_issues:"Темам: согласие и несогласие",mt_un:"Расхождению в голосованиях Генассамблеи ООН",mt_border:"Общей границе",mt_lang:"Общему официальному языку",mt_dist:"Расстоянию",mt_trade:"Торговле (ещё не загружено)",
+ bloc:"Считать выбор одним блоком",sel_hint:"Нажмите на страну, чтобы выбрать её; Ctrl или Shift — добавить ещё (две: двусторонние, три: трёхсторонние, больше: блок).",
+ agg_n:"связей: {n} ({k})",drill:"Связи за этим соединением",no_geo:"Данных GeoInt по этой стране пока нет.",
+ pair_h:"{a} и {b}",g_contig:"Общая граница",g_lang:"Общий официальный язык",g_dist:"Расстояние",g_un:"Расхождение в голосованиях ООН ({y})",g_agree:"Темы, где они согласны",g_dis:"Темы, где они расходятся",
+ km:"{n} км",yes:"да",no:"нет",members_ties:"Связи между их акторами",map_note:"Карта: Natural Earth 1:110 млн (общественное достояние). Линии — записи, а не оценки; торговля появится после загрузки торговых данных.",sel:"Выбрано",clear:"Очистить"},
+ar:{lv:"عرض الروابط بين",lv_person:"الأشخاص والهيئات",lv_party:"الأحزاب والمنظمات",lv_country:"الدول",enlarge:"تكبير",shrink:"إغلاق العرض المكبّر",
+ gA:"أعضاء",gB:"مع أعضاء",any:"أيّ أحد",g_pick:"اكتب حزبًا أو منظمة أو دولة",
+ mt:"تُربط الدول حسب",mt_news:"الروابط بين فاعليها (الأخبار)",mt_issues:"القضايا: اتفاق واختلاف",mt_un:"الاختلاف في تصويت الجمعية العامة للأمم المتحدة",mt_border:"حدود مشتركة",mt_lang:"لغة رسمية مشتركة",mt_dist:"المسافة",mt_trade:"التجارة (لم تُحمّل بعد)",
+ bloc:"اعتبار المختارات كتلة واحدة",sel_hint:"انقر على دولة للتركيز عليها؛ Ctrl أو Shift مع النقر لإضافة المزيد (اثنتان: ثنائي، ثلاث: ثلاثي، أكثر: كتلة).",
+ agg_n:"{n} رابطًا ({k})",drill:"الروابط وراء هذا الاتصال",no_geo:"لا توجد بيانات GeoInt لهذه الدولة بعد.",
+ pair_h:"{a} و{b}",g_contig:"حدود مشتركة",g_lang:"لغة رسمية مشتركة",g_dist:"المسافة",g_un:"الاختلاف في تصويت الأمم المتحدة ({y})",g_agree:"قضايا تتفقان عليها",g_dis:"قضايا تختلفان عليها",
+ km:"{n} كم",yes:"نعم",no:"لا",members_ties:"الروابط بين فاعليهما",map_note:"الخريطة: Natural Earth بمقياس 1:110 مليون (ملك عام). الخطوط سجلات لا أحكام؛ تظهر التجارة بعد تحميل بياناتها.",sel:"المحدد",clear:"مسح"}};
+Object.entries(NET2_I18N).forEach(([l,o])=>Object.assign(I[l],o));
+/* country names in the reader's language, from the browser (Unicode CLDR), for any language the site adds */
+const cName=(iso3,fallback)=>{const c=((D.world||{}).all||{})[iso3]||((D.world||{}).countries||{})[iso3]||{};try{if(c.a2){const n=new Intl.DisplayNames([loc()],{type:"region"}).of(c.a2);if(n&&n!==c.a2)return n}}catch(e){}return fallback||c.name||iso3};
+const NS={level:"person",A:"",B:"",sel:[],metric:"news",bloc:false,full:false,cur:null};
+let NETAGG={};
 function network(){
   return `<section class="band"><div class="wrap">
     <p class="eyebrow">${esc(t("nw2_eb"))}</p><h1>${esc(t("nw2_h"))}</h1><p class="lede">${esc(t("nw2_lede"))}</p>
-    <div class="ctrl"><div class="srch"><input type="search" id="nt-q" placeholder="${esc(t("search_net"))}" dir="auto" autocomplete="off" aria-label="${esc(t("search_net"))}"><div class="sugg" id="nt-s" hidden></div></div>
-      <span class="chip" aria-pressed="true" id="nt-c">${esc(t("country"))}: ${lang==="he"?"ישראל":lang==="ru"?"Израиль":lang==="ar"?"إسرائيل":"Israel"}</span></div>
-    <div class="chips" id="nt-k"></div>
-    <div class="netgrid"><div><svg id="nt-g" viewBox="0 0 760 620" role="img"></svg><div class="key" id="nt-key"></div></div><div id="nt-i"><p class="note">${esc(t("net_loading"))}</p></div></div>
+    <div class="netwin${NS.full?" full":""}" id="nw">
+      <div class="nwbar">
+        <div class="srch"><input type="search" id="nt-q" placeholder="${esc(t("search_net"))}" dir="auto" autocomplete="off" aria-label="${esc(t("search_net"))}"><div class="sugg" id="nt-s" hidden></div></div>
+        <label class="meta">${esc(t("lv"))} <select id="nt-lv">${["person","party","country"].map(l=>`<option value="${l}"${NS.level===l?" selected":""}>${esc(t("lv_"+l))}</option>`).join("")}</select></label>
+        <label class="meta">${esc(t("country"))} <select id="nt-cty"><option value="">—</option></select></label>
+        <button type="button" class="chip" id="nt-full" aria-pressed="${NS.full}">${esc(NS.full?t("shrink"):t("enlarge"))}</button>
+      </div>
+      <div class="nwbar" id="nt-grp">
+        <span class="meta">${esc(t("gA"))}</span><div class="srch sm"><input id="nt-A" dir="auto" placeholder="${esc(t("any"))}" aria-label="${esc(t("gA"))}"><div class="sugg" id="nt-As" hidden></div></div>
+        <span class="meta">${esc(t("gB"))}</span><div class="srch sm"><input id="nt-B" dir="auto" placeholder="${esc(t("any"))}" aria-label="${esc(t("gB"))}"><div class="sugg" id="nt-Bs" hidden></div></div>
+      </div>
+      <div class="nwbar" id="nt-geo" hidden>
+        <label class="meta">${esc(t("mt"))} <select id="nt-mt">${["news","issues","un","border","lang","dist","trade"].map(m=>`<option value="${m}"${m==="trade"?" disabled":""}${NS.metric===m?" selected":""}>${esc(t("mt_"+m))}</option>`).join("")}</select></label>
+        <label class="meta"><input type="checkbox" id="nt-bloc"${NS.bloc?" checked":""}> ${esc(t("bloc"))}</label>
+        <span class="meta" id="nt-sel"></span>
+      </div>
+      <div class="chips" id="nt-k"></div>
+      <div class="netgrid"><div class="nwcanvas"><svg id="nt-g" viewBox="0 0 760 620" role="img"></svg><div class="key" id="nt-key"></div></div><div id="nt-i"><p class="note">${esc(t("net_loading"))}</p></div></div>
+    </div>
     <p class="note" style="margin-top:12px">${esc(t("net_note"))}</p>
   </div></section>`;
 }
@@ -836,79 +886,178 @@ function networkBind(){
   load("network.json").then(N=>{NET=N;go()}).catch(e=>{$("#nt-i").innerHTML=`<p class="note">${esc(t("loadErr",e.message))}</p>`});
 }
 const netKinds={member:true,votes_like:true,agrees:true,reported:true};
+/* lift a node to the level shown: itself, its party or organisation, or its countries */
+function lift(n,level){
+  if(!n)return [];
+  if(level==="person")return [n.id];
+  const g=n.g||[];
+  if(level==="party"){if(n.kind==="party"||n.kind==="organization"||n.kind==="country")return [n.id];const p=g.filter(x=>!x.startsWith("C:"));return p.length?p:[n.id]}
+  if(n.kind==="country")return [n.id];
+  return g.filter(x=>x.startsWith("C:"));
+}
+function membersOf(gid){const {byId}=NETI;const out=new Set([gid]);for(const n of NET.nodes){if((n.g||[]).includes(gid))out.add(n.id)}
+  for(const m of [...out]){const n=byId.get(m);if(n&&n.kind==="party")for(const x of NET.nodes)if((x.g||[]).includes(m))out.add(x.id)}return out}
+function aggregate(level){
+  const key=level+"|"+Object.entries(netKinds).filter(([k,v])=>v).map(([k])=>k).join(",")+"|"+NS.A+"|"+NS.B;
+  if(NETAGG[key])return NETAGG[key];
+  const {byId}=NETI,A=NS.A?membersOf(NS.A):null,B=NS.B?membersOf(NS.B):null;
+  const m=new Map();
+  for(const e of NET.edges){if(!netKinds[e.kind])continue;
+    if(A||B){const ok=(x,y)=>(!A||A.has(x))&&(!B||B.has(y));if(!(ok(e.s,e.t)||ok(e.t,e.s)))continue}
+    for(const a of lift(byId.get(e.s),level))for(const b of lift(byId.get(e.t),level)){if(a===b)continue;
+      const k=a<b?a+"\u0001"+b:b+"\u0001"+a;let r=m.get(k);if(!r){r={s:a<b?a:b,t:a<b?b:a,n:0,kinds:{},raw:[]};m.set(k,r)}
+      r.n++;r.kinds[e.kind]=(r.kinds[e.kind]||0)+1;if(r.raw.length<40)r.raw.push(e)}}
+  const adj=new Map();for(const r of m.values())for(const [a,b] of [[r.s,r.t],[r.t,r.s]]){if(!adj.has(a))adj.set(a,[]);adj.get(a).push({r,o:b})}
+  return NETAGG[key]={adj};
+}
 function netUI(){
-  const {byId,adj,keys}=NETI,C=NET.countries.IL||{};
+  const {byId,keys}=NETI,C=NET.countries.IL||{};
   const kinds=["member","votes_like","agrees","reported"];
   const count={};NET.edges.forEach(e=>count[e.kind]=(count[e.kind]||0)+1);
   $("#nt-k").innerHTML=kinds.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${netKinds[k]}"><i class="sw" style="background:var(${NK[k]})"></i>${esc(t("k_"+k))} · ${nf(count[k]||0)}</button>`).join("")+(C.has_votes_like?"":`<span class="note" style="align-self:center">${esc(t("no_votes_like"))}</span>`);
-  $("#nt-k").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;netKinds[b.dataset.k]=!netKinds[b.dataset.k];b.setAttribute("aria-pressed",netKinds[b.dataset.k]);show(cur)};
-  const q=$("#nt-q"),S=$("#nt-s");
-  const search=()=>{const v=q.value.trim().toLowerCase();if(!v){S.hidden=true;return}
-    const rank=n=>{const ns=Object.values(n.names).map(x=>(x||"").toLowerCase());return ns.includes(v)?0:ns.some(x=>x.startsWith(v)||x.split(/\s+/).includes(v))?1:2};const hits=keys.filter(([n,k])=>k.includes(v)).map(([n])=>n).sort((a,b)=>rank(a)-rank(b)||(b.kind==="person")-(a.kind==="person")||b.degree-a.degree).slice(0,12);
-    S.innerHTML=hits.length?hits.map(n=>`<button type="button" data-id="${esc(n.id)}"><span dir="auto">${esc(nodeName(n))}</span><small>${esc(kindLabel(n))}</small></button>`).join(""):`<p class="note" style="padding:8px">${esc(t("no_results"))}</p>`;S.hidden=false};
-  q.oninput=search;q.onfocus=search;
-  q.onkeydown=e=>{if(e.key==="Enter"){const b=S.querySelector("[data-id]");if(b){pick(b.dataset.id)}}if(e.key==="Escape")S.hidden=true};
-  S.onclick=e=>{const b=e.target.closest("[data-id]");if(b)pick(b.dataset.id)};
-  if(!window._ntc){window._ntc=1;document.addEventListener("click",e=>{const s=$("#nt-s");if(s&&!e.target.closest(".srch"))s.hidden=true})}
-  const pick=id=>{S.hidden=true;q.value="";location.hash="#network/"+encodeURIComponent(id)};
-  $("#nt-g").onclick=e=>{const g=e.target.closest("[data-id]");if(g)pick(g.dataset.id)};
-  $("#nt-i").onclick=e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();pick(a.dataset.go)}};
-  const want=decodeURIComponent((location.hash.split("/")[1]||""));
-  let cur=byId.has(want)?want:(NET.nodes.find(n=>n.names.en==="Benjamin Netanyahu")||NET.nodes.find(n=>n.kind==="person")).id;
-  show(cur);
-  function show(id){
-    cur=id;const n=byId.get(id);if(!n)return;
-    const all=(adj.get(id)||[]).filter(x=>netKinds[x.e.kind]);
-    // strongest ties first within each kind; at most 40 drawn, so the picture stays readable
-    const rank=x=>x.e.kind==="member"?3e6+(x.e.knesset||0)*1e4+(x.e.w||0):x.e.kind==="votes_like"?2e6+x.e.w*1e5:x.e.kind==="reported"?1e6+(x.e.claims||[]).length:x.e.w*1e5;
-    const ties=all.slice().sort((a,b)=>rank(b)-rank(a));
-    const drawn=[],seenO=new Set();for(const x of ties){if(seenO.has(x.o))continue;seenO.add(x.o);drawn.push(x);if(drawn.length>=40)break}
-    draw(n,drawn);info(n,ties);
+  $("#nt-k").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;netKinds[b.dataset.k]=!netKinds[b.dataset.k];b.setAttribute("aria-pressed",netKinds[b.dataset.k]);render()};
+  const finder=(input,box,filter,onpick)=>{const run=()=>{const v=input.value.trim().toLowerCase();if(!v){box.hidden=true;return}
+      const rank=n=>{const ns=Object.values(n.names).map(x=>(x||"").toLowerCase());return ns.includes(v)?0:ns.some(x=>x.startsWith(v)||x.split(/\s+/).includes(v))?1:2};
+      const hits=keys.filter(([n,k])=>filter(n)&&k.includes(v)).map(([n])=>n).sort((a,b)=>rank(a)-rank(b)||(b.degree||0)-(a.degree||0)).slice(0,12);
+      box.innerHTML=hits.length?hits.map(n=>`<button type="button" data-id="${esc(n.id)}"><span dir="auto">${esc(nodeName(n))}</span><small>${esc(kindLabel(n))}</small></button>`).join(""):`<p class="note" style="padding:8px">${esc(t("no_results"))}</p>`;box.hidden=false};
+    input.oninput=run;input.onfocus=run;
+    input.onkeydown=e=>{if(e.key==="Enter"){const b=box.querySelector("[data-id]");if(b){box.hidden=true;onpick(b.dataset.id)}}if(e.key==="Escape")box.hidden=true};
+    box.onclick=e=>{const b=e.target.closest("[data-id]");if(b){box.hidden=true;onpick(b.dataset.id)}}};
+  finder($("#nt-q"),$("#nt-s"),()=>true,id=>{$("#nt-q").value="";location.hash="#network/"+encodeURIComponent(id)});
+  const grp=n=>n.kind==="party"||n.kind==="organization"||n.kind==="country"||n.kind==="group";
+  const setG=(k,id)=>{NS[k]=id;NETAGG={};$("#nt-"+k).value=id?nodeName(byId.get(id)):"";render()};
+  finder($("#nt-A"),$("#nt-As"),grp,id=>setG("A",id));finder($("#nt-B"),$("#nt-Bs"),grp,id=>setG("B",id));
+  $("#nt-A").onchange=()=>{if(!$("#nt-A").value)setG("A","")};$("#nt-B").onchange=()=>{if(!$("#nt-B").value)setG("B","")};
+  if(NS.A)$("#nt-A").value=nodeName(byId.get(NS.A));if(NS.B)$("#nt-B").value=nodeName(byId.get(NS.B));
+  if(!window._ntc){window._ntc=1;document.addEventListener("click",e=>{document.querySelectorAll(".sugg").forEach(s=>{if(!e.target.closest(".srch"))s.hidden=true})})}
+  $("#nt-lv").onchange=e=>{NS.level=e.target.value;render()};
+  const fillCty=()=>{const W=D.world;if(!W)return;const coll=new Intl.Collator(loc());
+    const opts=Object.entries(W.all||W.countries).map(([k,c])=>[k,cName(k,c.name)]).sort((a,b)=>coll.compare(a[1],b[1]));
+    $("#nt-cty").innerHTML=`<option value="">—</option>`+opts.map(([k,n])=>`<option value="${k}"${NS.level==="country"&&NS.sel.length===1&&NS.sel[0]==="C:"+k?" selected":""}>${esc(n)}</option>`).join("")};
+  if(D.world)fillCty();else load("world.json").then(w=>{D.world=w;fillCty()}).catch(()=>{});
+  $("#nt-cty").onchange=e=>{const k=e.target.value;if(!k)return;NS.level="country";$("#nt-lv").value="country";NS.sel=["C:"+k];render()};
+  $("#nt-mt").onchange=e=>{NS.metric=e.target.value;render()};
+  $("#nt-bloc").onchange=e=>{NS.bloc=e.target.checked;render()};
+  $("#nt-full").onclick=()=>{NS.full=!NS.full;$("#nw").classList.toggle("full",NS.full);$("#nt-full").textContent=NS.full?t("shrink"):t("enlarge");$("#nt-full").setAttribute("aria-pressed",NS.full)};
+  document.onkeydown=e=>{if(e.key==="Escape"&&NS.full)$("#nt-full").click()};
+  const pick=id=>{location.hash="#network/"+encodeURIComponent(id)};
+  $("#nt-i").onclick=e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();pick(a.dataset.go)}const d=e.target.closest("[data-drill]");if(d){e.preventDefault();drill(d.dataset.drill)}};
+  const want=decodeURIComponent((location.hash.split("/").slice(1).join("/")||""));
+  NS.cur=byId.has(want)?want:(NS.cur&&byId.has(NS.cur)?NS.cur:(NET.nodes.find(n=>n.names.en==="Benjamin Netanyahu")||NET.nodes.find(n=>n.kind==="person")).id);
+  render();
+  function focusAt(level){const n=byId.get(NS.cur);const l=lift(n,level);return l[0]||NS.cur}
+  function render(){
+    $("#nt-geo").hidden=NS.level!=="country";
+    if(NS.level==="country")return mapView();
+    const id=focusAt(NS.level),n=byId.get(id)||byId.get(NS.cur);
+    const {adj}=aggregate(NS.level);
+    const ties=(adj.get(n.id)||[]).slice().sort((a,b)=>b.r.n-a.r.n);
+    draw(n,ties.slice(0,40));info(n,ties);
   }
   function kindLabel(n){
     if(n.kind==="person"&&n.info.terms){const tm=n.info.terms[0],p=byId.get(`IL:party:${tm.faction_id}`);return `${t("role_mk")} · ${p?nodeName(p):""} · ${t("kn",tm.knesset)}`}
     if(n.kind==="party"&&n.info.knesset)return `${t("kind_party")} · ${t("kn",n.info.knesset)}`;
+    if(n.kind==="country")return t("k_country");
     return t("kind_"+n.kind)+(n.from==="news"?" · "+t(/v6|v7|v8/.test((NET.countries[n.country]||{}).news_extraction||"")?"src_news2":"src_news"):"");
   }
+  function mainKind(r){return Object.entries(r.kinds).sort((a,b)=>b[1]-a[1])[0][0]}
   function draw(n,ties){
-    const W=760,H=620,cx=W/2,cy=H/2,svg=$("#nt-g");
-    const order=["member","votes_like","agrees","reported"],groups=order.map(k=>ties.filter(x=>x.e.kind===k)).filter(g=>g.length);
+    const W=760,H=620,cx=W/2,cy=H/2,svg=$("#nt-g");svg.setAttribute("viewBox","0 0 760 620");
+    const order=["member","votes_like","agrees","reported"],groups=order.map(k=>ties.filter(x=>mainKind(x.r)===k)).filter(g=>g.length);
     const total=ties.length||1;let a0=-Math.PI/2;const pos=[];
     groups.forEach(g=>{const span=2*Math.PI*g.length/total;g.forEach((x,i)=>{const a=a0+span*(i+0.5)/g.length,r=(ties.length>20&&i%2)?245:190;pos.push({x,px:cx+r*Math.cos(a),py:cy+r*Math.sin(a),a})});a0+=span});
-    const col=x=>x.e.kind==="member"?(((byId.get(x.o)||{}).info||{}).coalition_share>0.5?"var(--teal)":"var(--plum)"):`var(${NK[x.e.kind]})`;
-    const shape=(m,x,y,r)=>m.kind==="party"?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="3"/>`:m.kind==="person"?`<circle cx="${x}" cy="${y}" r="${r}"/>`:`<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z"/>`;
-    const lab=s=>s.length>26?s.slice(0,25)+"…":s;
+    const col=x=>{const k=mainKind(x.r);return k==="member"?(((byId.get(x.o)||{}).info||{}).coalition_share>0.5?"var(--teal)":"var(--plum)"):`var(${NK[k]})`};
+    const shape=(m,x,y,r)=>m.kind==="party"?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="3"/>`:m.kind==="person"?`<circle cx="${x}" cy="${y}" r="${r}"/>`:m.kind==="country"?`<rect x="${x-r}" y="${y-r*0.7}" width="${2*r}" height="${1.4*r}"/>`:`<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z"/>`;
+    const lab=s=>s.length>26?s.slice(0,25)+"…":s;const maxn=Math.max(1,...ties.map(x=>x.r.n));
     svg.setAttribute("aria-label",nodeName(n));
-    svg.innerHTML=pos.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p.px}" y2="${p.py}" stroke="${col(p.x)}" stroke-width="${p.x.e.kind==="votes_like"?1+3*Math.max(0,(p.x.e.w-0.5)*2):1.4}" stroke-opacity=".55"${p.x.e.kind==="reported"?' stroke-dasharray="4 3"':""}/>`).join("")+
+    svg.innerHTML=pos.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p.px}" y2="${p.py}" stroke="${col(p.x)}" stroke-width="${1+4*p.x.r.n/maxn}" stroke-opacity=".55"${mainKind(p.x.r)==="reported"?' stroke-dasharray="4 3"':""}/>`).join("")+
       pos.map(p=>{const m=byId.get(p.x.o)||{kind:"organization",names:{}},right=Math.cos(p.a)>=0,lx=p.px+(right?12:-12);
-        return `<g class="nd" data-id="${esc(p.x.o)}" tabindex="0"><g fill="${col(p.x)}">${shape(m,p.px,p.py,7)}</g><text x="${lx}" y="${p.py+4}" text-anchor="${right?"start":"end"}" direction="ltr" unicode-bidi="plaintext">${esc(lab(nodeName(m)))}</text><title>${esc(nodeName(m))}</title></g>`}).join("")+
+        return `<g class="nd" data-id="${esc(p.x.o)}" tabindex="0"><g fill="${col(p.x)}">${shape(m,p.px,p.py,7)}</g><text x="${lx}" y="${p.py+4}" text-anchor="${right?"start":"end"}" direction="ltr" unicode-bidi="plaintext">${esc(lab(nodeName(m)))}${p.x.r.n>1?" ("+p.x.r.n+")":""}</text><title>${esc(nodeName(m))}</title></g>`}).join("")+
       `<g class="nd c"><g fill="var(--ink)">${shape(n,cx,cy,13)}</g><text x="${cx}" y="${cy+32}" text-anchor="middle" class="big" unicode-bidi="plaintext">${esc(lab(nodeName(n)))}</text></g>`;
-    $("#nt-key").innerHTML=`<span><i style="background:var(--teal)"></i>${esc(t("coalition"))}</span><span><i style="background:var(--plum)"></i>${esc(t("opposition"))}</span><span><i style="background:var(--ink)"></i>${esc(t("k_votes_like"))}</span><span><i style="background:var(--warn)"></i>${esc(t("k_reported"))}</span><span class="note">● ${esc(t("kind_person"))} ■ ${esc(t("kind_party"))} ◆ ${esc(t("kind_organization"))}</span>`;
+    svg.onclick=e=>{const g=e.target.closest("[data-id]");if(g){NS.cur=g.dataset.id;pick(g.dataset.id)}};
+    $("#nt-key").innerHTML=`<span><i style="background:var(--teal)"></i>${esc(t("coalition"))}</span><span><i style="background:var(--plum)"></i>${esc(t("opposition"))}</span><span><i style="background:var(--ink)"></i>${esc(t("k_votes_like"))}</span><span><i style="background:var(--warn)"></i>${esc(t("k_reported"))}</span>`;
   }
+  function kindsTxt(r){return Object.entries(r.kinds).map(([k,v])=>t("k_"+k)+" "+nf(v)).join(", ")}
   function info(n,ties){
-    const nm0=nodeName(n),he=n.names.he&&n.names.he!==nm0?n.names.he:(n.names.orig&&n.names.orig!==nm0?n.names.orig:"");
-    let h=`<p class="eyebrow">${esc(kindLabel(n))}</p><h2 dir="auto" style="text-align:start">${esc(nm0)}</h2><p><a href="#a/${encodeURIComponent(n.id)}">${esc(t("a_open"))} →</a></p>`+(he?`<p class="meta">${esc(t("orig"))}: <span dir="auto">${esc(he)}</span></p>`:"");
-    if(n.info.wikidata)h+=`<p class="meta"><a href="https://www.wikidata.org/wiki/${esc(n.info.wikidata)}" rel="noopener">Wikidata ${esc(n.info.wikidata)}</a>${n.info.mentions?" · "+esc(t("mentions"))+": "+nf(n.info.mentions):""}</p>`;
-    else if(n.info.mentions)h+=`<p class="meta">${esc(t("mentions"))}: ${nf(n.info.mentions)}</p>`;
-    if(n.info.terms){h+='<div class="scroll">'+scoreRows(n.info.terms.map(tm=>{const p=byId.get(`IL:party:${tm.faction_id}`),d=tm.dissents!=null?[tm.dissents,tm.cast_votes]:[tm.breaks,tm.votes];
-      return `<tr><td>${esc(t("kn",tm.knesset))}</td><td>${p?`<a href="#" data-go="${esc(p.id)}" dir="auto">${esc(nodeName(p))}</a>`:""}</td><td class="n">${nf(tm.votes)}</td><td class="n">${pct(tm.for/tm.votes)}</td><td class="n">${per1k(...d)}</td><td class="n">${pct(tm.coalition_share)}</td></tr>`}).join(""),
-      [[t("knesset_col")],[t("col_party")],[t("col_votes"),1],[t("col_for"),1],[DL(),1],[t("col_incoal"),1]])+'</div>';}
-    if(n.kind==="party"&&n.info.knesset)h+=`<p class="meta">${esc(t("party_mks"))}: ${nf(n.info.mks)} · ${esc(t("pct_coal",pct(n.info.coalition_share)))}</p>`;
-    const CL=D.e?Object.fromEntries(D.e.claims.map(c=>[c.id,c])):{};
-    const line=x=>{const o=byId.get(x.o),e=x.e,K=e.knesset?t("kn",e.knesset):"";
-      const what=e.kind==="member"?tf("t_member",{k:K}):e.kind==="votes_like"?tf("t_votes_like",{p:pct(e.w),n:nf(e.n),k:K})+(e.same_party===false?" · "+t("t_cross"):""):e.kind==="agrees"?tf("t_agrees",{p:pct(e.w),n:nf(e.n),k:K}):(e.s===n.id?"→ ":"← ")+mp("PRED",e.p);
-      const cl=(e.claims||[]).map(i=>CL[i]).filter(Boolean)[0];
-      return `<div class="tie k-${e.kind}"><a href="#" data-go="${esc(x.o)}" dir="auto">${esc(nodeName(o))}</a> <span class="meta">${esc(what)} · ${esc(t(e.source==="news"?"src_news":"src_knesset"))}</span>${cl?`<q dir="auto">${esc(cl.q)}</q><div class="meta"><span dir="auto">${esc(cl.s)}</span> · ${esc(cl.d?ltr(cl.d):t("undated"))} · ${/^https:\/\//.test(cl.u)?`<a href="${esc(cl.u)}" rel="noopener">${esc(t("source"))}</a>`:""}</div>`:""}</div>`};
-    const max=60;h+=`<h3 style="margin-top:16px">${esc(t("ties"))}</h3>`+ties.slice(0,max).map(line).join("")+`<p class="note">${esc(tf("shown_ties",{a:nf(Math.min(max,ties.length)),b:nf(ties.length)}))}</p>`;
+    const nm0=nodeName(n);
+    let h=`<p class="eyebrow">${esc(kindLabel(n))}</p><h2 dir="auto" style="text-align:start">${esc(nm0)}</h2><p><a href="#a/${encodeURIComponent(n.id)}">${esc(t("a_open"))} →</a></p>`;
+    if(n.info&&n.info.mentions)h+=`<p class="meta">${esc(t("mentions"))}: ${nf(n.info.mentions)}</p>`;
+    const max=60;
+    h+=`<h3 style="margin-top:16px">${esc(t("ties"))}</h3>`+ties.slice(0,max).map(x=>`<div class="tie k-${mainKind(x.r)}"><a href="#" data-go="${esc(x.o)}" dir="auto">${esc(nodeName(byId.get(x.o)))}</a> <span class="meta">${esc(tf("agg_n",{n:nf(x.r.n),k:kindsTxt(x.r)}))}</span> <a href="#" class="meta" data-drill="${esc(x.r.s+"\u0001"+x.r.t)}">${esc(t("drill"))}</a></div>`).join("")+
+      `<p class="note">${esc(tf("shown_ties",{a:nf(Math.min(max,ties.length)),b:nf(ties.length)}))}</p>`;
     $("#nt-i").innerHTML=h;
   }
+  function rawLine(e){const s=byId.get(e.s),o=byId.get(e.t),CL=D.e?D.e._cl||(D.e._cl=Object.fromEntries(D.e.claims.map(c=>[c.id,c]))):{};
+    const cl=(e.claims||[]).map(i=>CL[i]).filter(Boolean)[0];
+    return `<div class="tie k-${e.kind}"><a href="#" data-go="${esc(e.s)}" dir="auto">${esc(nodeName(s))}</a> <span class="meta">${esc(e.kind==="reported"?"→ "+mp("PRED",e.p):t("k_"+e.kind))}</span> <a href="#" data-go="${esc(e.t)}" dir="auto">${esc(nodeName(o))}</a>${cl?`<q dir="auto">${esc(cl.q)}</q><div class="meta"><span dir="auto">${esc(cl.s)}</span> · ${esc(cl.d?ltr(cl.d):t("undated"))}${/^https:\/\//.test(cl.u)?` · <a href="${esc(cl.u)}" rel="noopener">${esc(t("source"))}</a>`:""}</div>`:""}</div>`}
+  function drill(key){const [a,b]=key.split("\u0001");const {adj}=aggregate(NS.level);const x=(adj.get(a)||[]).find(y=>y.o===b);if(!x)return;
+    $("#nt-i").innerHTML=`<p class="eyebrow">${esc(t("drill"))}</p><h2 dir="auto" style="text-align:start">${esc(nodeName(byId.get(a)))} — ${esc(nodeName(byId.get(b)))}</h2>`+x.r.raw.map(rawLine).join("")+(x.r.n>x.r.raw.length?`<p class="note">${esc(tf("shown_ties",{a:nf(x.r.raw.length),b:nf(x.r.n)}))}</p>`:"");}
+  /* ------------------------------------------------ countries over a world map */
+  function mapView(){
+    const svg=$("#nt-g"),box=$("#nt-i");
+    const need=[D.world?null:load("world.json").then(w=>D.world=w),AC.iss?null:load("actors/issues.json").then(x=>AC.iss=x).catch(()=>{AC.iss={}})];
+    const n=byId.get(NS.cur);if(!NS.sel.length){const c=lift(n,"country");NS.sel=c.length?[c[0]]:["C:ISR"]}
+    const pairsFor=iso=>D.gp&&D.gp[iso]!==undefined?null:load("geoint/pairs/"+iso+".json").then(p=>{(D.gp??={})[iso]=p}).catch(()=>{(D.gp??={})[iso]=null});
+    Promise.all([...need,...NS.sel.map(c=>pairsFor(c.slice(2)))].filter(Boolean)).then(()=>drawMap()).catch(e=>{box.innerHTML=`<p class="note">${esc(t("loadErr",e.message))}</p>`});
+  }
+  function drawMap(){
+    const W=D.world,svg=$("#nt-g"),box=$("#nt-i");svg.setAttribute("viewBox",`0 0 ${W.w} ${W.h}`);
+    const sel=NS.sel,selIso=sel.map(c=>c.slice(2)),C=iso=>(W.countries[iso]||{}).c;
+    const {adj}=aggregate("country");
+    // lines: from each selected country (or the bloc) to partners, by the metric chosen
+    const lines=new Map();
+    const add=(a,b,v,meta)=>{const k=a+"|"+b;const r=lines.get(k)||{a,b,v:0,meta:[]};r.v+=v;r.meta.push(meta);lines.set(k,r)};
+    for(const c of sel){const iso=c.slice(2),from=NS.bloc?"BLOC":iso;
+      if(NS.metric==="news"){for(const x of (adj.get(c)||[])){const o=x.o.slice(2);if(NS.bloc&&selIso.includes(o))continue;if(!NS.bloc&&sel.length>1&&!selIso.includes(o))continue;add(from,o,x.r.n,{r:x.r})}}
+      else{const P=(D.gp||{})[iso]||{};for(const [pid,p] of Object.entries(P)){const o=pid.slice(2);if(NS.bloc&&selIso.includes(o))continue;if(!NS.bloc&&sel.length>1&&!selIso.includes(o))continue;const g=p.gravity||{};
+        const v=NS.metric==="issues"?(p.agree.length+p.disagree.length):NS.metric==="un"?(g.diplo_disagreement??null):NS.metric==="border"?(g.contig?1:0):NS.metric==="lang"?(g.comlang_off?1:0):NS.metric==="dist"?(g.dist?1/g.dist:null):null;
+        if(v)add(from,o,v,{p})}}}
+    const bc=()=>{const pts=selIso.map(C).filter(Boolean);return pts.length?[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length]:[W.w/2,W.h/2]};
+    const at=iso=>iso==="BLOC"?bc():C(iso);
+    const arr=[...lines.values()].filter(l=>at(l.a)&&at(l.b));const mx=Math.max(1e-9,...arr.map(l=>Math.abs(l.v)));
+    const colOf=l=>{if(NS.metric!=="issues")return NS.metric==="un"?"var(--plum)":"var(--teal)";const ag=l.meta.reduce((s,m)=>s+m.p.agree.length,0),di=l.meta.reduce((s,m)=>s+m.p.disagree.length,0);return ag>=di?"var(--teal)":"var(--plum)"};
+    const arc=(p,q)=>{const mx_=(p[0]+q[0])/2,my=(p[1]+q[1])/2-Math.min(80,Math.hypot(q[0]-p[0],q[1]-p[1])/4);return `M${p[0]} ${p[1]}Q${mx_} ${my} ${q[0]} ${q[1]}`};
+    const selSet=new Set(selIso);
+    svg.innerHTML=`<path d="${W.sphere}" fill="var(--soft)" stroke="var(--rule)"/>`+Object.entries(W.countries).map(([iso,c])=>c.dot?`<circle class="cty${selSet.has(iso)?" on":""}" data-iso="${esc(iso)}" cx="${c.c[0]}" cy="${c.c[1]}" r="2.6"><title>${esc(cName(iso,c.name))}</title></circle>`:`<path class="cty${selSet.has(iso)?" on":""}" data-iso="${esc(iso)}" d="${c.d}"><title>${esc(cName(iso,c.name))}</title></path>`).join("")+
+      arr.map(l=>`<path class="geo-l" data-pair="${esc(l.a+"|"+l.b)}" d="${arc(at(l.a),at(l.b))}" fill="none" stroke="${colOf(l)}" stroke-opacity=".7" stroke-width="${0.8+4*Math.abs(l.v)/mx}"/>`).join("")+
+      selIso.map(iso=>C(iso)?`<circle cx="${C(iso)[0]}" cy="${C(iso)[1]}" r="4" fill="var(--ink)"/>`:"").join("");
+    svg.onclick=e=>{const l=e.target.closest("[data-pair]");if(l)return pairInfo(...l.dataset.pair.split("|"));
+      const p=e.target.closest("[data-iso]");if(!p)return;const c="C:"+p.dataset.iso;
+      if(e.ctrlKey||e.metaKey||e.shiftKey){NS.sel=NS.sel.includes(c)?NS.sel.filter(x=>x!==c):[...NS.sel,c]}else NS.sel=[c];
+      NETAGG={};mapView()};
+    $("#nt-sel").innerHTML=`${esc(t("sel"))}: ${NS.sel.map(c=>esc(nodeName(byId.get(c))||c.slice(2))).join(", ")} <button type="button" class="chip" id="nt-clr">${esc(t("clear"))}</button>`;
+    $("#nt-clr").onclick=()=>{NS.sel=[];mapView()};
+    $("#nt-key").innerHTML=`<span class="note">${esc(t("sel_hint"))}</span><span class="note">${esc(t("map_note"))}</span>`;
+    const noGeo=NS.metric!=="news"&&selIso.every(i=>!(D.gp||{})[i]);
+    box.innerHTML=`<p class="eyebrow">${esc(t("lv_country"))}</p><h2 dir="auto" style="text-align:start">${esc(NS.sel.map(c=>nodeName(byId.get(c))||c.slice(2)).join(" · "))}</h2>`+
+      (NS.sel.length===1?`<p><a href="#a/${encodeURIComponent(NS.sel[0])}">${esc(t("a_open"))} →</a></p>`:"")+(noGeo?`<p class="note">${esc(t("no_geo"))}</p>`:"")+
+      arr.sort((x,y)=>Math.abs(y.v)-Math.abs(x.v)).slice(0,40).map(l=>`<div class="tie"><a href="#" data-pairx="${esc(l.a+"|"+l.b)}" dir="auto">${esc(l.b==="BLOC"?"":cName(l.b))}</a> <span class="meta">${esc(NS.metric==="news"?tf("agg_n",{n:nf(l.v),k:""}).replace(" ()",""):NS.metric==="dist"?"":fx(l.v,NS.metric==="un"?2:0))}</span></div>`).join("");
+    box.onclick=e=>{const a=e.target.closest("[data-pairx]");if(a){e.preventDefault();pairInfo(...a.dataset.pairx.split("|"))}const g=e.target.closest("[data-go]");if(g){e.preventDefault();pick(g.dataset.go)}};
+  }
+  function pairInfo(a,b){
+    const W=D.world,box=$("#nt-i"),nmI=iso=>iso==="BLOC"?NS.sel.map(c=>cName(c.slice(2))).join(" + "):cName(iso);
+    const isoA=a==="BLOC"?NS.sel[0].slice(2):a,P=((D.gp||{})[isoA]||{})["C:"+b]||{},g=P.gravity||{};
+    const issueQ=i=>(((AC||{}).iss||{})[i]||{}).q||i;
+    let h=`<p class="eyebrow">${esc(t("lv_country"))}</p><h2 style="text-align:start">${esc(tf("pair_h",{a:nmI(a),b:nmI(b)}))}</h2>`;
+    const rows=[];if(g.contig!=null)rows.push([t("g_contig"),g.contig?t("yes"):t("no")]);if(g.comlang_off!=null)rows.push([t("g_lang"),g.comlang_off?t("yes"):t("no")]);
+    if(g.dist!=null)rows.push([t("g_dist"),tf("km",{n:nf(Math.round(g.dist))})]);if(g.diplo_disagreement!=null)rows.push([tf("g_un",{y:ltr(g.diplo_disagreement_year)}),fx(g.diplo_disagreement,2)]);
+    h+=rows.length?`<table class="tbl"><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join("")}</tbody></table>`:`<p class="note">${esc(t("no_geo"))}</p>`;
+    if((P.agree||[]).length)h+=`<h3>${esc(t("g_agree"))}</h3>`+P.agree.slice(0,20).map(i=>`<p class="meta" dir="ltr" lang="en">${esc(issueQ(i))}</p>`).join("");
+    if((P.disagree||[]).length)h+=`<h3>${esc(t("g_dis"))}</h3>`+P.disagree.slice(0,20).map(i=>`<p class="meta" dir="ltr" lang="en">${esc(issueQ(i))}</p>`).join("");
+    // ties between the two countries' actors, at the level of people
+    const A=a==="BLOC"?new Set(NS.sel.flatMap(c=>[...membersOf(c)])):membersOf("C:"+a),B=membersOf("C:"+b);
+    const raw=NET.edges.filter(e=>netKinds[e.kind]&&((A.has(e.s)&&B.has(e.t))||(A.has(e.t)&&B.has(e.s))));
+    h+=`<h3>${esc(t("members_ties"))}</h3>`+(raw.length?raw.slice(0,60).map(rawLine).join(""):`<p class="note">${esc(t("a_none"))}</p>`);
+    box.innerHTML=h;
+  }
 }
+
 /* ---------------------------------------------------------------- actor pages (#a/<id>): one file per actor */
 const ACT_I18N={
-en:{nav_actors:"Actors",a_eb:"Actor profile",a_h:"Actors",a_lede:"Every person, party, organisation and country in the record, with what they said, what they did, whom they belong to and where they stand. Each item shows its source.",a_search:"Search any actor, in any language",a_open:"Open full profile",a_names:"Names",a_notr:"not yet translated",a_countries:"Countries",a_aff:"Belongs to",a_issues:"Where they stand",a_issues_note:"Issues are found automatically in the record and their wording is machine-written in English until reviewed. Words and acts are shown apart; a contradiction is shown, never averaged away.",a_more:"Show all {n} issues",a_less:"Show the top 10",a_words:"Words",a_acts:"Acts",a_svd:"Says one thing, does another",a_shift:"Changed side around {d}",a_based:"{w} statements · {a} acts and votes",a_inferred:"Inferred from membership (no own record on these)",a_from:"from {g}",a_dev:"Differs from {g}: {g2} is {s1}, this actor {s2}",a_statements:"Statements",a_actions:"Actions",a_votes:"Knesset votes on bills",a_ties:"Ties",a_evidence:"Evidence",a_ev:"{s} statements, {a} actions and {v} votes from {o} sources; {p} calls set by people",a_report:"Report a correction",a_none:"No records yet.",a_all_issues:"All issues",a_shown:"Showing {a} of {b}.",a_knesset:"Knesset terms",a_how_Knesset:"Knesset record",a_how_is:"",a_inf:"inferred",a_how_set:"set by a person",s_for:"For",s_against:"Against",s_split:"Split",s_lf:"Leans for",s_la:"Leans against",s_no:"No side",v_for:"for",v_against:"against",a_notfound:"No page for this actor yet.",a_q_en:"Issue wording in English",k_country:"Country",k_actor:"Actor",k_group:"Group of people"},
-he:{nav_actors:"שחקנים",a_eb:"פרופיל",a_h:"שחקנים",a_lede:"כל אדם, מפלגה, ארגון ומדינה ברשומות: מה אמרו, מה עשו, למי הם שייכים והיכן הם עומדים. לכל פריט מוצג מקורו.",a_search:"חיפוש כל שחקן, בכל שפה",a_open:"לפרופיל המלא",a_names:"שמות",a_notr:"טרם תורגם",a_countries:"מדינות",a_aff:"שייכות",a_issues:"היכן הם עומדים",a_issues_note:"הסוגיות מזוהות אוטומטית ברשומות, וניסוחן נכתב במכונה באנגלית עד לבדיקה. דברים ומעשים מוצגים בנפרד; סתירה מוצגת ואינה מתמצעת.",a_more:"הצגת כל {n} הסוגיות",a_less:"הצגת 10 המובילות",a_words:"דברים",a_acts:"מעשים",a_svd:"אומר דבר אחד ועושה אחר",a_shift:"שינה עמדה בסביבות {d}",a_based:"{w} התבטאויות · {a} מעשים והצבעות",a_inferred:"מוסק מחברות (אין רשומות משלו בנושאים אלה)",a_from:"מתוך {g}",a_dev:"שונה מ{g}: {g2} {s1}, השחקן {s2}",a_statements:"התבטאויות",a_actions:"מעשים",a_votes:"הצבעות בכנסת על הצעות חוק",a_ties:"קשרים",a_evidence:"ראיות",a_ev:"{s} התבטאויות, {a} מעשים ו-{v} הצבעות מ-{o} מקורות; {p} החלטות נקבעו בידי אנשים",a_report:"דיווח על תיקון",a_none:"אין עדיין רשומות.",a_all_issues:"כל הסוגיות",a_shown:"מוצגים {a} מתוך {b}.",a_knesset:"כהונות בכנסת",a_how_Knesset:"רשומות הכנסת",a_how_is:"",a_inf:"מוסק",a_how_set:"נקבע בידי אדם",s_for:"בעד",s_against:"נגד",s_split:"חלוק",s_lf:"נוטה בעד",s_la:"נוטה נגד",s_no:"ללא עמדה",v_for:"בעד",v_against:"נגד",a_notfound:"אין עדיין עמוד לשחקן זה.",a_q_en:"ניסוח הסוגיה באנגלית",k_country:"מדינה",k_actor:"שחקן",k_group:"קבוצת אנשים"},
-ru:{nav_actors:"Акторы",a_eb:"Профиль",a_h:"Акторы",a_lede:"Каждый человек, партия, организация и страна в записях: что они говорили, что делали, к кому принадлежат и какую позицию занимают. У каждого пункта указан источник.",a_search:"Поиск любого актора на любом языке",a_open:"Открыть полный профиль",a_names:"Имена",a_notr:"ещё не переведено",a_countries:"Страны",a_aff:"Принадлежность",a_issues:"Позиции",a_issues_note:"Темы выявляются в записях автоматически, а их формулировки написаны машиной на английском до проверки. Слова и действия показаны отдельно; противоречие показывается, а не усредняется.",a_more:"Показать все темы ({n})",a_less:"Показать первые 10",a_words:"Слова",a_acts:"Действия",a_svd:"Говорит одно, делает другое",a_shift:"Сменил позицию около {d}",a_based:"высказываний: {w} · действий и голосов: {a}",a_inferred:"Выведено из членства (собственных записей по этим темам нет)",a_from:"от {g}",a_dev:"Расходится с {g}: {g2} — {s1}, актор — {s2}",a_statements:"Высказывания",a_actions:"Действия",a_votes:"Голосования в Кнессете по законопроектам",a_ties:"Связи",a_evidence:"Доказательства",a_ev:"высказываний: {s}, действий: {a}, голосов: {v} из {o} источников; решений людей: {p}",a_report:"Сообщить об ошибке",a_none:"Записей пока нет.",a_all_issues:"Все темы",a_shown:"Показано {a} из {b}.",a_knesset:"Созывы Кнессета",a_how_Knesset:"данные Кнессета",a_how_is:"",a_inf:"выведено",a_how_set:"задано человеком",s_for:"За",s_against:"Против",s_split:"Разделён",s_lf:"Скорее за",s_la:"Скорее против",s_no:"Без позиции",v_for:"за",v_against:"против",a_notfound:"Страницы для этого актора пока нет.",a_q_en:"Формулировка темы на английском",k_country:"Страна",k_actor:"Актор",k_group:"Группа людей"},
-ar:{nav_actors:"الفاعلون",a_eb:"الملف",a_h:"الفاعلون",a_lede:"كل شخص وحزب ومنظمة ودولة في السجل: ما قالوه وما فعلوه ولمن ينتمون وأين يقفون. يُعرض مصدر كل بند.",a_search:"ابحث عن أي فاعل بأي لغة",a_open:"فتح الملف الكامل",a_names:"الأسماء",a_notr:"لم يُترجم بعد",a_countries:"الدول",a_aff:"الانتماء",a_issues:"أين يقفون",a_issues_note:"تُستخرج القضايا آليًا من السجل، وصياغتها مكتوبة آليًا بالإنجليزية حتى تُراجع. تُعرض الأقوال والأفعال منفصلة؛ ويُعرض التناقض ولا يُحسب متوسطه.",a_more:"عرض كل القضايا ({n})",a_less:"عرض أهم 10",a_words:"الأقوال",a_acts:"الأفعال",a_svd:"يقول شيئًا ويفعل غيره",a_shift:"غيّر موقفه نحو {d}",a_based:"{w} تصريحًا · {a} فعلًا وتصويتًا",a_inferred:"مستنتج من العضوية (لا سجل خاص به في هذه القضايا)",a_from:"من {g}",a_dev:"يختلف عن {g}: {g2} {s1}، والفاعل {s2}",a_statements:"التصريحات",a_actions:"الأفعال",a_votes:"تصويتات الكنيست على مشاريع القوانين",a_ties:"الروابط",a_evidence:"الأدلة",a_ev:"{s} تصريحًا و{a} فعلًا و{v} تصويتًا من {o} مصدرًا؛ {p} قرارًا حدده أشخاص",a_report:"الإبلاغ عن تصحيح",a_none:"لا توجد سجلات بعد.",a_all_issues:"كل القضايا",a_shown:"يُعرض {a} من {b}.",a_knesset:"دورات الكنيست",a_how_Knesset:"سجل الكنيست",a_how_is:"",a_inf:"مستنتج",a_how_set:"حدده شخص",s_for:"مؤيد",s_against:"معارض",s_split:"منقسم",s_lf:"يميل للتأييد",s_la:"يميل للمعارضة",s_no:"بلا موقف",v_for:"مع",v_against:"ضد",a_notfound:"لا توجد صفحة لهذا الفاعل بعد.",a_q_en:"صياغة القضية بالإنجليزية",k_country:"دولة",k_actor:"فاعل",k_group:"مجموعة من الناس"}};
+en:{a_allc:"All countries",a_nodata:"no data yet",a_nodata_c:"No actors from this country in the record yet. Sources from more countries are being added.",nav_actors:"Actors",a_eb:"Actor profile",a_h:"Actors",a_lede:"Every person, party, organisation and country in the record, with what they said, what they did, whom they belong to and where they stand. Each item shows its source.",a_search:"Search any actor, in any language",a_open:"Open full profile",a_names:"Names",a_notr:"not yet translated",a_countries:"Countries",a_aff:"Belongs to",a_issues:"Where they stand",a_issues_note:"Issues are found automatically in the record and their wording is machine-written in English until reviewed. Words and acts are shown apart; a contradiction is shown, never averaged away.",a_more:"Show all {n} issues",a_less:"Show the top 10",a_words:"Words",a_acts:"Acts",a_svd:"Says one thing, does another",a_shift:"Changed side around {d}",a_based:"{w} statements · {a} acts and votes",a_inferred:"Inferred from membership (no own record on these)",a_from:"from {g}",a_dev:"Differs from {g}: {g2} is {s1}, this actor {s2}",a_statements:"Statements",a_actions:"Actions",a_votes:"Knesset votes on bills",a_ties:"Ties",a_evidence:"Evidence",a_ev:"{s} statements, {a} actions and {v} votes from {o} sources; {p} calls set by people",a_report:"Report a correction",a_none:"No records yet.",a_all_issues:"All issues",a_shown:"Showing {a} of {b}.",a_knesset:"Knesset terms",a_how_Knesset:"Knesset record",a_how_is:"",a_inf:"inferred",a_how_set:"set by a person",s_for:"For",s_against:"Against",s_split:"Split",s_lf:"Leans for",s_la:"Leans against",s_no:"No side",v_for:"for",v_against:"against",a_notfound:"No page for this actor yet.",a_q_en:"Issue wording in English",k_country:"Country",k_actor:"Actor",k_group:"Group of people"},
+he:{a_allc:"כל המדינות",a_nodata:"אין עדיין נתונים",a_nodata_c:"אין עדיין ברשומות שחקנים ממדינה זו. מקורות ממדינות נוספות מתווספים.",nav_actors:"שחקנים",a_eb:"פרופיל",a_h:"שחקנים",a_lede:"כל אדם, מפלגה, ארגון ומדינה ברשומות: מה אמרו, מה עשו, למי הם שייכים והיכן הם עומדים. לכל פריט מוצג מקורו.",a_search:"חיפוש כל שחקן, בכל שפה",a_open:"לפרופיל המלא",a_names:"שמות",a_notr:"טרם תורגם",a_countries:"מדינות",a_aff:"שייכות",a_issues:"היכן הם עומדים",a_issues_note:"הסוגיות מזוהות אוטומטית ברשומות, וניסוחן נכתב במכונה באנגלית עד לבדיקה. דברים ומעשים מוצגים בנפרד; סתירה מוצגת ואינה מתמצעת.",a_more:"הצגת כל {n} הסוגיות",a_less:"הצגת 10 המובילות",a_words:"דברים",a_acts:"מעשים",a_svd:"אומר דבר אחד ועושה אחר",a_shift:"שינה עמדה בסביבות {d}",a_based:"{w} התבטאויות · {a} מעשים והצבעות",a_inferred:"מוסק מחברות (אין רשומות משלו בנושאים אלה)",a_from:"מתוך {g}",a_dev:"שונה מ{g}: {g2} {s1}, השחקן {s2}",a_statements:"התבטאויות",a_actions:"מעשים",a_votes:"הצבעות בכנסת על הצעות חוק",a_ties:"קשרים",a_evidence:"ראיות",a_ev:"{s} התבטאויות, {a} מעשים ו-{v} הצבעות מ-{o} מקורות; {p} החלטות נקבעו בידי אנשים",a_report:"דיווח על תיקון",a_none:"אין עדיין רשומות.",a_all_issues:"כל הסוגיות",a_shown:"מוצגים {a} מתוך {b}.",a_knesset:"כהונות בכנסת",a_how_Knesset:"רשומות הכנסת",a_how_is:"",a_inf:"מוסק",a_how_set:"נקבע בידי אדם",s_for:"בעד",s_against:"נגד",s_split:"חלוק",s_lf:"נוטה בעד",s_la:"נוטה נגד",s_no:"ללא עמדה",v_for:"בעד",v_against:"נגד",a_notfound:"אין עדיין עמוד לשחקן זה.",a_q_en:"ניסוח הסוגיה באנגלית",k_country:"מדינה",k_actor:"שחקן",k_group:"קבוצת אנשים"},
+ru:{a_allc:"Все страны",a_nodata:"данных пока нет",a_nodata_c:"Акторов из этой страны в записях пока нет. Источники из других стран добавляются.",nav_actors:"Акторы",a_eb:"Профиль",a_h:"Акторы",a_lede:"Каждый человек, партия, организация и страна в записях: что они говорили, что делали, к кому принадлежат и какую позицию занимают. У каждого пункта указан источник.",a_search:"Поиск любого актора на любом языке",a_open:"Открыть полный профиль",a_names:"Имена",a_notr:"ещё не переведено",a_countries:"Страны",a_aff:"Принадлежность",a_issues:"Позиции",a_issues_note:"Темы выявляются в записях автоматически, а их формулировки написаны машиной на английском до проверки. Слова и действия показаны отдельно; противоречие показывается, а не усредняется.",a_more:"Показать все темы ({n})",a_less:"Показать первые 10",a_words:"Слова",a_acts:"Действия",a_svd:"Говорит одно, делает другое",a_shift:"Сменил позицию около {d}",a_based:"высказываний: {w} · действий и голосов: {a}",a_inferred:"Выведено из членства (собственных записей по этим темам нет)",a_from:"от {g}",a_dev:"Расходится с {g}: {g2} — {s1}, актор — {s2}",a_statements:"Высказывания",a_actions:"Действия",a_votes:"Голосования в Кнессете по законопроектам",a_ties:"Связи",a_evidence:"Доказательства",a_ev:"высказываний: {s}, действий: {a}, голосов: {v} из {o} источников; решений людей: {p}",a_report:"Сообщить об ошибке",a_none:"Записей пока нет.",a_all_issues:"Все темы",a_shown:"Показано {a} из {b}.",a_knesset:"Созывы Кнессета",a_how_Knesset:"данные Кнессета",a_how_is:"",a_inf:"выведено",a_how_set:"задано человеком",s_for:"За",s_against:"Против",s_split:"Разделён",s_lf:"Скорее за",s_la:"Скорее против",s_no:"Без позиции",v_for:"за",v_against:"против",a_notfound:"Страницы для этого актора пока нет.",a_q_en:"Формулировка темы на английском",k_country:"Страна",k_actor:"Актор",k_group:"Группа людей"},
+ar:{a_allc:"كل الدول",a_nodata:"لا بيانات بعد",a_nodata_c:"لا يوجد في السجل فاعلون من هذه الدولة بعد. تُضاف مصادر من دول أخرى.",nav_actors:"الفاعلون",a_eb:"الملف",a_h:"الفاعلون",a_lede:"كل شخص وحزب ومنظمة ودولة في السجل: ما قالوه وما فعلوه ولمن ينتمون وأين يقفون. يُعرض مصدر كل بند.",a_search:"ابحث عن أي فاعل بأي لغة",a_open:"فتح الملف الكامل",a_names:"الأسماء",a_notr:"لم يُترجم بعد",a_countries:"الدول",a_aff:"الانتماء",a_issues:"أين يقفون",a_issues_note:"تُستخرج القضايا آليًا من السجل، وصياغتها مكتوبة آليًا بالإنجليزية حتى تُراجع. تُعرض الأقوال والأفعال منفصلة؛ ويُعرض التناقض ولا يُحسب متوسطه.",a_more:"عرض كل القضايا ({n})",a_less:"عرض أهم 10",a_words:"الأقوال",a_acts:"الأفعال",a_svd:"يقول شيئًا ويفعل غيره",a_shift:"غيّر موقفه نحو {d}",a_based:"{w} تصريحًا · {a} فعلًا وتصويتًا",a_inferred:"مستنتج من العضوية (لا سجل خاص به في هذه القضايا)",a_from:"من {g}",a_dev:"يختلف عن {g}: {g2} {s1}، والفاعل {s2}",a_statements:"التصريحات",a_actions:"الأفعال",a_votes:"تصويتات الكنيست على مشاريع القوانين",a_ties:"الروابط",a_evidence:"الأدلة",a_ev:"{s} تصريحًا و{a} فعلًا و{v} تصويتًا من {o} مصدرًا؛ {p} قرارًا حدده أشخاص",a_report:"الإبلاغ عن تصحيح",a_none:"لا توجد سجلات بعد.",a_all_issues:"كل القضايا",a_shown:"يُعرض {a} من {b}.",a_knesset:"دورات الكنيست",a_how_Knesset:"سجل الكنيست",a_how_is:"",a_inf:"مستنتج",a_how_set:"حدده شخص",s_for:"مؤيد",s_against:"معارض",s_split:"منقسم",s_lf:"يميل للتأييد",s_la:"يميل للمعارضة",s_no:"بلا موقف",v_for:"مع",v_against:"ضد",a_notfound:"لا توجد صفحة لهذا الفاعل بعد.",a_q_en:"صياغة القضية بالإنجليزية",k_country:"دولة",k_actor:"فاعل",k_group:"مجموعة من الناس"}};
 Object.entries(ACT_I18N).forEach(([l,o])=>Object.assign(I[l],o));
 const fnv=s=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h>>>0};
 const actPath=id=>("0"+(fnv(id)%256).toString(16)).slice(-2)+"/"+id.replace(/[:/]/g,"_")+".json";
@@ -921,12 +1070,13 @@ const actLink=(id,name)=>`<a href="#a/${encodeURIComponent(id)}" dir="auto">${es
 function actors(){
   return `<section class="band"><div class="wrap" id="act">
     <p class="eyebrow">${esc(t("a_eb"))}</p><h1 id="a-h">${esc(t("a_h"))}</h1><p class="lede" id="a-lede">${esc(t("a_lede"))}</p>
-    <div class="ctrl"><div class="srch"><input type="search" id="a-q" placeholder="${esc(t("a_search"))}" dir="auto" autocomplete="off" aria-label="${esc(t("a_search"))}"><div class="sugg" id="a-s" hidden></div></div></div>
+    <div class="ctrl"><div class="srch"><input type="search" id="a-q" placeholder="${esc(t("a_search"))}" dir="auto" autocomplete="off" aria-label="${esc(t("a_search"))}"><div class="sugg" id="a-s" hidden></div></div>
+      <label class="meta">${esc(t("country"))} <select id="a-c"><option value="">${esc(t("a_allc"))}</option></select></label></div>
     <div id="a-body"><p class="note">${esc(t("loading"))}</p></div></div></section>`;
 }
 function actorsBind(){
   const want=decodeURIComponent((location.hash.split("/").slice(1).join("/")||""));
-  const go=()=>{actSearch();want?actShow(want):actHome()};
+  const go=()=>{actSearch();actCountries();want?actShow(want):actHome()};
   if(AC.idx)return go();
   Promise.all([load("actors/index.json"),load("actors/issues.json").catch(()=>({}))]).then(([ix,iss])=>{AC.idx=ix;AC.iss=iss;
     AC.keys=ix.map(r=>[r,Object.values(r.n).join(" ").toLowerCase()]);go()})
@@ -936,15 +1086,23 @@ function actSearch(){
   const q=$("#a-q"),S=$("#a-s");
   const run=()=>{const v=q.value.trim().toLowerCase();if(!v){S.hidden=true;return}
     const rank=r=>{const ns=Object.values(r.n).map(x=>x.toLowerCase());return ns.includes(v)?0:ns.some(x=>x.startsWith(v)||x.split(/\s+/).includes(v))?1:2};
-    const hits=AC.keys.filter(([r,k])=>k.includes(v)).map(([r])=>r).sort((a,b)=>rank(a)-rank(b)||b.s-a.s).slice(0,12);
+    const hits=AC.keys.filter(([r,k])=>k.includes(v)&&(!AC.c||r.c.includes(AC.c))).map(([r])=>r).sort((a,b)=>rank(a)-rank(b)||b.s-a.s).slice(0,12);
     S.innerHTML=hits.length?hits.map(r=>`<button type="button" data-id="${esc(r.id)}"><span dir="auto">${esc(actName(r))}</span><small>${esc(t("k_"+r.k)!=="k_"+r.k?t("k_"+r.k):t("kind_"+r.k))}${r.c.length?" · "+esc(r.c.join(", ")):""}</small></button>`).join(""):`<p class="note" style="padding:8px">${esc(t("no_results"))}</p>`;S.hidden=false};
   q.oninput=run;q.onfocus=run;
   q.onkeydown=e=>{if(e.key==="Enter"){const b=S.querySelector("[data-id]");if(b)location.hash="#a/"+encodeURIComponent(b.dataset.id)}if(e.key==="Escape")S.hidden=true};
   S.onclick=e=>{const b=e.target.closest("[data-id]");if(b){S.hidden=true;location.hash="#a/"+encodeURIComponent(b.dataset.id)}};
 }
+function actCountries(){
+  const sel=$("#a-c");if(!sel||sel.options.length>1)return;const coll=new Intl.Collator(loc());
+  const fill=W=>{const have=new Set(AC.idx.flatMap(r=>r.c));
+    const opts=Object.entries(W.all||W.countries).map(([k,c])=>[k,cName(k,c.name)]).sort((a,b)=>coll.compare(a[1],b[1]));
+    sel.innerHTML=`<option value="">${esc(t("a_allc"))}</option>`+opts.map(([k,n])=>`<option value="${k}"${AC.c===k?" selected":""}>${esc(n)}${have.has(k)?"":" · "+esc(t("a_nodata"))}</option>`).join("");
+    sel.onchange=()=>{AC.c=sel.value;if(!decodeURIComponent((location.hash.split("/")[1]||"")))actHome()}};
+  if(D.world)fill(D.world);else load("world.json").then(w=>{D.world=w;fill(w)}).catch(()=>{});
+}
 function actHome(){
-  const top=AC.idx.slice().sort((a,b)=>b.s-a.s).slice(0,60);
-  $("#a-body").innerHTML=`<div class="grid3">${top.map(r=>`<a class="card" href="#a/${encodeURIComponent(r.id)}"><b dir="auto">${esc(actName(r))}</b><span class="meta">${nf(r.s)}</span></a>`).join("")}</div>`;
+  const top=AC.idx.filter(r=>!AC.c||r.c.includes(AC.c)).sort((a,b)=>b.s-a.s).slice(0,60);
+  $("#a-body").innerHTML=!top.length?`<p class="note">${esc(t("a_nodata_c"))}</p>`:`<div class="grid3">${top.map(r=>`<a class="card" href="#a/${encodeURIComponent(r.id)}"><b dir="auto">${esc(actName(r))}</b><span class="meta">${nf(r.s)}</span></a>`).join("")}</div>`;
 }
 function actShow(id){
   const done=r=>{AC.recs[id]=r;actRender(r)};
