@@ -552,7 +552,7 @@ const pct=(x,d=0)=>x==null||isNaN(x)?"—":ltr(fx(100*x,d)+"%");
 const per1k=(b,v)=>v?fx(1000*b/v,1):"—";
 const period=s=>{s=String(s??"");let m=s.match(/^before (\S+)$/);if(m)return t("before",ltr(m[1]));m=s.match(/^(\S+) to (\S+)$/);return m?t("range",ltr(m[1]),ltr(m[2])):s};
 const D={};
-const load=(f)=>fetch("data/"+f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const load=(f)=>fetch("data/"+f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 const missing=(what)=>`<div class="warn">${esc(t("missing",what))}</div>`;
 const side=s=>s>0.5?"coalition":"opposition";
 const kopt=k=>esc(t("kn",k));
