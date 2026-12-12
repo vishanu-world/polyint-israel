@@ -1018,7 +1018,8 @@ function netUI(){
         if(v)add(from,o,v,{p})}}}
     const bc=()=>{const pts=selIso.map(C).filter(Boolean);return pts.length?[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length]:[W.w/2,W.h/2]};
     const at=iso=>iso==="BLOC"?bc():C(iso);
-    const arr=[...lines.values()].filter(l=>at(l.a)&&at(l.b));const mx=Math.max(1e-9,...arr.map(l=>Math.abs(l.v)));
+    const arr=[...lines.values()].filter(l=>at(l.a)&&at(l.b)).sort((x,y)=>Math.abs(y.v)-Math.abs(x.v)).slice(0,NS.sel.length>1&&!NS.bloc?400:40);   // the strongest 40, so the map stays readable
+    const mx=Math.max(1e-9,...arr.map(l=>Math.abs(l.v)));
     const colOf=l=>{if(NS.metric!=="issues")return NS.metric==="un"?"var(--plum)":"var(--teal)";const ag=l.meta.reduce((s,m)=>s+m.p.agree.length,0),di=l.meta.reduce((s,m)=>s+m.p.disagree.length,0);return ag>=di?"var(--teal)":"var(--plum)"};
     const arc=(p,q)=>{const mx_=(p[0]+q[0])/2,my=(p[1]+q[1])/2-Math.min(80,Math.hypot(q[0]-p[0],q[1]-p[1])/4);return `M${p[0]} ${p[1]}Q${mx_} ${my} ${q[0]} ${q[1]}`};
     const selSet=new Set(selIso);
