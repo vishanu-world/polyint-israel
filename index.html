@@ -843,7 +843,7 @@ function netUI(){
   $("#nt-k").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;netKinds[b.dataset.k]=!netKinds[b.dataset.k];b.setAttribute("aria-pressed",netKinds[b.dataset.k]);show(cur)};
   const q=$("#nt-q"),S=$("#nt-s");
   const search=()=>{const v=q.value.trim().toLowerCase();if(!v){S.hidden=true;return}
-    const hits=keys.filter(([n,k])=>k.includes(v)).map(([n])=>n).sort((a,b)=>(b.kind==="person")-(a.kind==="person")||b.degree-a.degree).slice(0,12);
+    const rank=n=>{const ns=Object.values(n.names).map(x=>(x||"").toLowerCase());return ns.includes(v)?0:ns.some(x=>x.startsWith(v)||x.split(/\s+/).includes(v))?1:2};const hits=keys.filter(([n,k])=>k.includes(v)).map(([n])=>n).sort((a,b)=>rank(a)-rank(b)||(b.kind==="person")-(a.kind==="person")||b.degree-a.degree).slice(0,12);
     S.innerHTML=hits.length?hits.map(n=>`<button type="button" data-id="${esc(n.id)}"><span dir="auto">${esc(nodeName(n))}</span><small>${esc(kindLabel(n))}</small></button>`).join(""):`<p class="note" style="padding:8px">${esc(t("no_results"))}</p>`;S.hidden=false};
   q.oninput=search;q.onfocus=search;
   q.onkeydown=e=>{if(e.key==="Enter"){const b=S.querySelector("[data-id]");if(b){pick(b.dataset.id)}}if(e.key==="Escape")S.hidden=true};
