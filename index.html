@@ -111,6 +111,7 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 .tie{border-inline-start:3px solid var(--rule);padding-block:5px;padding-inline:10px 0;margin:6px 0}.tie q{display:block;quotes:none;margin-top:3px;font-size:14px}
 .tie.k-member{border-color:var(--teal)}.tie.k-votes_like{border-color:var(--ink)}.tie.k-reported{border-color:var(--warn)}
 @media(max-width:860px){.netgrid{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.82em;border:1px solid var(--rule);margin-inline-end:6px}.pill.pos,b.pos{color:var(--teal)}.pill.pos{background:var(--teal2);border-color:transparent}.pill.neg,b.neg{color:var(--plum)}.pill.neg{background:var(--plum2);border-color:transparent}.pill.spl{border-style:dashed}.pill.warnp{color:var(--warn);border-color:var(--warn)}.iss{border-block-end:1px solid var(--rule);padding:10px 0}.iss-q{font-weight:600}.iss-s{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px}.iss.inf{opacity:.75}
 </style>
 
 <header><div class="wrap">
@@ -118,7 +119,7 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
     <path d="M33 103H812"/><circle cx="33" cy="103" r="6" class="dot"/><circle cx="812" cy="103" r="6" class="dot"/>
     <path d="M100 63V141M100 63H131A21 21 0 0 1 131 105H100"/><circle cx="243" cy="103" r="58"/><path d="M243 18V188"/><circle cx="243" cy="103" r="9" class="dot"/>
     <path d="M338 63V141H384M428 63L470 106L512 63M470 106V141M562 63V141M612 141V63L670 141V63M706 63H772M739 63V141"/></svg><span id="tagline">evidence-based political intelligence · Israel</span></a>
-  <nav aria-label="Divisions"><a href="#overview" data-t="nav_overview">Overview</a><a href="#pol" data-t="nav_pol">POL INT</a><a href="#poll" data-t="nav_poll">POLL INT</a><a href="#forecasts" data-t="nav_forecasts">Forecasts</a><a href="#news" data-t="nav_news">NEWS INT</a><a href="#network" data-t="nav_network">Network</a><a href="#method" data-t="nav_method">Method</a></nav>
+  <nav aria-label="Divisions"><a href="#overview" data-t="nav_overview">Overview</a><a href="#pol" data-t="nav_pol">POL INT</a><a href="#poll" data-t="nav_poll">POLL INT</a><a href="#forecasts" data-t="nav_forecasts">Forecasts</a><a href="#news" data-t="nav_news">NEWS INT</a><a href="#network" data-t="nav_network">Network</a><a href="#a" data-t="nav_actors" id="nav-a" hidden>Actors</a><a href="#method" data-t="nav_method">Method</a></nav>
   <label class="lang" id="lang-label"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option></select></label>
 </div></header>
 <main id="main"><section class="band"><div class="wrap"><p class="note" id="loading">Loading the record…</p></div></section></main>
@@ -886,7 +887,7 @@ function netUI(){
   }
   function info(n,ties){
     const nm0=nodeName(n),he=n.names.he&&n.names.he!==nm0?n.names.he:(n.names.orig&&n.names.orig!==nm0?n.names.orig:"");
-    let h=`<p class="eyebrow">${esc(kindLabel(n))}</p><h2 dir="auto" style="text-align:start">${esc(nm0)}</h2>`+(he?`<p class="meta">${esc(t("orig"))}: <span dir="auto">${esc(he)}</span></p>`:"");
+    let h=`<p class="eyebrow">${esc(kindLabel(n))}</p><h2 dir="auto" style="text-align:start">${esc(nm0)}</h2><p><a href="#a/${encodeURIComponent(n.id)}">${esc(t("a_open"))} →</a></p>`+(he?`<p class="meta">${esc(t("orig"))}: <span dir="auto">${esc(he)}</span></p>`:"");
     if(n.info.wikidata)h+=`<p class="meta"><a href="https://www.wikidata.org/wiki/${esc(n.info.wikidata)}" rel="noopener">Wikidata ${esc(n.info.wikidata)}</a>${n.info.mentions?" · "+esc(t("mentions"))+": "+nf(n.info.mentions):""}</p>`;
     else if(n.info.mentions)h+=`<p class="meta">${esc(t("mentions"))}: ${nf(n.info.mentions)}</p>`;
     if(n.info.terms){h+='<div class="scroll">'+scoreRows(n.info.terms.map(tm=>{const p=byId.get(`IL:party:${tm.faction_id}`),d=tm.dissents!=null?[tm.dissents,tm.cast_votes]:[tm.breaks,tm.votes];
@@ -902,6 +903,105 @@ function netUI(){
     $("#nt-i").innerHTML=h;
   }
 }
+/* ---------------------------------------------------------------- actor pages (#a/<id>): one file per actor */
+const ACT_I18N={
+en:{nav_actors:"Actors",a_eb:"Actor profile",a_h:"Actors",a_lede:"Every person, party, organisation and country in the record, with what they said, what they did, whom they belong to and where they stand. Each item shows its source.",a_search:"Search any actor, in any language",a_open:"Open full profile",a_names:"Names",a_notr:"not yet translated",a_countries:"Countries",a_aff:"Belongs to",a_issues:"Where they stand",a_issues_note:"Issues are found automatically in the record and their wording is machine-written in English until reviewed. Words and acts are shown apart; a contradiction is shown, never averaged away.",a_more:"Show all {n} issues",a_less:"Show the top 10",a_words:"Words",a_acts:"Acts",a_svd:"Says one thing, does another",a_shift:"Changed side around {d}",a_based:"{w} statements · {a} acts and votes",a_inferred:"Inferred from membership (no own record on these)",a_from:"from {g}",a_dev:"Differs from {g}: {g2} is {s1}, this actor {s2}",a_statements:"Statements",a_actions:"Actions",a_votes:"Knesset votes on bills",a_ties:"Ties",a_evidence:"Evidence",a_ev:"{s} statements, {a} actions and {v} votes from {o} sources; {p} calls set by people",a_report:"Report a correction",a_none:"No records yet.",a_all_issues:"All issues",a_shown:"Showing {a} of {b}.",a_knesset:"Knesset terms",a_how_Knesset:"Knesset record",a_how_is:"",a_inf:"inferred",a_how_set:"set by a person",s_for:"For",s_against:"Against",s_split:"Split",s_lf:"Leans for",s_la:"Leans against",s_no:"No side",v_for:"for",v_against:"against",a_notfound:"No page for this actor yet.",a_q_en:"Issue wording in English",k_country:"Country",k_actor:"Actor",k_group:"Group of people"},
+he:{nav_actors:"שחקנים",a_eb:"פרופיל",a_h:"שחקנים",a_lede:"כל אדם, מפלגה, ארגון ומדינה ברשומות: מה אמרו, מה עשו, למי הם שייכים והיכן הם עומדים. לכל פריט מוצג מקורו.",a_search:"חיפוש כל שחקן, בכל שפה",a_open:"לפרופיל המלא",a_names:"שמות",a_notr:"טרם תורגם",a_countries:"מדינות",a_aff:"שייכות",a_issues:"היכן הם עומדים",a_issues_note:"הסוגיות מזוהות אוטומטית ברשומות, וניסוחן נכתב במכונה באנגלית עד לבדיקה. דברים ומעשים מוצגים בנפרד; סתירה מוצגת ואינה מתמצעת.",a_more:"הצגת כל {n} הסוגיות",a_less:"הצגת 10 המובילות",a_words:"דברים",a_acts:"מעשים",a_svd:"אומר דבר אחד ועושה אחר",a_shift:"שינה עמדה בסביבות {d}",a_based:"{w} התבטאויות · {a} מעשים והצבעות",a_inferred:"מוסק מחברות (אין רשומות משלו בנושאים אלה)",a_from:"מתוך {g}",a_dev:"שונה מ{g}: {g2} {s1}, השחקן {s2}",a_statements:"התבטאויות",a_actions:"מעשים",a_votes:"הצבעות בכנסת על הצעות חוק",a_ties:"קשרים",a_evidence:"ראיות",a_ev:"{s} התבטאויות, {a} מעשים ו-{v} הצבעות מ-{o} מקורות; {p} החלטות נקבעו בידי אנשים",a_report:"דיווח על תיקון",a_none:"אין עדיין רשומות.",a_all_issues:"כל הסוגיות",a_shown:"מוצגים {a} מתוך {b}.",a_knesset:"כהונות בכנסת",a_how_Knesset:"רשומות הכנסת",a_how_is:"",a_inf:"מוסק",a_how_set:"נקבע בידי אדם",s_for:"בעד",s_against:"נגד",s_split:"חלוק",s_lf:"נוטה בעד",s_la:"נוטה נגד",s_no:"ללא עמדה",v_for:"בעד",v_against:"נגד",a_notfound:"אין עדיין עמוד לשחקן זה.",a_q_en:"ניסוח הסוגיה באנגלית",k_country:"מדינה",k_actor:"שחקן",k_group:"קבוצת אנשים"},
+ru:{nav_actors:"Акторы",a_eb:"Профиль",a_h:"Акторы",a_lede:"Каждый человек, партия, организация и страна в записях: что они говорили, что делали, к кому принадлежат и какую позицию занимают. У каждого пункта указан источник.",a_search:"Поиск любого актора на любом языке",a_open:"Открыть полный профиль",a_names:"Имена",a_notr:"ещё не переведено",a_countries:"Страны",a_aff:"Принадлежность",a_issues:"Позиции",a_issues_note:"Темы выявляются в записях автоматически, а их формулировки написаны машиной на английском до проверки. Слова и действия показаны отдельно; противоречие показывается, а не усредняется.",a_more:"Показать все темы ({n})",a_less:"Показать первые 10",a_words:"Слова",a_acts:"Действия",a_svd:"Говорит одно, делает другое",a_shift:"Сменил позицию около {d}",a_based:"высказываний: {w} · действий и голосов: {a}",a_inferred:"Выведено из членства (собственных записей по этим темам нет)",a_from:"от {g}",a_dev:"Расходится с {g}: {g2} — {s1}, актор — {s2}",a_statements:"Высказывания",a_actions:"Действия",a_votes:"Голосования в Кнессете по законопроектам",a_ties:"Связи",a_evidence:"Доказательства",a_ev:"высказываний: {s}, действий: {a}, голосов: {v} из {o} источников; решений людей: {p}",a_report:"Сообщить об ошибке",a_none:"Записей пока нет.",a_all_issues:"Все темы",a_shown:"Показано {a} из {b}.",a_knesset:"Созывы Кнессета",a_how_Knesset:"данные Кнессета",a_how_is:"",a_inf:"выведено",a_how_set:"задано человеком",s_for:"За",s_against:"Против",s_split:"Разделён",s_lf:"Скорее за",s_la:"Скорее против",s_no:"Без позиции",v_for:"за",v_against:"против",a_notfound:"Страницы для этого актора пока нет.",a_q_en:"Формулировка темы на английском",k_country:"Страна",k_actor:"Актор",k_group:"Группа людей"},
+ar:{nav_actors:"الفاعلون",a_eb:"الملف",a_h:"الفاعلون",a_lede:"كل شخص وحزب ومنظمة ودولة في السجل: ما قالوه وما فعلوه ولمن ينتمون وأين يقفون. يُعرض مصدر كل بند.",a_search:"ابحث عن أي فاعل بأي لغة",a_open:"فتح الملف الكامل",a_names:"الأسماء",a_notr:"لم يُترجم بعد",a_countries:"الدول",a_aff:"الانتماء",a_issues:"أين يقفون",a_issues_note:"تُستخرج القضايا آليًا من السجل، وصياغتها مكتوبة آليًا بالإنجليزية حتى تُراجع. تُعرض الأقوال والأفعال منفصلة؛ ويُعرض التناقض ولا يُحسب متوسطه.",a_more:"عرض كل القضايا ({n})",a_less:"عرض أهم 10",a_words:"الأقوال",a_acts:"الأفعال",a_svd:"يقول شيئًا ويفعل غيره",a_shift:"غيّر موقفه نحو {d}",a_based:"{w} تصريحًا · {a} فعلًا وتصويتًا",a_inferred:"مستنتج من العضوية (لا سجل خاص به في هذه القضايا)",a_from:"من {g}",a_dev:"يختلف عن {g}: {g2} {s1}، والفاعل {s2}",a_statements:"التصريحات",a_actions:"الأفعال",a_votes:"تصويتات الكنيست على مشاريع القوانين",a_ties:"الروابط",a_evidence:"الأدلة",a_ev:"{s} تصريحًا و{a} فعلًا و{v} تصويتًا من {o} مصدرًا؛ {p} قرارًا حدده أشخاص",a_report:"الإبلاغ عن تصحيح",a_none:"لا توجد سجلات بعد.",a_all_issues:"كل القضايا",a_shown:"يُعرض {a} من {b}.",a_knesset:"دورات الكنيست",a_how_Knesset:"سجل الكنيست",a_how_is:"",a_inf:"مستنتج",a_how_set:"حدده شخص",s_for:"مؤيد",s_against:"معارض",s_split:"منقسم",s_lf:"يميل للتأييد",s_la:"يميل للمعارضة",s_no:"بلا موقف",v_for:"مع",v_against:"ضد",a_notfound:"لا توجد صفحة لهذا الفاعل بعد.",a_q_en:"صياغة القضية بالإنجليزية",k_country:"دولة",k_actor:"فاعل",k_group:"مجموعة من الناس"}};
+Object.entries(ACT_I18N).forEach(([l,o])=>Object.assign(I[l],o));
+const fnv=s=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h>>>0};
+const actPath=id=>("0"+(fnv(id)%256).toString(16)).slice(-2)+"/"+id.replace(/[:/]/g,"_")+".json";
+const AC={idx:null,recs:{},issuesAll:false};
+const langName=l=>{try{return new Intl.DisplayNames([loc()],{type:"language"}).of(l)}catch(e){return l}};
+const sideLbl=s=>t({"for":"s_for","against":"s_against","split":"s_split","leans for":"s_lf","leans against":"s_la"}[s]||"s_no");
+const sideCls=s=>s==="for"||s==="leans for"?"pos":s==="against"||s==="leans against"?"neg":s==="split"?"spl":"";
+const actName=r=>{const n=r.names||r.n||{};return n[lang]||n.en||n.orig||n.he||r.id};
+const actLink=(id,name)=>`<a href="#a/${encodeURIComponent(id)}" dir="auto">${esc(name)}</a>`;
+function actors(){
+  return `<section class="band"><div class="wrap" id="act">
+    <p class="eyebrow">${esc(t("a_eb"))}</p><h1 id="a-h">${esc(t("a_h"))}</h1><p class="lede" id="a-lede">${esc(t("a_lede"))}</p>
+    <div class="ctrl"><div class="srch"><input type="search" id="a-q" placeholder="${esc(t("a_search"))}" dir="auto" autocomplete="off" aria-label="${esc(t("a_search"))}"><div class="sugg" id="a-s" hidden></div></div></div>
+    <div id="a-body"><p class="note">${esc(t("loading"))}</p></div></div></section>`;
+}
+function actorsBind(){
+  const want=decodeURIComponent((location.hash.split("/").slice(1).join("/")||""));
+  const go=()=>{actSearch();want?actShow(want):actHome()};
+  if(AC.idx)return go();
+  Promise.all([load("actors/index.json"),load("actors/issues.json").catch(()=>({}))]).then(([ix,iss])=>{AC.idx=ix;AC.iss=iss;
+    AC.keys=ix.map(r=>[r,Object.values(r.n).join(" ").toLowerCase()]);go()})
+    .catch(e=>{$("#a-body").innerHTML=`<p class="note">${esc(t("loadErr",e.message))}</p>`});
+}
+function actSearch(){
+  const q=$("#a-q"),S=$("#a-s");
+  const run=()=>{const v=q.value.trim().toLowerCase();if(!v){S.hidden=true;return}
+    const rank=r=>{const ns=Object.values(r.n).map(x=>x.toLowerCase());return ns.includes(v)?0:ns.some(x=>x.startsWith(v)||x.split(/\s+/).includes(v))?1:2};
+    const hits=AC.keys.filter(([r,k])=>k.includes(v)).map(([r])=>r).sort((a,b)=>rank(a)-rank(b)||b.s-a.s).slice(0,12);
+    S.innerHTML=hits.length?hits.map(r=>`<button type="button" data-id="${esc(r.id)}"><span dir="auto">${esc(actName(r))}</span><small>${esc(t("k_"+r.k)!=="k_"+r.k?t("k_"+r.k):t("kind_"+r.k))}${r.c.length?" · "+esc(r.c.join(", ")):""}</small></button>`).join(""):`<p class="note" style="padding:8px">${esc(t("no_results"))}</p>`;S.hidden=false};
+  q.oninput=run;q.onfocus=run;
+  q.onkeydown=e=>{if(e.key==="Enter"){const b=S.querySelector("[data-id]");if(b)location.hash="#a/"+encodeURIComponent(b.dataset.id)}if(e.key==="Escape")S.hidden=true};
+  S.onclick=e=>{const b=e.target.closest("[data-id]");if(b){S.hidden=true;location.hash="#a/"+encodeURIComponent(b.dataset.id)}};
+}
+function actHome(){
+  const top=AC.idx.slice().sort((a,b)=>b.s-a.s).slice(0,60);
+  $("#a-body").innerHTML=`<div class="grid3">${top.map(r=>`<a class="card" href="#a/${encodeURIComponent(r.id)}"><b dir="auto">${esc(actName(r))}</b><span class="meta">${nf(r.s)}</span></a>`).join("")}</div>`;
+}
+function actShow(id){
+  const done=r=>{AC.recs[id]=r;actRender(r)};
+  if(AC.recs[id])return actRender(AC.recs[id]);
+  load("actors/"+actPath(id)).then(done).catch(()=>{$("#a-body").innerHTML=`<p class="note">${esc(t("a_notfound"))}</p>`});
+}
+function actRender(r){
+  const name=actName(r);$("#a-h").innerHTML=esc(name);$("#a-h").setAttribute("dir","auto");
+  $("#a-lede").textContent=[t("k_"+r.kind)!=="k_"+r.kind?t("k_"+r.kind):t("kind_"+(r.type==="location"?"place":r.kind)),...(r.countries||[]).map(c=>c.name)].filter(Boolean).join(" · ");
+  // names: the actor's own country languages, then English, then the reader's language
+  const want=[...new Set([...(r.langs||[]),"en",lang])];
+  const names=want.map(l=>`<span><span class="meta">${esc(langName(l))}:</span> ${r.names[l]?`<span dir="auto" lang="${esc(l)}">${esc(r.names[l])}</span>`:`<span class="meta">${esc(t("a_notr"))}</span>`}</span>`).join(" · ")+
+    (r.names.orig&&!want.some(l=>r.names[l]===r.names.orig)?` · <span><span class="meta">${esc(t("orig"))}:</span> <span dir="auto">${esc(r.names.orig)}</span></span>`:"");
+  let h=`<p class="meta">${esc(t("a_names"))}: ${names}</p>`;
+  if(r.wikidata)h+=`<p class="meta"><a href="https://www.wikidata.org/wiki/${esc(r.wikidata)}" rel="noopener">Wikidata ${esc(r.wikidata)}</a></p>`;
+  const how=c=>c.how==="Knesset"?t("a_how_Knesset"):/^set by/.test(c.how||"")?t("a_how_set"):/^inferred/.test(c.how||"")?t("a_inf"):"";
+  if((r.countries||[]).length&&r.kind!=="country")h+=`<p class="meta">${esc(t("a_countries"))}: ${r.countries.map(c=>actLink(c.id,c.name)+(how(c)?` <span class="meta">(${esc(how(c))})</span>`:"")).join(", ")}</p>`;
+  if((r.affiliations||[]).length)h+=`<p class="meta">${esc(t("a_aff"))}: ${r.affiliations.map(a=>actLink(a.id,a.name)).join(", ")}</p>`;
+  // where they stand
+  const I2=r.issues||[];
+  const issRow=x=>{const w=x.words||{},a=x.acts||{};
+    return `<div class="iss"><div class="iss-q" dir="ltr" lang="en">${esc(x.q)}</div>
+      <div class="iss-s"><span class="pill ${sideCls(x.side)}">${esc(sideLbl(x.side))}</span>
+      ${w.n?`<span class="meta">${esc(t("a_words"))}: <b class="${sideCls(w.side)}">${esc(sideLbl(w.side))}</b></span>`:""}
+      ${a.n?`<span class="meta">${esc(t("a_acts"))}: <b class="${sideCls(a.side)}">${esc(sideLbl(a.side))}</b></span>`:""}
+      ${x.says_vs_does?`<span class="pill warnp">${esc(t("a_svd"))}</span>`:""}
+      ${x.shift?`<span class="meta">${esc(tf("a_shift",{d:ltr(x.shift.around)}))}</span>`:""}
+      <span class="meta">${esc(tf("a_based",{w:nf(w.n||0),a:nf(a.n||0)}))}${x.first?" · "+ltr(x.first)+(x.last&&x.last!==x.first?"–"+ltr(x.last):""):""}</span></div></div>`};
+  const shown=AC.issuesAll?I2:I2.slice(0,r.shown||10);
+  h+=`<h2>${esc(t("a_issues"))}</h2><p class="note">${esc(t("a_issues_note"))}</p>`+(I2.length?shown.map(issRow).join(""):`<p class="note">${esc(t("a_none"))}</p>`)+
+    (I2.length>(r.shown||10)?`<button type="button" class="chip" id="a-more">${esc(AC.issuesAll?t("a_less"):tf("a_more",{n:nf(I2.length)}))}</button>`:"");
+  if((r.deviations||[]).length)h+=r.deviations.map(d=>`<p class="note"><span dir="ltr" lang="en">${esc(d.q)}</span>: ${esc(tf("a_dev",{g:d.groupn,g2:d.groupn,s1:sideLbl(d.group_side),s2:sideLbl(d.own_side)}))}</p>`).join("");
+  if((r.inferred||[]).length)h+=`<h3>${esc(t("a_inferred"))}</h3>`+r.inferred.slice(0,10).map(x=>`<div class="iss inf"><div class="iss-q" dir="ltr" lang="en">${esc(x.q)}</div><div class="iss-s"><span class="pill ${sideCls(x.side)}">${esc(sideLbl(x.side))}</span><span class="meta">${esc(tf("a_from",{g:x.fromn}))}</span></div></div>`).join("");
+  // Knesset terms
+  if((r.knesset||[]).length)h+=`<h2>${esc(t("a_knesset"))}</h2><div class="scroll">`+scoreRows(r.knesset.map(tm=>{const d=tm.dissents!=null?[tm.dissents,tm.cast_votes]:[tm.breaks,tm.votes];
+      return `<tr><td>${esc(t("kn",tm.knesset))}</td><td>${actLink("IL:party:"+tm.faction_id,nm(tm.faction||""))}</td><td class="n">${nf(tm.votes)}</td><td class="n">${pct(tm.for/tm.votes)}</td><td class="n">${per1k(...d)}</td></tr>`}).join(""),
+      [[t("knesset_col")],[t("col_party")],[t("col_votes"),1],[t("col_for"),1],[DL(),1]])+'</div>';
+  // statements, actions, votes: with an issue filter
+  const issOpts=[...new Set([...(r.statements||[]),...(r.actions||[]),...(r.votes||[])].map(x=>x.iss).filter(Boolean))];
+  h+=issOpts.length?`<div class="ctrl" style="margin-top:18px"><select id="a-f" aria-label="${esc(t("a_all_issues"))}"><option value="">${esc(t("a_all_issues"))}</option>${issOpts.map(i=>`<option value="${esc(i)}">${esc(((AC.iss||{})[i]||{}).q||i)}</option>`).join("")}</select></div>`:"";
+  h+=`<div id="a-lists"></div>`;
+  h+=`<h2>${esc(t("a_evidence"))}</h2><p class="meta">${esc(tf("a_ev",{s:nf(r.evidence.statements),a:nf(r.evidence.actions),v:nf(r.evidence.votes),o:nf(r.evidence.outlets),p:nf(r.evidence.people_calls)}))}</p>
+    <p class="note">${esc(t("net_note"))}</p>
+    <p><a href="https://github.com/vishanu-world/polyint-israel/issues/new?title=${encodeURIComponent("Correction: "+r.id)}&body=${encodeURIComponent("Page: "+location.href+"\n\nWhat is wrong, and the source that shows it:\n")}" rel="noopener">${esc(t("a_report"))}</a></p>`;
+  $("#a-body").innerHTML=h;
+  const lists=f=>{const keep=x=>!f||x.iss===f;
+    const item=x=>`<div class="tie">${x.iss?`<span class="pill ${x.dir>0?"pos":x.dir<0?"neg":""}" title="${esc(((AC.iss||{})[x.iss]||{}).q||"")}">${esc(x.dir>0?t("s_for"):x.dir<0?t("s_against"):t("s_no"))}</span> `:""}<span class="meta">${esc(mp("PRED",x.p))}${x.t?" → ":""}</span><span dir="auto">${esc(x.t||"")}</span>${x.c?` <span class="meta" dir="auto">${esc(x.c)}</span>`:""}<q dir="auto">${esc(x.q)}</q><div class="meta"><span dir="auto">${esc(x.s)}</span> · ${esc(x.d?ltr(x.d):t("undated"))}${/^https:\/\//.test(x.u)?` · <a href="${esc(x.u)}" rel="noopener">${esc(t("source"))}</a>`:""}</div></div>`;
+    const sec=(key,arr,total,fn)=>{const a=(arr||[]).filter(keep);return a.length?`<h2>${esc(t(key))}</h2>`+a.map(fn).join("")+(total>(arr||[]).length?`<p class="note">${esc(tf("a_shown",{a:nf((arr||[]).length),b:nf(total)}))}</p>`:""):""};
+    const vote=x=>`<div class="tie"><span class="pill ${x.v==="for"?"pos":"neg"}">${esc(t("v_"+x.v))}</span> <span ${hc(x.title.split(" | ")[0],1)}>${esc(ti(x.title.split(" | ")[0]))}</span> <span class="meta">${esc(x.d?ltr(x.d):"")}</span></div>`;
+    const tie=x=>`<div class="tie">${actLink(x.o,x.on)} <span class="meta">${esc((x.dir==="out"?"→ ":"← ")+mp("PRED",x.p))}</span>${x.q?`<q dir="auto">${esc(x.q)}</q>`:""}</div>`;
+    $("#a-lists").innerHTML=sec("a_statements",r.statements,r.statements_total,item)+sec("a_actions",r.actions,r.actions_total,item)+sec("a_votes",r.votes,r.votes_total,vote)+
+      (f?"":sec("a_ties",r.ties,r.ties_total,tie));};
+  lists("");
+  const F=$("#a-f");if(F)F.onchange=()=>lists(F.value);
+  const M=$("#a-more");if(M)M.onclick=()=>{AC.issuesAll=!AC.issuesAll;actRender(r)};
+}
+
 /* ---------------------------------------------------------------- method */
 function method(){
   const K=D.k;
@@ -927,11 +1027,11 @@ function applyLang(l){
   $("#foot").textContent=D.k?t("footer",ltr(D.k.generated_at.slice(0,10))):t("footer0");
   try{localStorage.setItem("polyint-lang",lang)}catch(e){}
 }
-const VIEWS={overview:[overview],pol:[pol,polBind],poll:[poll,pollBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],network:[network,networkBind],method:[method]};
+const VIEWS={overview:[overview],pol:[pol,polBind],poll:[poll,pollBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],network:[network,networkBind],a:[actors,actorsBind],method:[method]};
 let lastView=null;
 function route(keepScroll){
   const h=(location.hash||"#overview").slice(1).split("/")[0],v=VIEWS[h]?h:"overview";
-  if(v===lastView&&v==="network")keepScroll=true;
+  if(v===lastView&&(v==="network"||v==="a"))keepScroll=v==="network";
   lastView=v;
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
   if(!D.k){return}
@@ -943,6 +1043,7 @@ $("#lang").addEventListener("change",e=>{applyLang(e.target.value);resetTr();rou
 window.addEventListener("hashchange",()=>route());
 Promise.all([load("knesset.json"),load("sources.json").catch(()=>null),load("i18n.json").catch(()=>null)]).then(([k,s,tr])=>{D.k=k;D.s=s;D.t=tr;resetTr();
   applyLang(lang);route();
+  fetch("data/actors/index.json",{method:"HEAD"}).then(r=>{if(r.ok)$("#nav-a").hidden=false}).catch(()=>{});
   load("evidence.json").then(e=>{D.e=e;if((location.hash||"")==="#news"&&$("#elist"))evidence(e)}).catch(()=>{});
 }).catch(e=>{$("#main").innerHTML=`<section class="band"><div class="wrap"><p class="note">${esc(t("loadErr",e.message))}</p></div></section>`});
 }
