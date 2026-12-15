@@ -134,6 +134,47 @@ abbr.mt{font-size:10px;color:var(--mute);text-decoration:none;border:1px solid v
 .pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:.82em;border:1px solid var(--rule);margin-inline-end:6px}.pill.pos,b.pos{color:var(--teal)}.pill.pos{background:var(--teal2);border-color:transparent}.pill.neg,b.neg{color:var(--plum)}.pill.neg{background:var(--plum2);border-color:transparent}.pill.spl{border-style:dashed}.pill.warnp{color:var(--warn);border-color:var(--warn)}.iss{border-block-end:1px solid var(--rule);padding:10px 0}.iss-q{font-weight:600}.iss-s{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px}.iss.inf{opacity:.75}.qs{margin-top:4px}.qs div{margin:3px 0}
 .netwin{border:1px solid var(--rule);border-radius:8px;padding:12px;background:var(--bg);margin-top:12px}.netwin.full{position:fixed;inset:0;z-index:50;overflow:auto;border-radius:0;margin:0;padding:16px 20px}.netwin.full .netgrid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.nwbar[hidden]{display:none}.nwbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}.nwbar .srch{flex:1 1 16em;min-width:12em}.nwbar .srch.sm{flex:0 1 14em}.nwcanvas{resize:vertical;overflow:auto;min-height:280px}.cty{fill:var(--rule);stroke:var(--bg);stroke-width:.4;cursor:pointer}.cty:hover{fill:var(--teal2)}.cty.on{fill:var(--teal)}.geo-l{cursor:pointer}.geo-l:hover{stroke-opacity:1}
 .cty,.geo-l{vector-effect:non-scaling-stroke}.zoom{position:absolute;top:8px;inset-inline-end:8px;display:flex;flex-direction:column;gap:4px}.zoom button{width:30px;height:30px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}.zoom button:hover{border-color:var(--teal)}#nt-g{touch-action:none}
+/* knowledge-graph workspace and ego network (js/kg.js) */
+:root{--q0:light-dark(#0b5d63,#4fb3a9);--q1:light-dark(#8a3b72,#d07ab5);--q2:light-dark(#9a5b00,#e6a849);--q3:light-dark(#35598a,#86a9dc);--q4:light-dark(#5b6a2c,#a9ba6c);--q5:light-dark(#7a4a2a,#cc9670);--q6:light-dark(#4b4f86,#a2a7dc);--q7:light-dark(#2f6b4f,#72c79e)}
+.kgtop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--rule)}.kgtop .kpi b{font-size:clamp(20px,2.2vw,26px)}.kgtop .kpi span{display:block}.kgtop .kpi .meta{margin-top:0}
+.chips[hidden],.kgws [hidden],.kgtop:empty{display:none}
+.ctrl select{max-width:100%}
+.kgws{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start;margin-top:8px}.kgws.map{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.netwin.full .kgws{grid-template-columns:250px minmax(0,1fr) minmax(0,400px)}.netwin.full .kgws.map{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.kgf{font-size:14px;max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:76px;padding-inline-end:4px}
+.kgsec{border-top:1px solid var(--rule);padding:6px 0}.kgsec>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--mute);padding:4px 0}
+.kgck{display:flex;gap:6px;align-items:center;padding:2px 0;cursor:pointer;line-height:1.3}.kgck input{margin:0;padding:0;flex:none;accent-color:var(--teal)}.kgck svg{flex:none}.kgck small{flex:none;margin-inline-start:auto;color:var(--mute);font-variant-numeric:tabular-nums;padding-inline-start:6px}
+.kgl{margin:4px 0}.kgl>.kgck{font-weight:600}.kgl-t{padding-inline-start:18px}
+.kgf select{width:100%;font-size:14px;padding:5px 8px;margin:2px 0}.kgf .meta{margin:6px 0 2px}
+.kgrange label{display:block;font-size:13px;margin:4px 0}.kgrange input{width:100%;padding:0;border:0;accent-color:var(--teal)}.kgrange output{font-variant-numeric:tabular-nums}
+.kgreset{width:100%;margin-top:10px;font-size:14px}.kgpre{display:flex;flex-direction:column;gap:6px}.kgpre .chip{text-align:start}
+.kgact{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}.kgact select{font-size:13px;padding:4px 6px}
+.kgseg{display:inline-flex}.kgseg .chip{border-radius:0}.kgseg .chip:first-child{border-start-start-radius:14px;border-end-start-radius:14px}.kgseg .chip:last-child{border-start-end-radius:14px;border-end-end-radius:14px}.kgseg .chip+.chip{margin-inline-start:-1px}.chip[disabled]{opacity:.45;cursor:default}
+.kgchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}.kgx{font-size:12px;padding:2px 9px;background:var(--teal2);border-color:var(--teal)}
+.kgc{position:relative;border:1px solid var(--rule);border-radius:6px;background:var(--bg);min-height:260px}
+.kgsvg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}.kgsvg:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}.full .kgsvg,.big .kgsvg{touch-action:none}
+.kgsvg text{font:11px Inter,"Noto Sans Hebrew","Noto Sans Arabic",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.kn{cursor:pointer;outline:none}.kn.f text{font-weight:700;font-size:12.5px}.kn.f>g{stroke:var(--teal);stroke-width:2.6}.kn:focus-visible>g,.kn.sel>g{stroke:var(--ink);stroke-width:2.4}.kn.sel text{font-weight:600}
+.ke{stroke-opacity:.5;pointer-events:none}.ke.sel{stroke-opacity:1;stroke-width:3.5px}.kh{stroke:transparent;stroke-width:10;cursor:pointer;pointer-events:stroke}
+.kgsvg.dim .kn:not(.hl):not(.f){opacity:.25}.kgsvg.dim .ke:not(.hl){opacity:.1}.kgsvg.dim .ke.hl{stroke-opacity:.95}
+.kgz{position:absolute;top:8px;inset-inline-end:8px;display:flex;flex-direction:column;gap:4px}.kgz button{width:30px;height:30px;padding:0;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font-size:17px;line-height:1}.kgz button:hover{border-color:var(--teal)}
+.kgmsg{padding:28px 20px;text-align:center;max-width:none;margin:0}
+.kgkey{margin-top:8px}.kgkeyr{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:3px 0}.kgkeyr span{display:inline-flex;align-items:center;gap:6px}
+.kgr{min-width:0}.kgtabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.kgtabs .chip[aria-selected=true]{background:var(--teal2);border-color:var(--teal)}
+.kgpanel h3{font-size:17px;margin-top:14px}.kgpanel h4{font:600 14px/1.3 Inter,"Noto Sans Hebrew","Noto Sans Arabic",sans-serif;margin:16px 0 2px}.kgpanel h2{font-size:24px}
+.kgev{font-size:13px;margin:4px 0}.kgev th{width:9em;font-weight:500;border:0;padding:3px 8px 3px 0;color:var(--mute);vertical-align:top;font-size:12px}.kgev td{border:0;padding:3px 0;overflow-wrap:anywhere}
+.kgrec{border-inline-start:3px solid var(--rule);padding-inline-start:10px;margin:12px 0}.kgrec.k-institutional{border-color:var(--teal)}.kgrec.k-legislative{border-color:var(--ink)}.kgrec.k-reported{border-color:var(--warn);border-inline-start-style:dashed}.kgrec p{margin-bottom:4px}
+.kgrec .claim{margin:8px 0;border-color:var(--rule)}.kgpill{display:inline-block;border:1.5px solid;border-radius:99px;padding:1px 9px;font-size:13px}
+.kgevh{font-size:18px;margin:2px 0 6px}.kgacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kgcounts{display:flex;flex-direction:column;gap:3px;font-size:14px}.kgcounts span{display:flex;align-items:center;gap:6px}.kgcounts b{margin-inline-start:auto}
+.kgms{margin:8px 0}.kgm{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;border-bottom:1px solid var(--rule);padding:5px 0}.kgm dt{color:var(--mute);font-size:13px}.kgm dd{margin:0}.kgm dd .meta{display:block}
+.kgtop5{margin:4px 0;padding-inline-start:22px;font-size:14px}.kgcomm{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px;padding:3px 0}.kgdot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.kgtt{font-size:13px}.kgtt th,.kgtt td{padding:5px}.kgcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kgcmp>div{border-top:2px solid var(--rule);padding-top:4px}
+.kghist{width:100%;max-width:520px;height:auto;direction:ltr}.kghist text{fill:var(--mute)}
+.anet .kgc.sm{min-height:200px}.anet .kgchips{margin-top:6px}.anet .kgchips .chip{font-size:12px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px}.anet .kgchips .chip[aria-pressed=false]{opacity:.55}
+.kgevbox{position:relative;border:1px solid var(--rule);border-radius:6px;padding:10px 12px;margin-top:8px;max-height:440px;overflow:auto}.anet.big .kgevbox{max-height:none}.kgclose{position:absolute;top:4px;inset-inline-end:4px;border:0;font-size:18px;padding:2px 8px;background:none;color:var(--mute)}
+@media(max-width:1100px){.kgws{grid-template-columns:210px minmax(0,1fr)}.kgr{grid-column:1/-1}.netwin.full .kgws{grid-template-columns:230px minmax(0,1fr)}}
+@media(max-width:760px){.kgws,.kgws.map,.netwin.full .kgws{grid-template-columns:minmax(0,1fr)}.kgf{position:static;max-height:none}.kgtop{grid-template-columns:repeat(2,minmax(0,1fr))}.kgcmp{grid-template-columns:1fr}.kgr{grid-column:auto}}
 </style>
 
 <header><div class="wrap">
@@ -147,6 +188,7 @@ abbr.mt{font-size:10px;color:var(--mute);text-decoration:none;border:1px solid v
 <main id="main"><section class="band"><div class="wrap"><p class="note" id="loading">Loading the record…</p></div></section></main>
 <footer class="band"><div class="wrap" id="foot">POLYINT · Israel · data from the Knesset's official open-data service</div></footer>
 
+<script src="js/kg.js"></script>
 <script>
 {
 /* ---------------------------------------------------------------- languages
@@ -873,6 +915,477 @@ ar:{lv:"عرض الروابط بين",lv_person:"الأشخاص والهيئات
  pair_h:"{a} و{b}",g_contig:"حدود مشتركة",g_lang:"لغة رسمية مشتركة",g_dist:"المسافة",g_un:"الاختلاف في تصويت الأمم المتحدة ({y})",g_agree:"قضايا تتفقان عليها",g_dis:"قضايا تختلفان عليها",
  km:"{n} كم",yes:"نعم",no:"لا",members_ties:"الروابط بين فاعليهما",map_note:"الخريطة: Natural Earth بمقياس 1:110 مليون (ملك عام). أزواج الدول: قاعدة CEPII Gravity (Conte, Cotterlaz & Mayer 2022؛ رخصة Etalab Open Licence 2.0). الخطوط سجلات لا أحكام؛ تظهر التجارة بعد تحميل بياناتها.",sel:"المحدد",clear:"مسح"}};
 Object.entries(NET2_I18N).forEach(([l,o])=>Object.assign(I[l],o));
+const KG_I18N={
+en:{nt_mt:"Countries are linked by",kg_lift_note:"Parties and organisations: each actor's ties are drawn on the party or organisation its record names (one per actor, its latest). Open a tie to see the individual records behind it.",kg_actors:"Actors",kg_rels:"Documented relationships",kg_recs:"{n} underlying records",kg_srcs:"Distinct evidence sources",kg_srcs_n:"the Knesset record and {n} news outlets",kg_srcs_wait:"counted once the news evidence loads",kg_updated:"Last data update",kg_shown:"Shown: {a} actors · {b} relationships",
+ kg_view:"View",kg_scope_ego:"Around one actor",kg_scope_whole:"Whole filtered network",kg_depth1:"Direct ties",kg_depth2:"Add second degree",kg_preset_h:"Quick views",kg_preset:"Voting communities, {k}",kg_preset_f:"Faction alignment, {k}",
+ kg_layer_institutional:"Institutional",kg_layer_legislative:"Legislative",kg_layer_reported:"Publicly reported (news)",
+ kg_t_member_of_party:"Member of faction",kg_t_votes_alike:"MKs who vote alike",kg_t_party_alignment:"Factions voting together",kg_t_party_divergence:"Factions voting apart",kg_t_rep_meeting:"Meeting or visit",kg_t_rep_cooperation:"Support or cooperation",kg_t_rep_opposition:"Opposition, conflict or enforcement",kg_t_rep_position:"Position or affiliation",kg_t_rep_statement:"Statement or decision",kg_t_rep_event:"Role in an event",kg_t_rep_association:"Other reported link",kg_t_co_mention:"Mentioned together",
+ kg_d_member_of_party:"Membership of a Knesset faction in one term, from the official record.",kg_d_votes_alike:"Two MKs who voted the same way in most of the roll-call votes they both cast in one term.",kg_d_party_alignment:"Two factions whose majorities voted the same way in at least half of their shared votes in one term.",kg_d_party_divergence:"Two factions whose majorities voted the same way in fewer than half of their shared votes in one term.",kg_d_rep_meeting:"A news report that one met with or visited the other.",kg_d_rep_cooperation:"A news report of support, praise, funding, provision, signing or a vote in favour.",kg_d_rep_opposition:"A news report of opposition, criticism, accusation, attack, blocking, sanction, arrest or investigation.",kg_d_rep_position:"A news report of a position, leadership, membership, appointment, election or resignation.",kg_d_rep_statement:"A news report of something one said, announced, urged, proposed, decided or approved about the other.",kg_d_rep_event:"A news report of a role in an event: participant, organiser, speaker, target or affected.",kg_d_rep_association:"A news report linking the two without a more specific predicate.",kg_d_co_mention:"Named in the same text. This is not evidence of any relationship.",
+ kg_f_types:"Relationships",kg_f_kinds:"Actors",kg_f_term:"Knesset term",kg_all_terms:"All terms",kg_f_news:"News evidence",kg_f_dates:"Claim dates",kg_from:"From",kg_to:"To",kg_undated:"Keep undated claims",kg_f_src:"Source types",
+ kg_src_official:"Official Knesset records",kg_src_primary:"Government and other official publishers",kg_src_media:"News media",kg_src_civil:"NGOs, think tanks, academia, international bodies",kg_src_reference:"Reference datasets and archives",kg_src_uncatalogued:"Outlets not yet catalogued",
+ kg_minev_l:"Minimum supporting claims (news ties)",kg_f_country:"Country",kg_cty_any:"Any",kg_cty_note:"Keeps actors whose record links them to this country.",kg_f_groups:"Between two groups",kg_reset:"Reset filters",kg_active:"Active filters",kg_none_active:"No filters: every record in the file is eligible.",kg_needs_ev:"Date and source filters need the news evidence file; it is still loading.",kg_all:"all",kg_only:"only",
+ kg_fit:"Fit to view",kg_relayout:"Recompute layout",kg_too_big:"{n} actors match these filters: too many to draw legibly. Narrow them (for example one Knesset term and one relationship layer) or look around one actor.",kg_empty:"Nothing matches these filters.",kg_capped:"Showing {a} of {b} direct ties; {c} of {d} second-degree actors (those tied to the most shown actors).",kg_capped1:"Showing {a} of {b} direct ties, those with the strongest evidence first.",kg_kbd:"Keys: + and − zoom, arrows move, 0 fits. Tab moves between actors; Enter selects.",kg_loading_ev:"Loading the evidence…",kg_graph_aria:"Network graph of {n} actors and {m} relationships",
+ kg_key_solid:"Solid line: official Knesset record",kg_key_dash:"Dashed line: extracted automatically from news, not individually verified",kg_key_w:"Thickness. Knesset: share of shared votes cast alike (cast differently, for factions voting apart). News: number of supporting claims, which is not the strength of a relationship.",kg_key_size:"Size: number of ties in this view.",kg_key_comm:"Colour: community found in this view (Louvain).",kg_key_kind:"Colour: actor type.",kg_color:"Colour by",kg_color_comm:"Community",kg_color_kind:"Actor type",
+ kg_tab_details:"Details",kg_tab_struct:"Structure",kg_tab_time:"Over time",
+ kg_open_profile:"Open profile",kg_centre:"Centre the network here",kg_ties_by:"Ties shown, by type",kg_select_hint:"Select an actor or a line to see the records behind it.",kg_n_recs:"records: {n}",kg_n_claims:"claims: {n}",kg_ties_list:"Relationships shown",kg_more:"Show all",
+ kg_ev_h:"Evidence for this relationship",kg_ev_type:"Relationship type",kg_ev_desc:"Description",kg_ev_class:"Evidence class",kg_ev_method:"How it was obtained",kg_ev_status:"Verification status",kg_ev_updated:"Last updated",kg_ev_publisher:"Publisher",kg_ev_date:"Date",kg_ev_title:"Title",kg_ev_no_title:"not recorded in the dataset",kg_ev_url:"Original source",kg_ev_quote:"Source sentence, in its original language",kg_ev_srctype:"Source type",kg_ev_dir:"{a} → {b}",kg_ev_more:"Showing {a} of {b} records.",kg_ev_span:"Dated claims from {a} to {b}",kg_ev_missing:"This claim is not in the evidence file.",kg_ev_raw:"Recorded between {a} and {b}",kg_ev_nodate:"no date in the source",kg_ev_filtered:"Only the claims that pass the current filters are listed.",
+ kg_c_official:"Officially recorded",kg_c_official_derived:"Computed from official records",kg_c_primary:"Primary document, human-verified",kg_c_secondary:"Credible secondary source, human-verified",kg_c_auto:"Extracted automatically, awaiting human verification",kg_c_co_mention:"Mentioned together only: not evidence of a relationship",
+ kg_m_member:"Imported from the Knesset's official open data (OData, ParliamentInfo): faction membership in this term.",kg_m_votes:"Computed from every individual roll-call vote in the Knesset record: the share of votes both MKs cast in which they voted the same way.",kg_m_agrees:"Computed from the Knesset record: the share of shared votes in which the two factions' majorities voted the same way.",kg_m_news:"Extracted automatically ({x}) from the text of a news report; each claim is matched to its exact source sentence. Only partly checked by people.",kg_m_listed:"The file lists only each MK's nearest voting neighbours, so a pair that is not listed is not evidence that they vote differently.",
+ kg_s_official:"Official record",kg_s_computed:"Computed; reproducible from the official record",kg_s_unverified:"Not individually verified by a person",
+ kg_st_h:"Structure of this view",kg_st_note:"These measures describe the mathematical structure of the actors and ties shown now. They are positions in this network, not political power, influence or control.",kg_st_ego_note:"Around one actor, that actor is central by construction. To compare actors, use the whole filtered network.",kg_st_big:"Betweenness and closeness are skipped above 1,500 actors.",
+ kg_m_nodes:"Actors",kg_m_edges:"Tied pairs",kg_m_density:"Density",kg_m_density_d:"Share of all possible pairs that are tied.",kg_m_comp:"Connected components",kg_m_comp_d:"Separate pieces with no path between them. The largest has {n} actors.",kg_m_iso:"Isolated actors",kg_m_iso_d:"Actors with no tie in this view.",kg_m_comm:"Communities",kg_m_comm_d:"Groups more densely tied inside than between (Louvain; modularity {q}).",kg_m_cross:"Ties between communities",
+ kg_m_deg:"Most ties (degree)",kg_m_deg_d:"The number of other actors directly tied to this one.",kg_m_btw:"Most often on paths between others (betweenness)",kg_m_btw_d:"The share of shortest paths between other pairs of actors that pass through this one.",kg_m_clo:"Closest to all others (harmonic closeness)",kg_m_clo_d:"The average of 1 ÷ distance to every other actor; actors that cannot be reached count as 0.",kg_m_bridge:"Bridge actors",kg_m_bridge_d:"A bridge actor has ties into more than one community, so it connects groups that are otherwise weakly connected. Ranked by betweenness; the second number is its participation coefficient: 0 when all its ties stay in one community, closer to 1 as they spread evenly across communities.",kg_m_none:"None in this view.",kg_comm_list:"Communities in this view",kg_comm_n:"Community {i} · {n} actors",kg_comm_top:"Most common factions: {l}",kg_method_link:"How these are computed",
+ kg_ti_h:"Over time",kg_ti_note:"Knesset ties are snapshots, one per term. News ties carry the date of each claim. A tie that stops appearing in the news has not necessarily ended: no report is not evidence of an end.",kg_ti_terms:"Knesset terms in the data",kg_col_term:"Term",kg_col_dates:"Recorded sittings",kg_col_mks:"MKs",kg_col_fac:"Factions",kg_col_vl:"Vote-alike pairs",kg_col_comm:"Voting communities",kg_col_q:"Modularity",kg_col_cross:"Cross-faction share",kg_ti_cross_d:"Cross-faction share: of the listed vote-alike pairs, the share whose MKs sat in different factions.",kg_ti_show:"Show this term's voting communities",
+ kg_ti_cmp:"Compare two terms",kg_ti_a:"Term A",kg_ti_b:"Term B",kg_ti_fac:"Faction",kg_ti_nb:"Listed voting neighbours",kg_ti_cross:"of them in another faction: {p}",kg_ti_both:"Listed in both terms",kg_ti_only:"Listed only in the {k}",kg_ti_listed_note:"\"Listed only in\" means the pair is among the nearest voting neighbours in one term's file and not the other's. It does not show that they stopped voting alike, and an MK who did not sit in a term has no list for it.",kg_ti_nomk:"Term-by-term comparison applies to Members of Knesset and factions.",
+ kg_ti_news:"News claims by month, for the ties shown",kg_ti_undated:"{n} undated claims",kg_ti_nonews:"No dated news claims among the ties shown.",kg_ti_fagree:"Agreement with other factions, {k}",kg_ti_none_term:"No vote-alike data for this term in the file.",kg_ti_terms_of:"Terms recorded for this actor",
+ kg_a_counts:"Ties by type",kg_a_2nd:"Second degree",kg_a_open:"Open in the Network workspace",kg_a_hint:"Select a line for its evidence or an actor for its details. Double-click an actor to open its profile.",kg_a_loading:"Loading the network…",kg_a_fallback:"The network file could not be loaded; these are the ties recorded in this profile.",kg_none_shown:"No ties of the selected types.",kg_close:"Close"},
+he:{nt_mt:"המדינות מחוברות לפי",kg_lift_note:"מפלגות וארגונים: הקשרים של כל שחקן מוצגים על המפלגה או הארגון שהרשומה שלו מציינת (אחד לכל שחקן, העדכני ביותר). פתחו קשר כדי לראות את הרשומות הבודדות שמאחוריו.",kg_actors:"שחקנים",kg_rels:"קשרים מתועדים",kg_recs:"{n} רשומות בבסיסם",kg_srcs:"מקורות ראיה שונים",kg_srcs_n:"רשומות הכנסת ו-{n} כלי תקשורת",kg_srcs_wait:"ייספרו כשראיות החדשות ייטענו",kg_updated:"עדכון הנתונים האחרון",kg_shown:"מוצגים: {a} שחקנים · {b} קשרים",
+ kg_view:"תצוגה",kg_scope_ego:"סביב שחקן אחד",kg_scope_whole:"כל הרשת המסוננת",kg_depth1:"קשרים ישירים",kg_depth2:"הוספת דרגה שנייה",kg_preset_h:"תצוגות מהירות",kg_preset:"קהילות הצבעה, {k}",kg_preset_f:"התאמה בין סיעות, {k}",
+ kg_layer_institutional:"מוסדי",kg_layer_legislative:"חקיקתי",kg_layer_reported:"מדווח בפומבי (חדשות)",
+ kg_t_member_of_party:"חבר/ה בסיעה",kg_t_votes_alike:"ח״כים שמצביעים דומה",kg_t_party_alignment:"סיעות שמצביעות יחד",kg_t_party_divergence:"סיעות שמצביעות בנפרד",kg_t_rep_meeting:"פגישה או ביקור",kg_t_rep_cooperation:"תמיכה או שיתוף פעולה",kg_t_rep_opposition:"התנגדות, עימות או אכיפה",kg_t_rep_position:"תפקיד או השתייכות",kg_t_rep_statement:"הצהרה או החלטה",kg_t_rep_event:"תפקיד באירוע",kg_t_rep_association:"קשר מדווח אחר",kg_t_co_mention:"מוזכרים יחד",
+ kg_d_member_of_party:"חברות בסיעה בכנסת בכהונה אחת, מהרשומה הרשמית.",kg_d_votes_alike:"שני ח״כים שהצביעו באותו אופן ברוב ההצבעות השמיות ששניהם השתתפו בהן בכהונה אחת.",kg_d_party_alignment:"שתי סיעות שרוב חבריהן הצביעו באותו אופן לפחות במחצית ההצבעות המשותפות בכהונה אחת.",kg_d_party_divergence:"שתי סיעות שרוב חבריהן הצביעו באותו אופן בפחות ממחצית ההצבעות המשותפות בכהונה אחת.",kg_d_rep_meeting:"דיווח חדשותי שאחד נפגש עם השני או ביקר אצלו.",kg_d_rep_cooperation:"דיווח חדשותי על תמיכה, שבח, מימון, אספקה, חתימה או הצבעה בעד.",kg_d_rep_opposition:"דיווח חדשותי על התנגדות, ביקורת, האשמה, תקיפה, חסימה, סנקציה, מעצר או חקירה.",kg_d_rep_position:"דיווח חדשותי על תפקיד, הנהגה, חברות, מינוי, בחירה או התפטרות.",kg_d_rep_statement:"דיווח חדשותי על דבר שאחד אמר, הודיע, דרש, הציע, החליט או אישר בנוגע לשני.",kg_d_rep_event:"דיווח חדשותי על תפקיד באירוע: משתתף, מארגן, נואם, יעד או נפגע.",kg_d_rep_association:"דיווח חדשותי שמקשר בין השניים בלי פועל מדויק יותר.",kg_d_co_mention:"מוזכרים באותו טקסט. זו אינה ראיה לקשר כלשהו.",
+ kg_f_types:"קשרים",kg_f_kinds:"שחקנים",kg_f_term:"כהונת הכנסת",kg_all_terms:"כל הכהונות",kg_f_news:"ראיות מהחדשות",kg_f_dates:"תאריכי הטענות",kg_from:"מ-",kg_to:"עד",kg_undated:"להשאיר טענות ללא תאריך",kg_f_src:"סוגי מקורות",
+ kg_src_official:"רשומות רשמיות של הכנסת",kg_src_primary:"הממשלה ומפרסמים רשמיים אחרים",kg_src_media:"כלי תקשורת",kg_src_civil:"עמותות, מכוני מחקר, אקדמיה, גופים בינלאומיים",kg_src_reference:"מאגרי נתונים וארכיונים",kg_src_uncatalogued:"כלי תקשורת שטרם קוטלגו",
+ kg_minev_l:"מספר טענות תומכות מינימלי (קשרי חדשות)",kg_f_country:"מדינה",kg_cty_any:"כל מדינה",kg_cty_note:"משאיר שחקנים שהרשומה שלהם מקשרת אותם למדינה זו.",kg_f_groups:"בין שתי קבוצות",kg_reset:"איפוס המסננים",kg_active:"מסננים פעילים",kg_none_active:"אין מסננים: כל רשומה בקובץ נכללת.",kg_needs_ev:"מסנני תאריך ומקור זקוקים לקובץ ראיות החדשות, שעדיין נטען.",kg_all:"הכול",kg_only:"רק",
+ kg_fit:"התאמה לתצוגה",kg_relayout:"חישוב פריסה מחדש",kg_too_big:"{n} שחקנים מתאימים למסננים: יותר מדי לתצוגה קריאה. צמצמו אותם (למשל כהונה אחת ושכבת קשרים אחת) או הציגו סביב שחקן אחד.",kg_empty:"אין התאמות למסננים אלה.",kg_capped:"מוצגים {a} מתוך {b} קשרים ישירים; {c} מתוך {d} שחקנים בדרגה שנייה (אלה המקושרים לרוב השחקנים המוצגים).",kg_capped1:"מוצגים {a} מתוך {b} קשרים ישירים, החזקים ביותר בראיות תחילה.",kg_kbd:"מקשים: + ו־− לזום, חצים להזזה, 0 להתאמה. Tab עובר בין שחקנים; Enter בוחר.",kg_loading_ev:"טוען את הראיות…",kg_graph_aria:"גרף רשת של {n} שחקנים ו-{m} קשרים",
+ kg_key_solid:"קו רציף: רשומה רשמית של הכנסת",kg_key_dash:"קו מקווקו: חולץ אוטומטית מהחדשות, לא אומת אחד-אחד",kg_key_w:"עובי. כנסת: שיעור ההצבעות המשותפות שבהן הצביעו אותו דבר (הצביעו אחרת, בסיעות שמצביעות בנפרד). חדשות: מספר הטענות התומכות, שאינו עוצמת הקשר.",kg_key_size:"גודל: מספר הקשרים בתצוגה זו.",kg_key_comm:"צבע: קהילה שנמצאה בתצוגה זו (Louvain).",kg_key_kind:"צבע: סוג השחקן.",kg_color:"צביעה לפי",kg_color_comm:"קהילה",kg_color_kind:"סוג שחקן",
+ kg_tab_details:"פרטים",kg_tab_struct:"מבנה",kg_tab_time:"לאורך זמן",
+ kg_open_profile:"לפרופיל",kg_centre:"למרכז את הרשת כאן",kg_ties_by:"קשרים מוצגים, לפי סוג",kg_select_hint:"בחרו שחקן או קו כדי לראות את הרשומות שמאחוריו.",kg_n_recs:"{n} רשומות",kg_n_claims:"{n} טענות",kg_ties_list:"קשרים מוצגים",kg_more:"הצגת הכול",
+ kg_ev_h:"הראיות לקשר זה",kg_ev_type:"סוג הקשר",kg_ev_desc:"תיאור",kg_ev_class:"סוג הראיה",kg_ev_method:"איך התקבל",kg_ev_status:"מצב אימות",kg_ev_updated:"עודכן לאחרונה",kg_ev_publisher:"מפרסם",kg_ev_date:"תאריך",kg_ev_title:"כותרת",kg_ev_no_title:"לא נרשמה במאגר",kg_ev_url:"המקור המקורי",kg_ev_quote:"משפט המקור, בשפת המקור",kg_ev_srctype:"סוג המקור",kg_ev_dir:"{a} ← {b}",kg_ev_more:"מוצגות {a} מתוך {b} רשומות.",kg_ev_span:"טענות מתוארכות מ-{a} עד {b}",kg_ev_missing:"טענה זו אינה בקובץ הראיות.",kg_ev_raw:"נרשם בין {a} לבין {b}",kg_ev_nodate:"אין תאריך במקור",kg_ev_filtered:"מוצגות רק הטענות שעוברות את המסננים הנוכחיים.",
+ kg_c_official:"רשום רשמית",kg_c_official_derived:"מחושב מרשומות רשמיות",kg_c_primary:"מסמך ראשוני, אומת בידי אדם",kg_c_secondary:"מקור משני אמין, אומת בידי אדם",kg_c_auto:"חולץ אוטומטית, ממתין לאימות אנושי",kg_c_co_mention:"אזכור משותף בלבד: אינו ראיה לקשר",
+ kg_m_member:"יובא מהנתונים הפתוחים הרשמיים של הכנסת (OData, ParliamentInfo): חברות בסיעה בכהונה זו.",kg_m_votes:"חושב מכל הצבעה שמית ברשומות הכנסת: שיעור ההצבעות ששני הח״כים השתתפו בהן ובהן הצביעו באותו אופן.",kg_m_agrees:"חושב מרשומות הכנסת: שיעור ההצבעות המשותפות שבהן רוב חברי שתי הסיעות הצביעו באותו אופן.",kg_m_news:"חולץ אוטומטית ({x}) מטקסט של ידיעה חדשותית; כל טענה מותאמת למשפט המקור המדויק שלה. נבדק בידי אנשים רק בחלקו.",kg_m_listed:"הקובץ מפרט רק את השכנים הקרובים ביותר בהצבעות של כל ח״כ, ולכן זוג שאינו מופיע אינו ראיה לכך שהם מצביעים אחרת.",
+ kg_s_official:"רשומה רשמית",kg_s_computed:"מחושב; ניתן לשחזור מהרשומה הרשמית",kg_s_unverified:"לא אומת אחד-אחד בידי אדם",
+ kg_st_h:"מבנה התצוגה",kg_st_note:"מדדים אלה מתארים את המבנה המתמטי של השחקנים והקשרים המוצגים כעת. הם מיקומים ברשת זו, לא כוח פוליטי, השפעה או שליטה.",kg_st_ego_note:"סביב שחקן אחד, שחקן זה מרכזי מעצם הבנייה. כדי להשוות בין שחקנים, השתמשו בכל הרשת המסוננת.",kg_st_big:"מעל 1,500 שחקנים לא מחושבים מדדי התיווך והקרבה.",
+ kg_m_nodes:"שחקנים",kg_m_edges:"זוגות קשורים",kg_m_density:"צפיפות",kg_m_density_d:"שיעור הזוגות הקשורים מכל הזוגות האפשריים.",kg_m_comp:"רכיבים קשירים",kg_m_comp_d:"חלקים נפרדים שאין ביניהם מסלול. הגדול שבהם כולל {n} שחקנים.",kg_m_iso:"שחקנים מבודדים",kg_m_iso_d:"שחקנים ללא קשר בתצוגה זו.",kg_m_comm:"קהילות",kg_m_comm_d:"קבוצות שהקשרים בתוכן צפופים יותר מאשר ביניהן (Louvain; מודולריות {q}).",kg_m_cross:"קשרים בין קהילות",
+ kg_m_deg:"הכי הרבה קשרים (דרגה)",kg_m_deg_d:"מספר השחקנים האחרים הקשורים ישירות לשחקן זה.",kg_m_btw:"הכי הרבה על מסלולים בין אחרים (תיווך)",kg_m_btw_d:"שיעור המסלולים הקצרים ביותר בין זוגות שחקנים אחרים שעוברים דרך שחקן זה.",kg_m_clo:"הכי קרוב לכל האחרים (קרבה הרמונית)",kg_m_clo_d:"ממוצע של 1 ÷ המרחק לכל שחקן אחר; שחקנים שאי אפשר להגיע אליהם נספרים כ-0.",kg_m_bridge:"שחקני גשר",kg_m_bridge_d:"לשחקן גשר יש קשרים ליותר מקהילה אחת, ולכן הוא מחבר קבוצות שאחרת מחוברות חלשות. מדורגים לפי תיווך; המספר השני הוא מקדם ההשתתפות: 0 כשכל קשריו בקהילה אחת, וקרוב ל-1 ככל שהם מתפזרים באופן שווה בין קהילות.",kg_m_none:"אין בתצוגה זו.",kg_comm_list:"הקהילות בתצוגה זו",kg_comm_n:"קהילה {i} · {n} שחקנים",kg_comm_top:"הסיעות הנפוצות ביותר: {l}",kg_method_link:"איך זה מחושב",
+ kg_ti_h:"לאורך זמן",kg_ti_note:"קשרי הכנסת הם תמונות מצב, אחת לכל כהונה. לקשרי החדשות יש תאריך לכל טענה. קשר שמפסיק להופיע בחדשות לא בהכרח הסתיים: היעדר דיווח אינו ראיה לסיום.",kg_ti_terms:"כהונות הכנסת בנתונים",kg_col_term:"כהונה",kg_col_dates:"ישיבות שנרשמו",kg_col_mks:"ח״כים",kg_col_fac:"סיעות",kg_col_vl:"זוגות מצביעים-דומה",kg_col_comm:"קהילות הצבעה",kg_col_q:"מודולריות",kg_col_cross:"שיעור בין-סיעתי",kg_ti_cross_d:"שיעור בין-סיעתי: מבין הזוגות המצביעים-דומה הרשומים, השיעור שבו הח״כים ישבו בסיעות שונות.",kg_ti_show:"הצגת קהילות ההצבעה של כהונה זו",
+ kg_ti_cmp:"השוואה בין שתי כהונות",kg_ti_a:"כהונה א׳",kg_ti_b:"כהונה ב׳",kg_ti_fac:"סיעה",kg_ti_nb:"שכנים בהצבעות שרשומים",kg_ti_cross:"מהם בסיעה אחרת: {p}",kg_ti_both:"רשומים בשתי הכהונות",kg_ti_only:"רשומים רק ב{k}",kg_ti_listed_note:"״רשומים רק ב…״ פירושו שהזוג נמנה עם השכנים הקרובים ביותר בהצבעות בקובץ של כהונה אחת ולא של האחרת. אין בכך הוכחה שהפסיקו להצביע דומה, ולח״כ שלא כיהן בכהונה אין רשימה עבורה.",kg_ti_nomk:"השוואה בין כהונות חלה על חברי כנסת ועל סיעות.",
+ kg_ti_news:"טענות בחדשות לפי חודש, עבור הקשרים המוצגים",kg_ti_undated:"{n} טענות ללא תאריך",kg_ti_nonews:"אין טענות חדשותיות מתוארכות בין הקשרים המוצגים.",kg_ti_fagree:"הסכמה עם סיעות אחרות, {k}",kg_ti_none_term:"אין בקובץ נתוני הצבעה-דומה לכהונה זו.",kg_ti_terms_of:"כהונות שנרשמו לשחקן זה",
+ kg_a_counts:"קשרים לפי סוג",kg_a_2nd:"דרגה שנייה",kg_a_open:"פתיחה במרחב העבודה של הרשת",kg_a_hint:"בחרו קו כדי לראות את הראיות שלו או שחקן כדי לראות פרטים. לחיצה כפולה על שחקן פותחת את הפרופיל שלו.",kg_a_loading:"טוען את הרשת…",kg_a_fallback:"לא ניתן היה לטעון את קובץ הרשת; אלה הקשרים הרשומים בפרופיל זה.",kg_none_shown:"אין קשרים מהסוגים שנבחרו.",kg_close:"סגירה"},
+ru:{nt_mt:"Страны связаны по",kg_lift_note:"Партии и организации: связи каждого актора показаны на партии или организации, указанной в его записи (одна на актора, последняя). Откройте связь, чтобы увидеть отдельные записи за ней.",kg_actors:"Акторы",kg_rels:"Документированные связи",kg_recs:"записей в основе: {n}",kg_srcs:"Различных источников",kg_srcs_n:"записи Кнессета и новостных изданий: {n}",kg_srcs_wait:"будет подсчитано после загрузки новостных доказательств",kg_updated:"Последнее обновление данных",kg_shown:"Показано: акторов {a} · связей {b}",
+ kg_view:"Вид",kg_scope_ego:"Вокруг одного актора",kg_scope_whole:"Вся отфильтрованная сеть",kg_depth1:"Прямые связи",kg_depth2:"Добавить вторую степень",kg_preset_h:"Быстрые виды",kg_preset:"Сообщества по голосованиям, {k}",kg_preset_f:"Согласие фракций, {k}",
+ kg_layer_institutional:"Институциональные",kg_layer_legislative:"Законодательные",kg_layer_reported:"Публично сообщённые (новости)",
+ kg_t_member_of_party:"Член фракции",kg_t_votes_alike:"Депутаты, голосующие похоже",kg_t_party_alignment:"Фракции голосуют вместе",kg_t_party_divergence:"Фракции голосуют врозь",kg_t_rep_meeting:"Встреча или визит",kg_t_rep_cooperation:"Поддержка или сотрудничество",kg_t_rep_opposition:"Противодействие, конфликт или принуждение",kg_t_rep_position:"Должность или принадлежность",kg_t_rep_statement:"Заявление или решение",kg_t_rep_event:"Роль в событии",kg_t_rep_association:"Другая сообщённая связь",kg_t_co_mention:"Упомянуты вместе",
+ kg_d_member_of_party:"Членство во фракции Кнессета в одном созыве, по официальной записи.",kg_d_votes_alike:"Два депутата, голосовавшие одинаково в большинстве поимённых голосований, в которых участвовали оба, в одном созыве.",kg_d_party_alignment:"Две фракции, большинства которых голосовали одинаково как минимум в половине общих голосований созыва.",kg_d_party_divergence:"Две фракции, большинства которых голосовали одинаково менее чем в половине общих голосований созыва.",kg_d_rep_meeting:"Сообщение в новостях о встрече или визите.",kg_d_rep_cooperation:"Сообщение в новостях о поддержке, похвале, финансировании, предоставлении, подписании или голосовании «за».",kg_d_rep_opposition:"Сообщение в новостях о противодействии, критике, обвинении, нападении, блокировке, санкциях, аресте или расследовании.",kg_d_rep_position:"Сообщение в новостях о должности, руководстве, членстве, назначении, избрании или отставке.",kg_d_rep_statement:"Сообщение в новостях о том, что один сказал, объявил, призвал, предложил, решил или одобрил в отношении другого.",kg_d_rep_event:"Сообщение в новостях о роли в событии: участник, организатор, выступающий, цель или пострадавший.",kg_d_rep_association:"Сообщение в новостях, связывающее двоих без более точного сказуемого.",kg_d_co_mention:"Названы в одном тексте. Это не доказательство какой-либо связи.",
+ kg_f_types:"Связи",kg_f_kinds:"Акторы",kg_f_term:"Созыв Кнессета",kg_all_terms:"Все созывы",kg_f_news:"Новостные доказательства",kg_f_dates:"Даты утверждений",kg_from:"С",kg_to:"По",kg_undated:"Оставить утверждения без даты",kg_f_src:"Типы источников",
+ kg_src_official:"Официальные записи Кнессета",kg_src_primary:"Правительство и другие официальные издатели",kg_src_media:"СМИ",kg_src_civil:"НКО, аналитические центры, академия, международные органы",kg_src_reference:"Справочные наборы данных и архивы",kg_src_uncatalogued:"Издания, ещё не внесённые в каталог",
+ kg_minev_l:"Минимум подтверждающих утверждений (новостные связи)",kg_f_country:"Страна",kg_cty_any:"Любая",kg_cty_note:"Оставляет акторов, чья запись связывает их с этой страной.",kg_f_groups:"Между двумя группами",kg_reset:"Сбросить фильтры",kg_active:"Активные фильтры",kg_none_active:"Фильтров нет: учитывается каждая запись файла.",kg_needs_ev:"Фильтрам по дате и источнику нужен файл новостных доказательств; он ещё загружается.",kg_all:"все",kg_only:"только",
+ kg_fit:"Вписать в окно",kg_relayout:"Пересчитать раскладку",kg_too_big:"Под фильтры подходят акторов: {n} — слишком много для читаемой схемы. Сузьте их (например, один созыв и один слой связей) или смотрите вокруг одного актора.",kg_empty:"Под эти фильтры ничего не подходит.",kg_capped:"Показано прямых связей: {a} из {b}; акторов второй степени: {c} из {d} (связанных с наибольшим числом показанных).",kg_capped1:"Показано прямых связей: {a} из {b}, сначала с самыми весомыми доказательствами.",kg_kbd:"Клавиши: + и − — масштаб, стрелки — сдвиг, 0 — вписать. Tab — между акторами; Enter — выбрать.",kg_loading_ev:"Загрузка доказательств…",kg_graph_aria:"Граф сети: акторов {n}, связей {m}",
+ kg_key_solid:"Сплошная линия: официальная запись Кнессета",kg_key_dash:"Пунктир: извлечено автоматически из новостей, не проверено поштучно",kg_key_w:"Толщина. Кнессет: доля общих голосований, где голосовали одинаково (по-разному — для фракций, голосующих врозь). Новости: число подтверждающих утверждений, а не сила связи.",kg_key_size:"Размер: число связей в этом виде.",kg_key_comm:"Цвет: сообщество, найденное в этом виде (Louvain).",kg_key_kind:"Цвет: тип актора.",kg_color:"Цвет по",kg_color_comm:"Сообществу",kg_color_kind:"Типу актора",
+ kg_tab_details:"Подробности",kg_tab_struct:"Структура",kg_tab_time:"Во времени",
+ kg_open_profile:"Открыть профиль",kg_centre:"Сделать центром сети",kg_ties_by:"Показанные связи по типам",kg_select_hint:"Выберите актора или линию, чтобы увидеть записи за ними.",kg_n_recs:"записей: {n}",kg_n_claims:"утверждений: {n}",kg_ties_list:"Показанные связи",kg_more:"Показать все",
+ kg_ev_h:"Доказательства этой связи",kg_ev_type:"Тип связи",kg_ev_desc:"Описание",kg_ev_class:"Класс доказательства",kg_ev_method:"Как получено",kg_ev_status:"Статус проверки",kg_ev_updated:"Последнее обновление",kg_ev_publisher:"Издатель",kg_ev_date:"Дата",kg_ev_title:"Заголовок",kg_ev_no_title:"не записан в наборе данных",kg_ev_url:"Первоисточник",kg_ev_quote:"Предложение из источника, на языке оригинала",kg_ev_srctype:"Тип источника",kg_ev_dir:"{a} → {b}",kg_ev_more:"Показано записей: {a} из {b}.",kg_ev_span:"Датированные утверждения с {a} по {b}",kg_ev_missing:"Этого утверждения нет в файле доказательств.",kg_ev_raw:"Записано между {a} и {b}",kg_ev_nodate:"в источнике нет даты",kg_ev_filtered:"Показаны только утверждения, проходящие текущие фильтры.",
+ kg_c_official:"Официально записано",kg_c_official_derived:"Рассчитано по официальным записям",kg_c_primary:"Первичный документ, проверен человеком",kg_c_secondary:"Надёжный вторичный источник, проверен человеком",kg_c_auto:"Извлечено автоматически, ждёт проверки человеком",kg_c_co_mention:"Только совместное упоминание: не доказательство связи",
+ kg_m_member:"Импортировано из официальных открытых данных Кнессета (OData, ParliamentInfo): членство во фракции в этом созыве.",kg_m_votes:"Рассчитано по каждому поимённому голосованию в записях Кнессета: доля голосований, в которых участвовали оба депутата и голосовали одинаково.",kg_m_agrees:"Рассчитано по записям Кнессета: доля общих голосований, в которых большинства двух фракций голосовали одинаково.",kg_m_news:"Извлечено автоматически ({x}) из текста новостного сообщения; каждое утверждение сопоставлено с точным предложением источника. Людьми проверено лишь частично.",kg_m_listed:"В файле перечислены только ближайшие соседи каждого депутата по голосованиям, поэтому отсутствие пары не доказывает, что они голосуют по-разному.",
+ kg_s_official:"Официальная запись",kg_s_computed:"Рассчитано; воспроизводимо по официальной записи",kg_s_unverified:"Не проверено человеком поштучно",
+ kg_st_h:"Структура этого вида",kg_st_note:"Эти меры описывают математическую структуру показанных сейчас акторов и связей. Это позиции в данной сети, а не политическая власть, влияние или контроль.",kg_st_ego_note:"Вокруг одного актора он централен по построению. Чтобы сравнивать акторов, используйте всю отфильтрованную сеть.",kg_st_big:"Посредничество и близость не рассчитываются свыше 1 500 акторов.",
+ kg_m_nodes:"Акторы",kg_m_edges:"Связанные пары",kg_m_density:"Плотность",kg_m_density_d:"Доля связанных пар среди всех возможных.",kg_m_comp:"Компоненты связности",kg_m_comp_d:"Отдельные части без путей между ними. В крупнейшей акторов: {n}.",kg_m_iso:"Изолированные акторы",kg_m_iso_d:"Акторы без связей в этом виде.",kg_m_comm:"Сообщества",kg_m_comm_d:"Группы, связанные внутри плотнее, чем между собой (Louvain; модулярность {q}).",kg_m_cross:"Связи между сообществами",
+ kg_m_deg:"Больше всего связей (степень)",kg_m_deg_d:"Число других акторов, напрямую связанных с этим.",kg_m_btw:"Чаще всего на путях между другими (посредничество)",kg_m_btw_d:"Доля кратчайших путей между другими парами акторов, проходящих через этого.",kg_m_clo:"Ближе всех ко всем (гармоническая близость)",kg_m_clo_d:"Среднее 1 ÷ расстояние до каждого другого актора; недостижимые считаются как 0.",kg_m_bridge:"Акторы-мосты",kg_m_bridge_d:"У актора-моста есть связи с несколькими сообществами, поэтому он соединяет группы, иначе связанные слабо. Отсортированы по посредничеству; второе число — коэффициент участия: 0, если все его связи внутри одного сообщества, и ближе к 1, чем равномернее они распределены между сообществами.",kg_m_none:"В этом виде нет.",kg_comm_list:"Сообщества в этом виде",kg_comm_n:"Сообщество {i} · акторов {n}",kg_comm_top:"Самые частые фракции: {l}",kg_method_link:"Как это рассчитано",
+ kg_ti_h:"Во времени",kg_ti_note:"Связи из Кнессета — снимки, по одному на созыв. У новостных связей есть дата каждого утверждения. Связь, переставшая появляться в новостях, не обязательно прекратилась: отсутствие сообщений не доказывает конец.",kg_ti_terms:"Созывы Кнессета в данных",kg_col_term:"Созыв",kg_col_dates:"Записанные заседания",kg_col_mks:"Депутаты",kg_col_fac:"Фракции",kg_col_vl:"Пары «голосуют похоже»",kg_col_comm:"Сообщества по голосованиям",kg_col_q:"Модулярность",kg_col_cross:"Межфракционная доля",kg_ti_cross_d:"Межфракционная доля: доля перечисленных пар «голосуют похоже», в которых депутаты были в разных фракциях.",kg_ti_show:"Показать сообщества по голосованиям этого созыва",
+ kg_ti_cmp:"Сравнить два созыва",kg_ti_a:"Созыв A",kg_ti_b:"Созыв B",kg_ti_fac:"Фракция",kg_ti_nb:"Перечисленные соседи по голосованиям",kg_ti_cross:"из них в другой фракции: {p}",kg_ti_both:"Перечислены в обоих созывах",kg_ti_only:"Перечислены только: {k}",kg_ti_listed_note:"«Перечислены только» означает, что пара входит в ближайших соседей по голосованиям в файле одного созыва и не входит в файл другого. Это не показывает, что они перестали голосовать похоже, а у депутата, не заседавшего в созыве, списка для него нет.",kg_ti_nomk:"Сравнение по созывам применимо к депутатам Кнессета и фракциям.",
+ kg_ti_news:"Новостные утверждения по месяцам для показанных связей",kg_ti_undated:"утверждений без даты: {n}",kg_ti_nonews:"Среди показанных связей нет датированных новостных утверждений.",kg_ti_fagree:"Согласие с другими фракциями, {k}",kg_ti_none_term:"В файле нет данных «голосуют похоже» для этого созыва.",kg_ti_terms_of:"Созывы, записанные для этого актора",
+ kg_a_counts:"Связи по типам",kg_a_2nd:"Вторая степень",kg_a_open:"Открыть в рабочем пространстве сети",kg_a_hint:"Выберите линию, чтобы увидеть доказательства, или актора — для подробностей. Двойной щелчок по актору открывает его профиль.",kg_a_loading:"Загрузка сети…",kg_a_fallback:"Не удалось загрузить файл сети; это связи, записанные в профиле.",kg_none_shown:"Нет связей выбранных типов.",kg_close:"Закрыть"},
+ar:{nt_mt:"تُربط الدول حسب",kg_lift_note:"الأحزاب والمنظمات: تُرسم روابط كل فاعل على الحزب أو المنظمة التي يذكرها سجله (واحد لكل فاعل، الأحدث). افتح رابطًا لرؤية السجلات الفردية التي وراءه.",kg_actors:"الفاعلون",kg_rels:"العلاقات الموثّقة",kg_recs:"{n} سجلًا في أساسها",kg_srcs:"مصادر الأدلة المختلفة",kg_srcs_n:"سجلات الكنيست و{n} منفذًا إخباريًا",kg_srcs_wait:"تُحصى بعد تحميل أدلة الأخبار",kg_updated:"آخر تحديث للبيانات",kg_shown:"المعروض: {a} فاعلًا · {b} علاقة",
+ kg_view:"العرض",kg_scope_ego:"حول فاعل واحد",kg_scope_whole:"الشبكة المصفّاة كاملة",kg_depth1:"الروابط المباشرة",kg_depth2:"إضافة الدرجة الثانية",kg_preset_h:"عروض سريعة",kg_preset:"مجتمعات التصويت، {k}",kg_preset_f:"توافق الكتل، {k}",
+ kg_layer_institutional:"مؤسسية",kg_layer_legislative:"تشريعية",kg_layer_reported:"مُبلّغ عنها علنًا (الأخبار)",
+ kg_t_member_of_party:"عضو في كتلة",kg_t_votes_alike:"نواب يصوّتون بالمثل",kg_t_party_alignment:"كتل تصوّت معًا",kg_t_party_divergence:"كتل تصوّت بشكل مختلف",kg_t_rep_meeting:"لقاء أو زيارة",kg_t_rep_cooperation:"دعم أو تعاون",kg_t_rep_opposition:"معارضة أو صراع أو إنفاذ",kg_t_rep_position:"منصب أو انتماء",kg_t_rep_statement:"تصريح أو قرار",kg_t_rep_event:"دور في حدث",kg_t_rep_association:"رابط آخر مُبلّغ عنه",kg_t_co_mention:"ذُكرا معًا",
+ kg_d_member_of_party:"عضوية في كتلة بالكنيست خلال دورة واحدة، من السجل الرسمي.",kg_d_votes_alike:"نائبان صوّتا بالطريقة نفسها في معظم التصويتات بالمناداة التي شارك فيها كلاهما خلال دورة واحدة.",kg_d_party_alignment:"كتلتان صوّتت أغلبيتاهما بالطريقة نفسها في نصف تصويتاتهما المشتركة على الأقل خلال دورة واحدة.",kg_d_party_divergence:"كتلتان صوّتت أغلبيتاهما بالطريقة نفسها في أقل من نصف تصويتاتهما المشتركة خلال دورة واحدة.",kg_d_rep_meeting:"تقرير إخباري عن لقاء أحدهما بالآخر أو زيارته.",kg_d_rep_cooperation:"تقرير إخباري عن دعم أو إشادة أو تمويل أو تزويد أو توقيع أو تصويت مؤيد.",kg_d_rep_opposition:"تقرير إخباري عن معارضة أو انتقاد أو اتهام أو هجوم أو عرقلة أو عقوبة أو اعتقال أو تحقيق.",kg_d_rep_position:"تقرير إخباري عن منصب أو قيادة أو عضوية أو تعيين أو انتخاب أو استقالة.",kg_d_rep_statement:"تقرير إخباري عمّا قاله أحدهما أو أعلنه أو دعا إليه أو اقترحه أو قرّره أو أقرّه بشأن الآخر.",kg_d_rep_event:"تقرير إخباري عن دور في حدث: مشارك أو منظّم أو متحدث أو مستهدف أو متأثر.",kg_d_rep_association:"تقرير إخباري يربط بينهما دون فعل أكثر تحديدًا.",kg_d_co_mention:"ذُكرا في النص نفسه. هذا ليس دليلًا على أي علاقة.",
+ kg_f_types:"العلاقات",kg_f_kinds:"الفاعلون",kg_f_term:"دورة الكنيست",kg_all_terms:"كل الدورات",kg_f_news:"أدلة الأخبار",kg_f_dates:"تواريخ الادعاءات",kg_from:"من",kg_to:"إلى",kg_undated:"إبقاء الادعاءات بلا تاريخ",kg_f_src:"أنواع المصادر",
+ kg_src_official:"سجلات الكنيست الرسمية",kg_src_primary:"الحكومة وناشرون رسميون آخرون",kg_src_media:"وسائل الإعلام",kg_src_civil:"منظمات غير حكومية ومراكز أبحاث وأوساط أكاديمية وهيئات دولية",kg_src_reference:"مجموعات بيانات مرجعية وأرشيفات",kg_src_uncatalogued:"منافذ لم تُفهرس بعد",
+ kg_minev_l:"الحد الأدنى للادعاءات الداعمة (روابط الأخبار)",kg_f_country:"الدولة",kg_cty_any:"أي دولة",kg_cty_note:"يُبقي الفاعلين الذين يربطهم سجلهم بهذه الدولة.",kg_f_groups:"بين مجموعتين",kg_reset:"إعادة ضبط المرشّحات",kg_active:"المرشّحات النشطة",kg_none_active:"لا مرشّحات: كل سجل في الملف مؤهَّل.",kg_needs_ev:"تحتاج مرشّحات التاريخ والمصدر إلى ملف أدلة الأخبار، وما زال قيد التحميل.",kg_all:"الكل",kg_only:"فقط",
+ kg_fit:"ملاءمة العرض",kg_relayout:"إعادة حساب التخطيط",kg_too_big:"{n} فاعلًا يطابقون هذه المرشّحات: عدد أكبر من أن يُرسم بوضوح. ضيّقها (مثلًا دورة واحدة وطبقة علاقات واحدة) أو اعرض حول فاعل واحد.",kg_empty:"لا شيء يطابق هذه المرشّحات.",kg_capped:"المعروض {a} من {b} رابطًا مباشرًا؛ و{c} من {d} فاعلًا من الدرجة الثانية (الأكثر ارتباطًا بالفاعلين المعروضين).",kg_capped1:"المعروض {a} من {b} رابطًا مباشرًا، الأقوى دليلًا أولًا.",kg_kbd:"المفاتيح: + و− للتكبير والتصغير، الأسهم للتحريك، 0 للملاءمة. Tab للتنقل بين الفاعلين؛ Enter للاختيار.",kg_loading_ev:"جارٍ تحميل الأدلة…",kg_graph_aria:"رسم شبكي لـ {n} فاعلًا و{m} علاقة",
+ kg_key_solid:"خط متصل: سجل رسمي للكنيست",kg_key_dash:"خط متقطع: مُستخرج آليًا من الأخبار، لم يُتحقق منه فرديًا",kg_key_w:"السُّمك. الكنيست: نسبة التصويتات المشتركة التي صوّتا فيها بالمثل (بشكل مختلف، للكتل التي تصوّت بشكل مختلف). الأخبار: عدد الادعاءات الداعمة، وهو ليس قوة العلاقة.",kg_key_size:"الحجم: عدد الروابط في هذا العرض.",kg_key_comm:"اللون: المجتمع الذي وُجد في هذا العرض (Louvain).",kg_key_kind:"اللون: نوع الفاعل.",kg_color:"التلوين حسب",kg_color_comm:"المجتمع",kg_color_kind:"نوع الفاعل",
+ kg_tab_details:"التفاصيل",kg_tab_struct:"البنية",kg_tab_time:"عبر الزمن",
+ kg_open_profile:"فتح الملف",kg_centre:"جعل الشبكة تتمركز هنا",kg_ties_by:"الروابط المعروضة حسب النوع",kg_select_hint:"اختر فاعلًا أو خطًا لرؤية السجلات التي وراءه.",kg_n_recs:"{n} سجلًا",kg_n_claims:"{n} ادعاءً",kg_ties_list:"العلاقات المعروضة",kg_more:"عرض الكل",
+ kg_ev_h:"أدلة هذه العلاقة",kg_ev_type:"نوع العلاقة",kg_ev_desc:"الوصف",kg_ev_class:"فئة الدليل",kg_ev_method:"كيف حُصل عليه",kg_ev_status:"حالة التحقق",kg_ev_updated:"آخر تحديث",kg_ev_publisher:"الناشر",kg_ev_date:"التاريخ",kg_ev_title:"العنوان",kg_ev_no_title:"غير مسجّل في مجموعة البيانات",kg_ev_url:"المصدر الأصلي",kg_ev_quote:"جملة المصدر، بلغتها الأصلية",kg_ev_srctype:"نوع المصدر",kg_ev_dir:"{a} ← {b}",kg_ev_more:"المعروض {a} من {b} سجلًا.",kg_ev_span:"ادعاءات مؤرخة من {a} إلى {b}",kg_ev_missing:"هذا الادعاء غير موجود في ملف الأدلة.",kg_ev_raw:"سُجّل بين {a} و{b}",kg_ev_nodate:"لا تاريخ في المصدر",kg_ev_filtered:"لا تُعرض إلا الادعاءات التي تجتاز المرشّحات الحالية.",
+ kg_c_official:"مسجّل رسميًا",kg_c_official_derived:"محسوب من السجلات الرسمية",kg_c_primary:"وثيقة أولية، تحقّق منها إنسان",kg_c_secondary:"مصدر ثانوي موثوق، تحقّق منه إنسان",kg_c_auto:"مُستخرج آليًا، بانتظار التحقق البشري",kg_c_co_mention:"ذِكر مشترك فقط: ليس دليلًا على علاقة",
+ kg_m_member:"مستورد من البيانات المفتوحة الرسمية للكنيست (OData، ParliamentInfo): عضوية الكتلة في هذه الدورة.",kg_m_votes:"محسوب من كل تصويت بالمناداة في سجلات الكنيست: نسبة التصويتات التي شارك فيها النائبان وصوّتا فيها بالطريقة نفسها.",kg_m_agrees:"محسوب من سجلات الكنيست: نسبة التصويتات المشتركة التي صوّتت فيها أغلبيتا الكتلتين بالطريقة نفسها.",kg_m_news:"مُستخرج آليًا ({x}) من نص تقرير إخباري؛ كل ادعاء مطابق لجملة مصدره الدقيقة. لم يتحقق منه البشر إلا جزئيًا.",kg_m_listed:"لا يذكر الملف إلا أقرب الجيران في التصويت لكل نائب، لذا فغياب زوج ما ليس دليلًا على أنهما يصوّتان بشكل مختلف.",
+ kg_s_official:"سجل رسمي",kg_s_computed:"محسوب؛ قابل لإعادة الإنتاج من السجل الرسمي",kg_s_unverified:"لم يتحقق منه إنسان فرديًا",
+ kg_st_h:"بنية هذا العرض",kg_st_note:"تصف هذه المقاييس البنية الرياضية للفاعلين والروابط المعروضة الآن. إنها مواقع في هذه الشبكة، وليست قوة سياسية أو نفوذًا أو سيطرة.",kg_st_ego_note:"حول فاعل واحد، يكون هذا الفاعل مركزيًا بحكم البناء. للمقارنة بين الفاعلين استخدم الشبكة المصفّاة كاملة.",kg_st_big:"لا تُحسب الوساطة والقرب فوق 1,500 فاعل.",
+ kg_m_nodes:"الفاعلون",kg_m_edges:"الأزواج المترابطة",kg_m_density:"الكثافة",kg_m_density_d:"نسبة الأزواج المترابطة من كل الأزواج الممكنة.",kg_m_comp:"المكوّنات المتصلة",kg_m_comp_d:"أجزاء منفصلة لا مسار بينها. أكبرها يضم {n} فاعلًا.",kg_m_iso:"فاعلون معزولون",kg_m_iso_d:"فاعلون بلا روابط في هذا العرض.",kg_m_comm:"المجتمعات",kg_m_comm_d:"مجموعات روابطها الداخلية أكثف من روابطها البينية (Louvain؛ النمطية {q}).",kg_m_cross:"روابط بين المجتمعات",
+ kg_m_deg:"الأكثر روابط (الدرجة)",kg_m_deg_d:"عدد الفاعلين الآخرين المرتبطين مباشرة بهذا الفاعل.",kg_m_btw:"الأكثر وقوعًا على المسارات بين الآخرين (الوساطة)",kg_m_btw_d:"نسبة أقصر المسارات بين أزواج الفاعلين الآخرين التي تمر عبر هذا الفاعل.",kg_m_clo:"الأقرب إلى الجميع (القرب التوافقي)",kg_m_clo_d:"متوسط 1 ÷ المسافة إلى كل فاعل آخر؛ ويُحسب من لا يمكن الوصول إليه 0.",kg_m_bridge:"فاعلو الجسور",kg_m_bridge_d:"لفاعل الجسر روابط بأكثر من مجتمع، فيصل بين مجموعات ضعيفة الارتباط فيما عدا ذلك. مرتبون حسب الوساطة؛ والرقم الثاني معامل المشاركة: 0 حين تبقى كل روابطه في مجتمع واحد، ويقترب من 1 كلما توزّعت بالتساوي بين المجتمعات.",kg_m_none:"لا يوجد في هذا العرض.",kg_comm_list:"المجتمعات في هذا العرض",kg_comm_n:"المجتمع {i} · {n} فاعلًا",kg_comm_top:"الكتل الأكثر شيوعًا: {l}",kg_method_link:"كيف تُحسب",
+ kg_ti_h:"عبر الزمن",kg_ti_note:"روابط الكنيست لقطات، واحدة لكل دورة. ولروابط الأخبار تاريخ لكل ادعاء. الرابط الذي يتوقف ظهوره في الأخبار لم ينتهِ بالضرورة: غياب التقارير ليس دليلًا على الانتهاء.",kg_ti_terms:"دورات الكنيست في البيانات",kg_col_term:"الدورة",kg_col_dates:"الجلسات المسجّلة",kg_col_mks:"النواب",kg_col_fac:"الكتل",kg_col_vl:"أزواج التصويت المتشابه",kg_col_comm:"مجتمعات التصويت",kg_col_q:"النمطية",kg_col_cross:"النسبة العابرة للكتل",kg_ti_cross_d:"النسبة العابرة للكتل: من أزواج التصويت المتشابه المذكورة، نسبة الأزواج التي كان نائباها في كتلتين مختلفتين.",kg_ti_show:"عرض مجتمعات التصويت في هذه الدورة",
+ kg_ti_cmp:"مقارنة دورتين",kg_ti_a:"الدورة أ",kg_ti_b:"الدورة ب",kg_ti_fac:"الكتلة",kg_ti_nb:"الجيران المذكورون في التصويت",kg_ti_cross:"منهم في كتلة أخرى: {p}",kg_ti_both:"مذكورون في الدورتين",kg_ti_only:"مذكورون فقط في {k}",kg_ti_listed_note:"«مذكورون فقط في» تعني أن الزوج من أقرب الجيران في التصويت في ملف إحدى الدورتين دون الأخرى. وهذا لا يُظهر أنهما توقفا عن التصويت بالمثل، والنائب الذي لم يكن عضوًا في دورة ما ليست له قائمة لها.",kg_ti_nomk:"تنطبق المقارنة بين الدورات على أعضاء الكنيست والكتل.",
+ kg_ti_news:"ادعاءات الأخبار حسب الشهر، للروابط المعروضة",kg_ti_undated:"{n} ادعاءً بلا تاريخ",kg_ti_nonews:"لا ادعاءات إخبارية مؤرخة بين الروابط المعروضة.",kg_ti_fagree:"التوافق مع الكتل الأخرى، {k}",kg_ti_none_term:"لا بيانات تصويت متشابه لهذه الدورة في الملف.",kg_ti_terms_of:"الدورات المسجّلة لهذا الفاعل",
+ kg_a_counts:"الروابط حسب النوع",kg_a_2nd:"الدرجة الثانية",kg_a_open:"فتح في مساحة عمل الشبكة",kg_a_hint:"اختر خطًا لرؤية أدلته أو فاعلًا لرؤية تفاصيله. انقر مرتين على فاعل لفتح ملفه.",kg_a_loading:"جارٍ تحميل الشبكة…",kg_a_fallback:"تعذّر تحميل ملف الشبكة؛ هذه هي الروابط المسجّلة في هذا الملف الشخصي.",kg_none_shown:"لا روابط من الأنواع المختارة.",kg_close:"إغلاق"}};
+Object.entries(KG_I18N).forEach(([l,o])=>Object.assign(I[l],o));
+/* ---------------------------------------------------------------- knowledge graph: shared pieces (engine in js/kg.js) */
+const KGC={g:{},prev:{},tc:{}};
+const kgOk=()=>!!(window.KG&&NET);
+function kgGraph(level){
+  if(!kgOk())return null;
+  if(!KGC.g[level]){const byId=new Map(NET.nodes.map(n=>[n.id,n]));KGC.g[level]=KG.build(NET,level==="party"?{lift:id=>lift(byId.get(id),"party")}:{})}
+  const G=KGC.g[level];if(!G.claims&&D.e)KG.attachEvidence(G,D.e,D.s||[]);return G;
+}
+const kgEv=()=>D.e?Promise.resolve(D.e):(KGC.evp??=load("evidence.json").then(e=>{D.e=e;Object.values(KGC.g).forEach(G=>KG.attachEvidence(G,e,D.s||[]));return e}));
+const kgNet=()=>NET?Promise.resolve(NET):(KGC.netp??=load("network.json").then(N=>{NET=N;return N}));
+const kgKind=k=>k==="country"?t("k_country"):t("kind_"+k);
+const kgName=(G,id)=>{const n=G&&G.nodes.get(id);return n?nodeName(n):id};
+const KG_COL={member_of_party:"--teal",votes_alike:"--ink",party_alignment:"--ink",party_divergence:"--plum",rep_opposition:"--plum",co_mention:"--mute"};
+const kgCol=ty=>`var(${KG_COL[ty]||"--warn"})`;
+const kgDash=ty=>KG.layerOf(ty)==="reported"?(ty==="co_mention"?"1 4":"5 3"):"";
+function kgWidth(v){
+  if(v.type==="member_of_party")return 1.3;
+  if(v.type==="votes_alike"||v.type==="party_alignment")return .4+1.8*Math.max(0,(v.w-.5)/.5);
+  if(v.type==="party_divergence")return .4+1.8*Math.max(0,(.5-v.w)/.5);
+  return Math.min(3.6,.8+.7*Math.log2(v.nClaims||1));
+}
+const KG_KCOL={person:"--ink",party:"--teal",organization:"--mute",country:"--plum",event:"--warn",place:"--mute",group:"--plum"};
+function kgShape(kind,r){
+  if(kind==="party")return `<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="2"/>`;
+  if(kind==="organization")return `<path d="M0 ${-r*1.2}L${r*1.2} 0L0 ${r*1.2}L${-r*1.2} 0Z"/>`;
+  if(kind==="country")return `<rect x="${-r*1.2}" y="${-r*.8}" width="${2.4*r}" height="${1.6*r}"/>`;
+  if(kind==="event")return `<path d="M0 ${-r*1.2}L${r*1.1} ${r*.8}L${-r*1.1} ${r*.8}Z"/>`;
+  if(kind==="place")return `<circle r="${r}" fill-opacity=".25" stroke-width="1.6" style="stroke:currentColor"/>`;
+  if(kind==="group")return `<circle r="${r}"/><circle r="${r*.45}" style="fill:var(--bg)"/>`;
+  return `<circle r="${r}"/>`;
+}
+/* Draw a view into host. Positions are layout coordinates; the screen transform (zoom, pan) is applied by moving
+   elements, so strokes, shapes and labels stay the same size and more labels appear as one zooms in. */
+function kgDraw(host,view,o){
+  const G=o.G,W=o.W,H=o.H,pos=o.pos,A=o.A,deg=A.degOf;
+  const T={k:1,x:W/2,y:H/2};
+  const maxd=Math.max(1,...[...deg.values()]);
+  const rad=id=>(id===view.focus?4:0)+3.5+7*Math.sqrt((deg.get(id)||0)/maxd);
+  const fill=id=>{const n=G.nodes.get(id);if(o.color==="kind")return `var(${KG_KCOL[KG.kindOf(n)]})`;const c=A.comm.get(id);return `var(--q${(c??0)%8})`};
+  // parallel ties between the same two actors bend apart
+  const pairN=new Map();view.edges.forEach(e=>{const k=e.a+"\u0001"+e.b;pairN.set(k,(pairN.get(k)||0)+1)});
+  const pairI=new Map();const off=view.edges.map(e=>{const k=e.a+"\u0001"+e.b,i=pairI.get(k)||0;pairI.set(k,i+1);return (i-(pairN.get(k)-1)/2)*10});
+  const ids=view.nodes;
+  host.innerHTML=`<svg class="kgsvg" viewBox="0 0 ${W} ${H}" tabindex="0" role="group" aria-label="${esc(tf("kg_graph_aria",{n:nf(ids.length),m:nf(view.edges.length)}))}">
+    <g class="kes">${view.edges.map((e,i)=>`<path class="ke" data-i="${i}" fill="none" stroke="${kgCol(e.type)}" stroke-width="${kgWidth(e).toFixed(2)}"${kgDash(e.type)?` stroke-dasharray="${kgDash(e.type)}"`:""}><title>${esc(kgName(G,e.a)+" — "+kgName(G,e.b)+" · "+t("kg_t_"+e.type))}</title></path>`).join("")}</g>
+    <g class="khs">${view.edges.map((e,i)=>`<path class="kh" data-i="${i}" fill="none"/>`).join("")}</g>
+    <g class="kns">${ids.map((id,i)=>{const n=G.nodes.get(id),r=rad(id);
+      return `<g class="kn${id===view.focus?" f":""}" data-n="${i}" tabindex="0" role="button" aria-label="${esc(nodeName(n)+" · "+kgKind(KG.kindOf(n)))}" style="color:${fill(id)}"><g fill="currentColor" stroke="var(--bg)" stroke-width="1.4">${kgShape(KG.kindOf(n),r)}</g><text x="${r+4}" y="4" direction="ltr">${esc(nodeName(n).slice(0,34))}</text><title>${esc(nodeName(n))}</title></g>`}).join("")}</g></svg>
+    <div class="kgz"><button type="button" data-z="in" aria-label="${esc(t("zoom_in"))}" title="${esc(t("zoom_in"))}">+</button><button type="button" data-z="out" aria-label="${esc(t("zoom_out"))}" title="${esc(t("zoom_out"))}">−</button><button type="button" data-z="fit" aria-label="${esc(t("kg_fit"))}" title="${esc(t("kg_fit"))}">⤢</button></div>`;
+  const svg=host.querySelector("svg"),NE=[...svg.querySelectorAll(".kn")],EE=[...svg.querySelectorAll(".ke")],HE=[...svg.querySelectorAll(".kh")];
+  const idx=new Map(ids.map((id,i)=>[id,i]));
+  const inc=ids.map(()=>[]);view.edges.forEach((e,i)=>{inc[idx.get(e.a)].push(i);inc[idx.get(e.b)].push(i)});
+  // label priority: focus, selection, then by degree
+  const prio=ids.map((id,i)=>i).sort((a,b)=>(ids[b]===view.focus)-(ids[a]===view.focus)||(ids[b]===o.sel)-(ids[a]===o.sel)||(deg.get(ids[b])||0)-(deg.get(ids[a])||0)||(ids[a]<ids[b]?-1:1));
+  const lw=ids.map(id=>Math.min(34,nodeName(G.nodes.get(id)).length)*6.2+8);
+  const sx=id=>T.x+T.k*pos.get(id).x,sy=id=>T.y+T.k*pos.get(id).y;
+  function place(){
+    ids.forEach((id,i)=>NE[i].setAttribute("transform",`translate(${sx(id).toFixed(1)},${sy(id).toFixed(1)})`));
+    view.edges.forEach((e,i)=>{const x1=sx(e.a),y1=sy(e.a),x2=sx(e.b),y2=sy(e.b);let d;
+      if(off[i]){const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;d=`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${(mx-dy/L*off[i]*2).toFixed(1)} ${(my+dx/L*off[i]*2).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
+      else d=`M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      EE[i].setAttribute("d",d);HE[i].setAttribute("d",d)});
+    // labels: greedy, highest priority first, skip any that would overlap one already placed
+    const room=Math.round((o.maxLabels||24)*Math.max(1,Math.sqrt(T.k/(T.k0||T.k)))),boxes=[];let shown=0;
+    for(const i of prio){const id=ids[i],x=sx(id)+rad(id)+4,y=sy(id)-7,w=lw[i],h=14,txt=NE[i].querySelector("text");
+      const vis=shown<room&&x>-w&&x<W&&y>-h&&y<H&&!boxes.some(b=>x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1]);
+      txt.style.display=vis||id===o.sel||id===view.focus?"":"none";if(vis){boxes.push([x,y,w,h]);shown++}}
+  }
+  function fit(){
+    if(!ids.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(const p of pos.values()){x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)}
+    const pad=o.compact?28:46,k=Math.min((W-2*pad-90)/Math.max(1,x1-x0),(H-2*pad)/Math.max(1,y1-y0),2.2);
+    T.k=T.k0=k;T.x=W/2-90/2-k*(x0+x1)/2;T.y=H/2-k*(y0+y1)/2;place();
+  }
+  const zoom=(f,cx,cy)=>{cx??=W/2;cy??=H/2;const k=Math.max(.05,Math.min(40,T.k*f));T.x=cx-(cx-T.x)*k/T.k;T.y=cy-(cy-T.y)*k/T.k;T.k=k;place()};
+  host.querySelector(".kgz").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;b.dataset.z==="fit"?fit():zoom(b.dataset.z==="in"?1.4:1/1.4)};
+  const pt=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+  svg.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey&&!o.wheel&&!host.closest(".full,.big"))return;e.preventDefault();const [x,y]=pt(e);zoom(e.deltaY<0?1.15:1/1.15,x,y)};
+  let drag=null;
+  svg.onpointerdown=e=>{const g=e.target.closest(".kn"),h=e.target.closest(".kh");const [x,y]=pt(e);
+    drag={g,h,x,y,sx:x,sy:y,moved:false,id:g?ids[+g.dataset.n]:null};try{svg.setPointerCapture(e.pointerId)}catch(_){}};
+  svg.onpointermove=e=>{if(!drag)return;const [x,y]=pt(e);if(Math.abs(x-drag.sx)+Math.abs(y-drag.sy)>3)drag.moved=true;if(!drag.moved)return;
+    if(drag.id){const p=pos.get(drag.id);p.x+=(x-drag.x)/T.k;p.y+=(y-drag.y)/T.k}else{T.x+=x-drag.x;T.y+=y-drag.y}
+    drag.x=x;drag.y=y;place()};
+  let tap=null;
+  svg.onpointerup=e=>{const d=drag;drag=null;if(!d||d.moved)return;
+    if(d.id){const now=Date.now();if(tap&&tap.id===d.id&&now-tap.t<400&&o.onOpen){tap=null;o.onOpen(d.id);return}tap={id:d.id,t:now};o.onNode&&o.onNode(d.id)}
+    else if(d.h){o.onEdge&&o.onEdge(view.edges[+d.h.dataset.i])}else o.onBlank&&o.onBlank()};
+  const hl=(i,on)=>{svg.classList.toggle("dim",on);if(i==null)return;NE[i].classList.toggle("hl",on);
+    for(const j of inc[i]){EE[j].classList.toggle("hl",on);const e=view.edges[j],k=idx.get(e.a===ids[i]?e.b:e.a);NE[k].classList.toggle("hl",on)}};
+  NE.forEach((g,i)=>{g.onpointerenter=()=>hl(i,true);g.onpointerleave=()=>hl(i,false);g.onfocus=()=>hl(i,true);g.onblur=()=>hl(i,false);
+    g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o.onNode&&o.onNode(ids[i])}}});
+  svg.onkeydown=e=>{if(e.target.closest(".kn")&&(e.key==="Enter"||e.key===" "))return;const s=40,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];
+    if(m){e.preventDefault();T.x+=m[0];T.y+=m[1];place()}else if(e.key==="+"||e.key==="="){e.preventDefault();zoom(1.3)}else if(e.key==="-"){e.preventDefault();zoom(1/1.3)}else if(e.key==="0"){e.preventDefault();fit()}};
+  function setSel(nid,eid){NE.forEach(g=>g.classList.remove("sel"));EE.forEach(p=>p.classList.remove("sel"));
+    if(eid){const i=view.edges.findIndex(e=>e.id===eid);if(i>=0)EE[i].classList.add("sel")}
+    if(nid&&idx.has(nid)){NE[idx.get(nid)].classList.add("sel");o.sel=nid}place()}
+  fit();setSel(o.sel,o.selEdge);
+  return {fit,svg,setSel};
+}
+/* the legend that goes with a drawing: only the types and shapes that are on screen */
+function kgKey(view,G,color){
+  const types=[...new Set(view.edges.map(e=>e.type))].sort((a,b)=>KG.TYPE_ORDER.indexOf(a)-KG.TYPE_ORDER.indexOf(b));
+  const kinds=[...new Set(view.nodes.map(id=>KG.kindOf(G.nodes.get(id))))];
+  const line=ty=>`<svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="${kgCol(ty)}" stroke-width="2"${kgDash(ty)?` stroke-dasharray="${kgDash(ty)}"`:""}/></svg>`;
+  const shape=k=>`<svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true" style="color:var(--mute)"><g fill="currentColor">${kgShape(k,5)}</g></svg>`;
+  return `<div class="kgkeyr">${types.map(ty=>`<span>${line(ty)}${esc(t("kg_t_"+ty))}</span>`).join("")}</div><div class="kgkeyr">${kinds.map(k=>`<span>${shape(k)}${esc(kgKind(k))}</span>`).join("")}</div>
+   <p class="note">${esc(t("kg_key_solid"))} · ${esc(t("kg_key_dash"))}. ${esc(t("kg_key_w"))} ${esc(t("kg_key_size"))} ${esc(t(color==="kind"?"kg_key_kind":"kg_key_comm"))}</p>`;
+}
+/* evidence behind one relationship: every record, its class, how it was obtained, and for news each claim with its
+   exact source sentence (never translated), outlet, date and link. `ln(id)` makes the link for an actor. */
+function kgEvHtml(G,v,ln){
+  const recs=KG.evidenceFor(G,v),ex=((NET.countries||{}).IL||{}).news_extraction||"",K=(D.s||[]).find(s=>s.id==="knesset")||{};
+  const upd=NET.generated_at?ltr(NET.generated_at.slice(0,10)):"—",evUpd=((D.e||{}).about||{}).graph?ltr(String(D.e.about.graph).replace(/^(\d{4})(\d\d)(\d\d).*/,"$1-$2-$3")):upd;
+  const row=(k,v2)=>v2?`<tr><th scope="row">${esc(t(k))}</th><td>${v2}</td></tr>`:"";
+  const termDates=(id,k)=>{const n=G.nodes.get(id),tm=(((n||{}).info||{}).terms||[]).find(x=>String(x.knesset)===String(k));return tm&&tm.first_day?tf("kg_ev_raw",{a:ltr(tm.first_day),b:ltr(tm.last_day||"…")}):""};
+  const host=u=>{try{return new URL(u).host.replace(/^www\./,"")}catch(e){return u}};
+  const shown=recs.slice(0,30);
+  let h=`<p class="eyebrow">${esc(t("kg_ev_h"))}</p><h3 class="kgevh">${ln(v.a)} — ${ln(v.b)}</h3>
+    <p><span class="kgpill" style="border-color:${kgCol(v.type)}">${esc(t("kg_t_"+v.type))}</span> <span class="meta">${esc(t("kg_layer_"+v.layer))}</span></p><p class="meta">${esc(t("kg_d_"+v.type))}</p>`;
+  if(v.layer==="reported"&&(v.claims||[]).length){const s=KG.span(G,v);if(s)h+=`<p class="meta">${esc(tf("kg_ev_span",{a:ltr(s.first),b:ltr(s.last)}))}</p>`}
+  for(const R of shown){const e=R.e;let body="";
+    if(e.kind==="member")body=`<p>${ln(e.s)} ${I[lang].dir==="rtl"?"←":"→"} ${ln(e.t)} · ${esc(tf("t_member",{k:t("kn",e.knesset)}))}</p><table class="kgev"><tbody>${row("kg_ev_class",esc(t("kg_c_official")))+row("kg_ev_method",esc(t("kg_m_member")))+row("kg_ev_status",esc(t("kg_s_official")))+row("kg_ev_publisher",`${esc(K.name||"Knesset")}${/^https:/.test(K.api||"")?` · <a href="${esc(K.api)}" rel="noopener">OData</a>`:""}`)+row("kg_ev_date",esc(termDates(e.s,e.knesset)))+row("kg_ev_updated",upd)}</tbody></table>`;
+    else if(e.kind==="votes_like")body=`<p>${ln(e.s)} · ${ln(e.t)}: ${esc(tf("t_votes_like",{p:nf(Math.round(e.w*e.n)),n:nf(e.n),k:t("kn",e.knesset)}))} (${pct(e.w,1)})${e.same_party===false?` · <span class="meta">${esc(t("t_cross"))}</span>`:""}</p><table class="kgev"><tbody>${row("kg_ev_class",esc(t("kg_c_official_derived")))+row("kg_ev_method",esc(t("kg_m_votes"))+" "+esc(t("kg_m_listed")))+row("kg_ev_status",esc(t("kg_s_computed")))+row("kg_ev_publisher",esc(K.name||"Knesset"))+row("kg_ev_updated",upd)}</tbody></table>`;
+    else if(e.kind==="agrees")body=`<p>${ln(e.s)} · ${ln(e.t)}: ${esc(tf("t_agrees",{p:nf(Math.round(e.w*e.n)),n:nf(e.n),k:t("kn",e.knesset)}))} (${pct(e.w,1)})</p><table class="kgev"><tbody>${row("kg_ev_class",esc(t("kg_c_official_derived")))+row("kg_ev_method",esc(t("kg_m_agrees")))+row("kg_ev_status",esc(t("kg_s_computed")))+row("kg_ev_publisher",esc(K.name||"Knesset"))+row("kg_ev_updated",upd)}</tbody></table>`;
+    else{body=`<p>${esc(tf("kg_ev_dir",{a:"⁨"+kgName(G,e.s)+"⁩",b:"⁨"+kgName(G,e.t)+"⁩"}))} · <b>${esc(mp("PRED",e.p))}</b></p><table class="kgev"><tbody>${row("kg_ev_class",esc(t("kg_c_"+R.cls)))+row("kg_ev_method",esc(tf("kg_m_news",{x:ex})))+row("kg_ev_status",esc(t("kg_s_unverified")))+row("kg_ev_updated",evUpd)}</tbody></table>`;
+      if(!G.claims)body+=`<p class="note">${esc(t("kg_loading_ev"))}</p>`;
+      else body+=R.claims.slice(0,6).map(c=>c.missing?`<p class="note">${esc(t("kg_ev_missing"))} (${esc(c.id)})</p>`:
+        `<div class="claim"><q lang="${esc(c.l||"")}" dir="auto">${esc(c.q)}</q><table class="kgev"><tbody>${row("kg_ev_publisher",`<span dir="auto">${esc(c.srcName||c.src||"—")}</span>`)+row("kg_ev_srctype",esc(t("kg_src_"+c.group))+(c.srcKind?` <span class="meta">(${esc(mp("KIND",c.srcKind))})</span>`:""))+row("kg_ev_title",`<span class="meta">${esc(t("kg_ev_no_title"))}</span>`)+row("kg_ev_date",c.d?ltr(c.d):`<span class="meta">${esc(t("kg_ev_nodate"))}</span>`)+row("kg_ev_url",/^https?:\/\//.test(c.u||"")?`<a href="${esc(c.u)}" rel="noopener" dir="ltr">${esc(host(c.u))}</a>`:"")}</tbody></table></div>`).join("")+(R.claims.length>6?`<p class="note">${esc(tf("kg_ev_more",{a:nf(6),b:nf(R.claims.length)}))}</p>`:"")}
+    h+=`<div class="kgrec k-${esc(v.layer)}">${body}</div>`}
+  if(recs.length>shown.length)h+=`<p class="note">${esc(tf("kg_ev_more",{a:nf(shown.length),b:nf(recs.length)}))}</p>`;
+  if(v.layer==="reported")h+=`<p class="note">${esc(t("kg_ev_filtered"))}</p>`;
+  return h;
+}
+/* ---------------------------------------------------------------- the Network workspace (people and parties) */
+function kgDefaults(){NS.kgF=KG.defaultFilter();NS.kgScope="ego";NS.kgDepth=1;NS.kgColor="comm";NS.kgSel=null;NS.kgSelE=null}
+function kgTopHtml(){
+  const G=kgGraph(NS.level==="country"?"person":NS.level);if(!G)return "";
+  let recs=0;for(const B of G.bundles.values())recs+=B.recs.length;
+  let srcs=null;if(G.claims){const s=new Set();for(const B of G.bundles.values())for(const e of B.recs)for(const id of (e.claims||[])){const c=G.claims.get(id);if(c&&c.src)s.add(c.src)}srcs=s.size}
+  const k=(v,l,s)=>`<div class="kpi"><b>${v}</b><span>${esc(l)}</span>${s?`<span class="meta">${esc(s)}</span>`:""}</div>`;
+  return k(nf(G.nodes.size),t("kg_actors"))+k(nf(G.bundles.size),t("kg_rels"),tf("kg_recs",{n:nf(recs)}))+k(srcs==null?"—":nf(srcs+1),t("kg_srcs"),srcs==null?t("kg_srcs_wait"):tf("kg_srcs_n",{n:nf(srcs)}))+k(NET.generated_at?ltr(NET.generated_at.slice(0,10)):"—",t("kg_updated"));
+}
+function kgFiltersHtml(G){
+  const F=NS.kgF,cnt={},kc={};for(const B of G.bundles.values())cnt[B.type]=(cnt[B.type]||0)+1;for(const n of G.nodes.values()){const k=KG.kindOf(n);kc[k]=(kc[k]||0)+1}
+  const terms=KG.terms(G),months=kgMonths(G);
+  const ck=(attr,val,on,label,extra)=>`<label class="kgck"><input type="checkbox" ${attr}="${esc(val)}"${on?" checked":""}>${extra||""}<span>${esc(label)}</span></label>`;
+  const sw=ty=>`<svg width="20" height="8" aria-hidden="true"><line x1="1" y1="4" x2="19" y2="4" stroke="${kgCol(ty)}" stroke-width="2"${kgDash(ty)?` stroke-dasharray="${kgDash(ty)}"`:""}/></svg>`;
+  const vterm=(terms.find(x=>x.votes_alike>0)||{}).term,op=matchMedia("(min-width:761px)").matches?" open":"";
+  let h=`<details class="kgsec"${op}><summary>${esc(t("kg_preset_h"))}</summary><div class="kgpre">${vterm?`<button type="button" class="chip" data-pre="votes:${vterm}">${esc(tf("kg_preset",{k:t("kn",vterm)}))}</button><button type="button" class="chip" data-pre="fac:${vterm}">${esc(tf("kg_preset_f",{k:t("kn",vterm)}))}</button>`:""}</div></details>`;
+  h+=`<details class="kgsec"${op}><summary>${esc(t("kg_f_types"))}</summary>`+KG.LAYERS.map(L=>{const tys=KG.TYPE_ORDER.filter(ty=>KG.layerOf(ty)===L);const on=tys.every(ty=>F.types.has(ty));
+    return `<div class="kgl">${ck("data-layer",L,on,t("kg_layer_"+L))}<div class="kgl-t">${tys.map(ty=>ck("data-type",ty,F.types.has(ty),t("kg_t_"+ty),sw(ty)).replace("</span></label>",`</span><small>${nf(cnt[ty]||0)}</small></label>`).replace('<label class="kgck"',`<label class="kgck" title="${esc(t("kg_d_"+ty))}"`)).join("")}</div></div>`}).join("")+`</details>`;
+  h+=`<details class="kgsec"${op}><summary>${esc(t("kg_f_kinds"))}</summary>`+KG.KINDS.filter(k=>kc[k]).map(k=>ck("data-kind",k,!F.kinds||F.kinds.has(k),kgKind(k)).replace("</span></label>",`</span><small>${nf(kc[k])}</small></label>`)).join("")+`</details>`;
+  h+=`<details class="kgsec"${op}><summary>${esc(t("kg_f_term"))}</summary><select id="kg-term" aria-label="${esc(t("kg_f_term"))}"><option value="all">${esc(t("kg_all_terms"))}</option>${terms.map(x=>`<option value="${x.term}"${String(F.term)===String(x.term)?" selected":""}>${esc(t("kn",x.term))}${x.first?" · "+esc(x.first.slice(0,4)+"–"+(x.last||"").slice(0,4)):""}</option>`).join("")}</select></details>`;
+  const mi=v=>{const i=months.indexOf(v);return i<0?null:i};
+  h+=`<details class="kgsec"${op}><summary>${esc(t("kg_f_news"))}</summary>${G.claims?"":`<p class="note">${esc(t("kg_needs_ev"))}</p>`}
+    <div class="kgrange"${months.length?"":" hidden"}><span class="meta">${esc(t("kg_f_dates"))}</span>
+     <label>${esc(t("kg_from"))} <output id="kg-fo">${esc(F.from?ltr(F.from.slice(0,7)):ltr(months[0]||""))}</output><input type="range" id="kg-from" min="0" max="${Math.max(0,months.length-1)}" value="${F.from?mi(F.from.slice(0,7))??0:0}" aria-label="${esc(t("kg_from"))}"></label>
+     <label>${esc(t("kg_to"))} <output id="kg-to-o">${esc(F.to?ltr(F.to.slice(0,7)):ltr(months[months.length-1]||""))}</output><input type="range" id="kg-to" min="0" max="${Math.max(0,months.length-1)}" value="${F.to?mi(F.to.slice(0,7))??months.length-1:months.length-1}" aria-label="${esc(t("kg_to"))}"></label></div>
+    ${ck("id","kg-und",F.undated,t("kg_undated"))}
+    <p class="meta">${esc(t("kg_f_src"))}</p>${KG.SOURCE_GROUPS.map(g=>ck("data-src",g,F.sources.has(g),t("kg_src_"+g))).join("")}
+    <label class="meta">${esc(t("kg_minev_l"))} <select id="kg-min">${[1,2,3,5].map(n=>`<option${F.minEvidence===n?" selected":""}>${n}</option>`).join("")}</select></label></details>`;
+  const ctys=[...G.nodes.values()].filter(n=>n.kind==="country").sort((a,b)=>nodeName(a).localeCompare(nodeName(b),loc()));
+  h+=`<details class="kgsec"><summary>${esc(t("kg_f_country"))}</summary><select id="kg-cty" aria-label="${esc(t("kg_f_country"))}"><option value="">${esc(t("kg_cty_any"))}</option>${ctys.map(n=>`<option value="${esc(n.id)}"${F.country===n.id?" selected":""}>${esc(nodeName(n))}</option>`).join("")}</select><p class="note">${esc(t("kg_cty_note"))}</p></details>`;
+  return h+`<button type="button" class="ghost kgreset" id="kg-reset">${esc(t("kg_reset"))}</button>`;
+}
+function kgMonths(G){if(!G.claims)return [];if(G._months)return G._months;const s=new Set();for(const c of G.claims.values())if(c.d)s.add(c.d.slice(0,7));return G._months=[...s].sort()}
+/* what differs from the defaults, as removable chips */
+function kgActive(G){
+  const F=NS.kgF,D0=KG.defaultFilter(),out=[];
+  if(F.types.size!==D0.types.size)out.push(["types",`${t("kg_f_types")}: ${nf(F.types.size)}/${nf(D0.types.size)}`]);
+  if(F.kinds)out.push(["kinds",`${t("kg_f_kinds")}: ${[...F.kinds].map(kgKind).join(", ")}`]);
+  if(String(F.term)!=="all")out.push(["term",t("kn",F.term)]);
+  if(F.from||F.to)out.push(["dates",`${t("kg_f_dates")}: ${ltr((F.from||"…").slice(0,7))}–${ltr((F.to||"…").slice(0,7))}`]);
+  if(!F.undated)out.push(["undated",t("kg_undated")+": ✕"]);
+  if(F.sources.size!==D0.sources.size)out.push(["sources",`${t("kg_f_src")}: ${[...F.sources].map(g=>t("kg_src_"+g)).join(", ")}`]);
+  if(F.minEvidence>1)out.push(["min",`${t("kg_minev_l")}: ${F.minEvidence}`]);
+  if(F.country)out.push(["country",`${t("kg_f_country")}: ${kgName(G,F.country)}`]);
+  return out;
+}
+function kgView(G){
+  const F=Object.assign({},NS.kgF);
+  if(NS.A||NS.B){const A=NS.A?membersOf(NS.A):null,B=NS.B?membersOf(NS.B):null,ok=(x,y)=>(!A||A.has(x))&&(!B||B.has(y));F.recOk=e=>ok(e.s,e.t)||ok(e.t,e.s)}
+  if(NS.kgScope==="whole"||NS.A||NS.B)return KG.whole(G,F,700);
+  const id=G.nodes.has(NS.cur)?NS.cur:(lift((NETI.byId.get(NS.cur)),NS.level)[0]||NS.cur);
+  return KG.ego(G,id,F,{depth:NS.kgDepth,cap1:90,cap2:120});
+}
+function kgRender(){
+  const G=kgGraph(NS.level),c=$("#kg-c");if(!G||!c)return;
+  if(!NS.kgF)kgDefaults();
+  $("#kg-top").innerHTML=kgTopHtml();
+  const fbox=$("#kg-f");if(!fbox.dataset.lv||fbox.dataset.lv!==NS.level+"|"+lang+"|"+!!G.claims){fbox.innerHTML=kgFiltersHtml(G);fbox.dataset.lv=NS.level+"|"+lang+"|"+!!G.claims;kgBindFilters(G)}
+  const view=kgView(G),act=kgActive(G);
+  $("#kg-act").innerHTML=`<div class="kgseg" role="group" aria-label="${esc(t("kg_view"))}">${[["ego","kg_scope_ego"],["whole","kg_scope_whole"]].map(([v,k])=>`<button type="button" class="chip" data-scope="${v}" aria-pressed="${NS.kgScope===v}">${esc(t(k))}</button>`).join("")}</div>
+    <div class="kgseg" role="group">${[[1,"kg_depth1"],[2,"kg_depth2"]].map(([v,k])=>`<button type="button" class="chip" data-depth="${v}" aria-pressed="${NS.kgDepth===v}"${NS.kgScope==="whole"?" disabled":""}>${esc(t(k))}</button>`).join("")}</div>
+    <label class="meta">${esc(t("kg_color"))} <select id="kg-color"><option value="comm"${NS.kgColor==="comm"?" selected":""}>${esc(t("kg_color_comm"))}</option><option value="kind"${NS.kgColor==="kind"?" selected":""}>${esc(t("kg_color_kind"))}</option></select></label>
+    <div class="kgchips" aria-live="polite"><span class="meta">${esc(t("kg_active"))}:</span> ${act.length?act.map(([k,l])=>`<button type="button" class="chip kgx" data-clr="${k}" title="${esc(t("kg_reset"))}">${esc(l)} ×</button>`).join(""):`<span class="meta">${esc(t("kg_none_active"))}</span>`}</div>`;
+  if(view.tooBig){c.innerHTML=`<p class="note kgmsg">${esc(tf("kg_too_big",{n:nf(view.count)}))}</p>`;$("#kg-key").innerHTML="";$("#kg-cap").textContent="";NS.kgLast=null;kgSide(G,null,null);return}
+  if(!view.nodes.length){c.innerHTML=`<p class="note kgmsg">${esc(t("kg_empty"))}</p>`;$("#kg-key").innerHTML="";$("#kg-cap").textContent="";NS.kgLast=null;kgSide(G,view,null);return}
+  const A=KG.analyse(view);
+  const ctx=NS.level+"|"+NS.kgScope+"|"+(view.focus||"");const prev=KGC.prev[ctx];
+  const pos=KG.layout(view,{comm:A.comm,prev});KGC.prev={[ctx]:pos};
+  const big=$("#nw").classList.contains("full");
+  const ctl=kgDraw(c,view,{G,W:big?1100:880,H:big?760:620,pos,A,color:NS.kgColor,sel:NS.kgSel,selEdge:NS.kgSelE,maxLabels:view.focus?(big?48:30):(big?36:22),
+    onNode:id=>kgPick(id,null),onEdge:v=>kgPick(null,v.id),onBlank:()=>{if(NS.kgSel||NS.kgSelE)kgPick(null,null)},onOpen:id=>{NS.kgScope="ego";location.hash="#network/"+encodeURIComponent(id)}});
+  NS.kgCtl=ctl;
+  $("#kg-key").innerHTML=kgKey(view,G,NS.kgColor);
+  $("#kg-cap").textContent=[view.focus?(NS.kgDepth>1?tf("kg_capped",{a:nf(view.shown1),b:nf(view.total1),c:nf(view.shown2),d:nf(view.total2)}):tf("kg_capped1",{a:nf(view.shown1),b:nf(view.total1)})):tf("kg_shown",{a:nf(view.nodes.length),b:nf(view.edges.length)}),t("kg_kbd"),NS.level==="party"?t("kg_lift_note"):""].join(" ");
+  NS.kgLast={view,A};kgSide(G,view,A);
+}
+/* select an actor or a tie: the drawing keeps its zoom; only the highlight and the side panel change */
+function kgPick(nid,eid){
+  NS.kgSel=nid;NS.kgSelE=eid;NS.kgTab="details";NS.kgAll=false;
+  const G=kgGraph(NS.level),L=NS.kgLast;if(NS.kgCtl)NS.kgCtl.setSel(nid,eid);
+  if(L)kgSide(G,L.view,L.A);
+  if(eid&&!G.claims)kgEv().then(()=>{const L2=NS.kgLast;if(L2&&$("#nt-i"))kgSide(kgGraph(NS.level),L2.view,L2.A)});
+}
+function kgBindFilters(G){
+  const f=$("#kg-f"),F=()=>NS.kgF,go=()=>{NS.kgSelE=null;kgRender()};
+  f.onchange=e=>{const x=e.target;
+    if(x.dataset.type){x.checked?F().types.add(x.dataset.type):F().types.delete(x.dataset.type);f.dataset.lv="";}
+    else if(x.dataset.layer){KG.TYPE_ORDER.filter(ty=>KG.layerOf(ty)===x.dataset.layer).forEach(ty=>x.checked?F().types.add(ty):F().types.delete(ty));f.dataset.lv=""}
+    else if(x.dataset.kind){const all=new Set(F().kinds||KG.KINDS);x.checked?all.add(x.dataset.kind):all.delete(x.dataset.kind);F().kinds=all.size===KG.KINDS.length?null:all}
+    else if(x.dataset.src){x.checked?F().sources.add(x.dataset.src):F().sources.delete(x.dataset.src)}
+    else if(x.id==="kg-term")F().term=x.value;
+    else if(x.id==="kg-und")F().undated=x.checked;
+    else if(x.id==="kg-min")F().minEvidence=+x.value;
+    else if(x.id==="kg-cty")F().country=x.value;
+    else return;
+    go()};
+  let tm=null;const months=kgMonths(G);
+  f.oninput=e=>{const x=e.target;if(x.id!=="kg-from"&&x.id!=="kg-to")return;
+    let a=+$("#kg-from").value,b=+$("#kg-to").value;if(a>b){if(x.id==="kg-from")b=a;else a=b;$("#kg-from").value=a;$("#kg-to").value=b}
+    $("#kg-fo").textContent=ltr(months[a]||"");$("#kg-to-o").textContent=ltr(months[b]||"");
+    clearTimeout(tm);tm=setTimeout(()=>{F().from=a>0?months[a]+"-01":"";F().to=b<months.length-1?months[b]+"-31":"";go()},250)};
+  f.onclick=e=>{const p=e.target.closest("[data-pre]");if(p){const [k,term]=p.dataset.pre.split(":");kgDefaults();NS.A="";NS.B="";NETAGG={};
+      NS.kgF.types=new Set(k==="votes"?["votes_alike"]:["party_alignment","party_divergence"]);NS.kgF.term=term;NS.kgScope="whole";NS.kgColor="comm";
+      f.dataset.lv="";kgRender();return}
+    if(e.target.id==="kg-reset"){kgDefaults();f.dataset.lv="";kgRender()}};
+}
+/* the right-hand panel: details, structure, over time */
+function kgSide(G,view,A){
+  const box=$("#nt-i"),tab=NS.kgTab||"details";if(!box)return;if(!G.claims&&D.e)KG.attachEvidence(G,D.e,D.s||[]);
+  const tabs=`<div class="kgtabs" role="tablist">${[["details","kg_tab_details"],["struct","kg_tab_struct"],["time","kg_tab_time"]].map(([k,l])=>`<button type="button" role="tab" class="chip" data-tab="${k}" aria-selected="${tab===k}" aria-pressed="${tab===k}">${esc(t(l))}</button>`).join("")}</div>`;
+  const ln=id=>`<a href="#network/${encodeURIComponent(id)}" data-kgn="${esc(id)}" dir="auto">${esc(kgName(G,id))}</a>`;
+  let h="";
+  if(tab==="struct")h=view&&A?kgStructHtml(G,view,A,ln):`<p class="note">${esc(t("kg_empty"))}</p>`;
+  else if(tab==="time")h=kgTimeHtml(G,view,ln);
+  else{
+    const ve=view&&NS.kgSelE?view.edges.find(e=>e.id===NS.kgSelE):null;
+    if(ve)h=kgEvHtml(G,ve,ln);
+    else{const id=NS.kgSel&&view&&view.nodes.includes(NS.kgSel)?NS.kgSel:(view&&view.focus);
+      h=id?kgNodeHtml(G,id,view,ln):`<p class="note">${esc(t("kg_select_hint"))}</p>`}
+  }
+  box.innerHTML=tabs+`<div class="kgpanel">${h}</div>`;
+  box.onclick=e=>{const tb=e.target.closest("[data-tab]");if(tb){NS.kgTab=tb.dataset.tab;kgSide(G,view,A);return}
+    const ed=e.target.closest("[data-kge]");if(ed){e.preventDefault();kgPick(null,ed.dataset.kge);return}
+    const sn=e.target.closest("[data-kgs]");if(sn){e.preventDefault();kgPick(sn.dataset.kgs,null);return}
+    if(e.target.closest("[data-kgall]")){NS.kgAll=true;kgSide(G,view,A);return}
+    const tc=e.target.closest("[data-term-show]");if(tc){kgDefaults();NS.kgF.types=new Set(["votes_alike"]);NS.kgF.term=tc.dataset.termShow;NS.kgScope="whole";$("#kg-f").dataset.lv="";kgRender();return}
+    const a=e.target.closest("[data-kgn]");if(a){e.preventDefault();NS.kgSel=null;NS.kgSelE=null;if(NS.kgScope==="whole")NS.kgScope="ego";location.hash="#network/"+encodeURIComponent(a.dataset.kgn)}};
+  box.onchange=e=>{if(e.target.id==="kg-ta"||e.target.id==="kg-tb"){NS["kgT"+e.target.id.slice(-1)]=e.target.value;kgSide(G,view,A)}};
+}
+function kgTieRow(G,v,other,ln){return `<div class="tie k-${v.layer==="institutional"?"member":v.layer==="legislative"?"votes_like":"reported"}"><a href="#" data-kgs="${esc(other)}" dir="auto">${esc(kgName(G,other))}</a> <span class="meta">${esc(t("kg_t_"+v.type))} · ${esc(v.layer==="reported"?tf("kg_n_claims",{n:nf(v.nClaims)}):tf("kg_n_recs",{n:nf(v.recs.length)}))}</span> <a href="#" class="meta" data-kge="${esc(v.id)}">${esc(t("kg_ev_h"))}</a></div>`}
+function kgNodeHtml(G,id,view,ln){
+  const n=G.nodes.get(id);if(!n)return "";
+  const inc=view.edges.filter(e=>e.a===id||e.b===id),by={};inc.forEach(e=>by[e.type]=(by[e.type]||0)+1);
+  let lab=kgKind(KG.kindOf(n));
+  if(n.info&&n.info.terms&&n.info.terms[0]){const tm=n.info.terms[0],p=G.nodes.get("IL:party:"+tm.faction_id);lab=`${t("role_mk")} · ${p?nodeName(p):""} · ${t("kn",tm.knesset)}`}
+  else if(n.kind==="party"&&n.info&&n.info.knesset)lab+=" · "+t("kn",n.info.knesset);
+  let h=`<p class="eyebrow">${esc(lab)}</p><h2 dir="auto" style="text-align:start">${esc(nodeName(n))}</h2><p class="kgacts">${$("#nav-a").hidden?"":`<a class="chip" href="#a/${encodeURIComponent(id)}">${esc(t("kg_open_profile"))} →</a>`}${id!==view.focus?`<a class="chip" href="#network/${encodeURIComponent(id)}" data-kgn="${esc(id)}">${esc(t("kg_centre"))}</a>`:""}</p>`;
+  if(n.info&&n.info.mentions)h+=`<p class="meta">${esc(t("mentions"))}: ${nf(n.info.mentions)}</p>`;
+  h+=`<h3>${esc(t("kg_ties_by"))}</h3><p class="kgcounts">${KG.TYPE_ORDER.filter(ty=>by[ty]).map(ty=>`<span><svg width="18" height="8" aria-hidden="true"><line x1="1" y1="4" x2="17" y2="4" stroke="${kgCol(ty)}" stroke-width="2"${kgDash(ty)?` stroke-dasharray="${kgDash(ty)}"`:""}/></svg> ${esc(t("kg_t_"+ty))} <b>${nf(by[ty])}</b></span>`).join("")||esc(t("kg_none_shown"))}</p>`;
+  const rank=v=>(v.layer==="institutional"?3e6:v.layer==="legislative"?2e6:0)+(v.nClaims||v.recs.length);
+  const rows=inc.slice().sort((a,b)=>rank(b)-rank(a)).slice(0,NS.kgAll?999:40);
+  h+=`<h3>${esc(t("kg_ties_list"))}</h3>`+rows.map(v=>kgTieRow(G,v,v.a===id?v.b:v.a,ln)).join("")+(inc.length>rows.length?`<button type="button" class="chip" data-kgall="1">${esc(t("kg_more"))} (${nf(inc.length)})</button>`:"");
+  return h+`<p class="note">${esc(t("kg_select_hint"))}</p>`;
+}
+function kgStructHtml(G,view,A,ln){
+  const f=(x,d=3)=>fx(x,d),top=(arr,fmt)=>arr?`<ol class="kgtop5">${arr.slice(0,8).map(r=>`<li>${ln(r.id)} <span class="meta">${esc(fmt(r.v))}</span></li>`).join("")}</ol>`:`<p class="note">${esc(t("kg_st_big"))}</p>`;
+  const dl=(k,v,d)=>`<div class="kgm"><dt>${esc(t(k))}</dt><dd><b>${v}</b>${d?`<span class="meta">${esc(d)}</span>`:""}</dd></div>`;
+  let h=`<h3>${esc(t("kg_st_h"))}</h3><p class="note">${esc(t("kg_st_note"))}</p>${view.focus?`<p class="warn">${esc(t("kg_st_ego_note"))}</p>`:""}<dl class="kgms">`+
+    dl("kg_m_nodes",nf(A.n))+dl("kg_m_edges",nf(A.m))+dl("kg_m_density",f(A.density),t("kg_m_density_d"))+dl("kg_m_comp",nf(A.components),tf("kg_m_comp_d",{n:nf(A.largest)}))+
+    dl("kg_m_iso",nf(A.isolates.length),t("kg_m_iso_d"))+dl("kg_m_comm",nf(A.communities),tf("kg_m_comm_d",{q:f(A.modularity,2)}))+dl("kg_m_cross",nf(A.crossEdges))+`</dl>`;
+  h+=`<h4>${esc(t("kg_m_bridge"))}</h4><p class="note">${esc(t("kg_m_bridge_d"))}</p>`+(A.bridges.length?`<ol class="kgtop5">${A.bridges.slice(0,8).map(b=>`<li>${ln(b.id)} <span class="meta">${esc(b.betweenness!=null?f(b.betweenness):"—")} · ${esc(f(b.participation,2))}</span></li>`).join("")}</ol>`:`<p class="note">${esc(t("kg_m_none"))}</p>`);
+  h+=`<h4>${esc(t("kg_m_deg"))}</h4><p class="note">${esc(t("kg_m_deg_d"))}</p>`+top(A.degree,v=>nf(v));
+  h+=`<h4>${esc(t("kg_m_btw"))}</h4><p class="note">${esc(t("kg_m_btw_d"))}</p>`+top(A.betweenness,v=>f(v));
+  h+=`<h4>${esc(t("kg_m_clo"))}</h4><p class="note">${esc(t("kg_m_clo_d"))}</p>`+top(A.closeness,v=>f(v));
+  // communities: size and the factions most common among their MKs (from each MK's own faction record)
+  const groups=new Map();for(const [id,c] of A.comm){if(!groups.has(c))groups.set(c,[]);groups.get(c).push(id)}
+  const facOf=id=>{const n=G.nodes.get(id),tm=((n&&n.info&&n.info.terms)||[]).find(x=>String(x.knesset)===String(NS.kgF.term))||((n&&n.info&&n.info.terms)||[])[0];return tm?"IL:party:"+tm.faction_id:(n&&n.kind==="party"?id:null)};
+  h+=`<h4>${esc(t("kg_comm_list"))}</h4>`+[...groups.entries()].sort((a,b)=>a[0]-b[0]).slice(0,12).map(([c,ids])=>{const fc={};ids.forEach(id=>{const p=facOf(id);if(p)fc[p]=(fc[p]||0)+1});
+    const tops=Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([p,k])=>kgName(G,p)+" ("+nf(k)+")");
+    return `<div class="kgcomm"><span class="kgdot" style="background:var(--q${c%8})"></span><b>${esc(tf("kg_comm_n",{i:nf(c+1),n:nf(ids.length)}))}</b>${tops.length?` <span class="meta">${esc(tf("kg_comm_top",{l:tops.join(", ")}))}</span>`:""}</div>`}).join("");
+  return h+`<p class="note"><a href="https://github.com/vishanu-world/polyint-israel/blob/main/docs/network-methods.md" rel="noopener">${esc(t("kg_method_link"))}</a></p>`;
+}
+function kgTimeHtml(G,view,ln){
+  const T=KG.terms(G);let h=`<h3>${esc(t("kg_ti_h"))}</h3><p class="note">${esc(t("kg_ti_note"))}</p><h4>${esc(t("kg_ti_terms"))}</h4>`;
+  if(NS.level==="person"){
+    h+=`<div class="scroll"><table class="kgtt"><thead><tr><th>${esc(t("kg_col_term"))}</th><th>${esc(t("kg_col_dates"))}</th><th class="n">${esc(t("kg_col_mks"))}</th><th class="n">${esc(t("kg_col_vl"))}</th><th class="n">${esc(t("kg_col_comm"))}</th><th class="n">${esc(t("kg_col_q"))}</th><th class="n">${esc(t("kg_col_cross"))}</th></tr></thead><tbody>`+
+      T.map(x=>{const c=KGC.tc[x.term]!==undefined?KGC.tc[x.term]:(KGC.tc[x.term]=KG.termCommunities(G,String(x.term)));
+        return `<tr><td>${c?`<a href="#" data-term-show="${x.term}" title="${esc(t("kg_ti_show"))}">${esc(t("kn",x.term))}</a>`:esc(t("kn",x.term))}</td><td dir="ltr">${x.first?esc(x.first+" – "+(x.last||"")):"—"}</td><td class="n">${nf(x.mks)}</td><td class="n">${nf(x.votes_alike)}</td><td class="n">${c?nf(c.communities):"—"}</td><td class="n">${c?fx(c.modularity,2):"—"}</td><td class="n">${c&&c.crossParty!=null?pct(c.crossParty):"—"}</td></tr>`}).join("")+`</tbody></table></div><p class="note">${esc(t("kg_ti_cross_d"))}</p>`;
+  }
+  const id=view&&(NS.kgSel&&view.nodes.includes(NS.kgSel)?NS.kgSel:view.focus),n=id&&G.nodes.get(id);
+  if(n&&n.info&&n.info.terms&&n.info.terms.length){
+    const ks=n.info.terms.map(x=>String(x.knesset));const a=NS.kgTa&&ks.includes(NS.kgTa)?NS.kgTa:ks[0],b=NS.kgTb&&ks.includes(NS.kgTb)?NS.kgTb:(ks[1]||ks[0]);
+    const C=KG.compareTerms(G,id,a,b),sel=(nid,v)=>`<select id="${nid}">${ks.map(k=>`<option value="${k}"${k===v?" selected":""}>${esc(t("kn",k))}</option>`).join("")}</select>`;
+    const side=(X)=>`<div><p><b>${esc(t("kn",X.term))}</b></p><p class="meta">${esc(t("kg_ti_fac"))}: ${X.faction.map(ln).join(", ")||"—"}</p><p class="meta">${esc(t("kg_ti_nb"))}: ${nf(X.nbrs.size)}${X.cross!=null?" · "+esc(tf("kg_ti_cross",{p:pct(X.cross)})):""}</p></div>`;
+    const lst=arr=>arr.length?arr.slice(0,20).map(ln).join(", ")+(arr.length>20?" …":""):"—";
+    h+=`<h4>${esc(t("kg_ti_cmp"))}: <span dir="auto">${esc(nodeName(n))}</span></h4><p class="kgcmp-s"><label class="meta">${esc(t("kg_ti_a"))} ${sel("kg-ta",a)}</label> <label class="meta">${esc(t("kg_ti_b"))} ${sel("kg-tb",b)}</label></p>
+      <div class="kgcmp">${side(C.A)}${side(C.B)}</div><p class="meta">${esc(t("kg_ti_both"))}: ${lst(C.both)}</p><p class="meta">${esc(tf("kg_ti_only",{k:t("kn",a)}))}: ${lst(C.onlyA)}</p><p class="meta">${esc(tf("kg_ti_only",{k:t("kn",b)}))}: ${lst(C.onlyB)}</p><p class="note">${esc(t("kg_ti_listed_note"))}</p>`;
+  }else if(n&&n.kind==="party"&&n.info&&n.info.knesset){
+    const fa=KG.factionAgreement(G,id,n.info.knesset);
+    if(fa.length)h+=`<h4>${esc(tf("kg_ti_fagree",{k:t("kn",n.info.knesset)}))}</h4>`+fa.map(x=>`<div class="hb"><span>${ln(x.o)}</span><div class="bar${x.w<.5?" o":""}"><i style="width:${(100*x.w).toFixed(1)}%"></i></div><span class="n">${pct(x.w)}</span></div>`).join("");
+  }else if(id)h+=`<p class="note">${esc(t("kg_ti_nomk"))}</p>`;
+  // observed news activity on the ties shown
+  if(view&&view.edges){const rep=view.edges.filter(e=>e.layer==="reported");
+    if(!G.claims)h+=`<p class="note">${esc(t("kg_loading_ev"))}</p>`;
+    else{const M=KG.monthly(G,rep);h+=`<h4>${esc(t("kg_ti_news"))}</h4>`;
+      if(!M.months.length)h+=`<p class="note">${esc(t("kg_ti_nonews"))}</p>`;
+      else{const mx=Math.max(...M.months.map(x=>x[1])),bw=Math.max(4,Math.min(22,520/M.months.length));
+        h+=`<svg class="kghist" viewBox="0 0 ${M.months.length*bw+40} 110" role="img" aria-label="${esc(t("kg_ti_news"))}">`+M.months.map(([m,k],i)=>`<rect x="${20+i*bw}" y="${90-80*k/mx}" width="${bw-1.5}" height="${80*k/mx}" fill="var(--warn)"><title>${esc(m)}: ${nf(k)}</title></rect>`).join("")+
+          `<text x="20" y="104" font-size="10">${esc(M.months[0][0])}</text><text x="${20+M.months.length*bw}" y="104" font-size="10" text-anchor="end">${esc(M.months[M.months.length-1][0])}</text><text x="18" y="14" font-size="10" text-anchor="end">${nf(mx)}</text></svg>`;}
+      if(M.undated)h+=`<p class="meta">${esc(tf("kg_ti_undated",{n:nf(M.undated)}))}</p>`;}}
+  return h;
+}
+/* ---------------------------------------------------------------- actor profile: the ego network */
+function aNetRadial(r){   // the earlier drawing, kept as the fallback when network.json cannot be loaded
+  let N=(r.net||[]).slice();
+  if(!N.length){N=[...(r.affiliations||[]).map(a=>({o:a.id,on:{orig:a.name},k:a.kind,e:"member",w:5})),...(r.ties||[]).map(x=>({o:x.o,on:{orig:x.on},e:"reported",w:x.n||1}))];
+    const seen=new Set();N=N.filter(x=>!seen.has(x.o)&&seen.add(x.o)).slice(0,20)}
+  if(!N.length)return `<p class="note">${esc(t("a_net_none"))}</p>`;
+  const W=360,H=260,cx=W/2,cy=H/2,mx=Math.max(...N.map(x=>x.w)),R=Math.min(W,H)/2-34;
+  const nm=o=>{o=o||{};return o[lang]||o.en||o.he||o.orig||"?"};
+  const pts=N.map((x,i)=>{const a=-Math.PI/2+2*Math.PI*i/N.length,rr=R*(0.62+0.38*(1-x.w/mx));return [cx+rr*Math.cos(a),cy+rr*Math.sin(a),x]});
+  return `<p class="note">${esc(t("kg_a_fallback"))}</p><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(t("a_net"))}">`+
+   pts.map(([x,y,n])=>`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(${NK[n.e]||"--rule"})" stroke-opacity=".6" stroke-width="${(0.6+2.4*n.w/mx).toFixed(2)}"/>`).join("")+
+   pts.map(([x,y,n],i)=>`<a href="#a/${encodeURIComponent(n.o)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n.k==="party"||n.k==="country"?6:4.5}" fill="var(${NK[n.e]||"--mute"})"><title>${esc(nm(n.on))} · ${esc(t("k_"+n.e))}</title></circle>${i<8?`<text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" font-size="9.5" text-anchor="middle" fill="currentColor" dir="auto">${esc(nm(n.on).slice(0,28))}</text>`:""}</a>`).join("")+
+   `<circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/></svg>`;
+}
+function aNet(r){
+  const big=AC.netBig;
+  return `<div class="anet${big?" big":""}" id="a-net" role="region" aria-label="${esc(t("a_net"))}"><div class="anet-bar"><span class="meta">${esc(t("a_net"))} <span id="a-net-n"></span></span>
+    <span class="kgacts"><button type="button" class="chip" id="a-net2" aria-pressed="${!!AC.net2}">${esc(t("kg_a_2nd"))}</button><button type="button" class="chip" id="a-netbig" aria-pressed="${!!big}">${esc(big?t("a_shrink"):t("a_enlarge"))}</button></span></div>
+    <div class="kgc${big?"":" sm"}" id="a-net-c"><p class="note kgmsg">${esc(t("kg_a_loading"))}</p></div><div class="kgchips" id="a-net-k"></div><p class="note" id="a-net-cap"></p>
+    <div id="a-net-ev" aria-live="polite"></div><p><a class="chip" href="#network/${encodeURIComponent(r.id)}">${esc(t("kg_a_open"))} →</a></p></div>`;
+}
+function aNetBind(r){
+  const host=$("#a-net-c");if(!host)return;
+  const B=$("#a-netbig");if(B)B.onclick=()=>{AC.netBig=!AC.netBig;actRender(r)};
+  const S=$("#a-net2");if(S)S.onclick=()=>{AC.net2=!AC.net2;S.setAttribute("aria-pressed",!!AC.net2);draw()};
+  if(AC.netBig&&!window._aesc){window._aesc=1;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&AC.netBig&&$("#a-net")){AC.netBig=false;const rr=AC.recs[decodeURIComponent((location.hash.split("/").slice(1).join("/")||""))];if(rr)actRender(rr)}})}
+  AC.netOff??=new Set();
+  let sel=null;
+  const ln=id=>`<a href="#a/${encodeURIComponent(id)}" dir="auto">${esc(kgName(KGC.g.person,id))}</a>`;
+  function draw(){
+    const G=kgGraph("person");if(!host.isConnected)return;
+    if(!G||!G.nodes.has(r.id)){host.innerHTML=G?`<p class="note kgmsg">${esc(t("a_net_none"))}</p>`:aNetRadial(r);return}
+    const F=KG.defaultFilter();AC.netOff.forEach(ty=>F.types.delete(ty));
+    const big=AC.netBig,view=KG.ego(G,r.id,F,{depth:AC.net2?2:1,cap1:big?120:40,cap2:big?150:50});
+    const all=KG.ego(G,r.id,KG.defaultFilter(),{depth:1,cap1:1e6}),cnt={};all.edges.forEach(e=>{if(e.a===r.id||e.b===r.id)cnt[e.type]=(cnt[e.type]||0)+1});
+    $("#a-net-n").textContent="· "+tf("kg_shown",{a:nf(view.nodes.length),b:nf(view.edges.length)});
+    $("#a-net-k").innerHTML=`<span class="meta">${esc(t("kg_a_counts"))}:</span> `+KG.TYPE_ORDER.filter(ty=>cnt[ty]).map(ty=>`<button type="button" class="chip" data-ty="${ty}" aria-pressed="${!AC.netOff.has(ty)}" title="${esc(t("kg_d_"+ty))}"><svg width="16" height="8" aria-hidden="true"><line x1="1" y1="4" x2="15" y2="4" stroke="${kgCol(ty)}" stroke-width="2"${kgDash(ty)?` stroke-dasharray="${kgDash(ty)}"`:""}/></svg> ${esc(t("kg_t_"+ty))} · ${nf(cnt[ty])}</button>`).join("");
+    $("#a-net-k").onclick=e=>{const b=e.target.closest("[data-ty]");if(!b)return;const ty=b.dataset.ty;AC.netOff.has(ty)?AC.netOff.delete(ty):AC.netOff.add(ty);draw()};
+    if(!view.edges.length){host.innerHTML=`<p class="note kgmsg">${esc(t("kg_none_shown"))}</p>`;$("#a-net-cap").textContent="";return}
+    const A=KG.analyse(view),pos=KG.layout(view,{comm:A.comm});
+    const show=html=>{$("#a-net-ev").innerHTML=html?`<div class="kgevbox"><button type="button" class="ghost kgclose" aria-label="${esc(t("kg_close"))}">×</button>${html}</div>`:"";const c=$("#a-net-ev .kgclose");if(c)c.onclick=()=>{sel=null;show("")}};
+    kgDraw(host,view,{G,W:big?960:380,H:big?600:300,pos,A,color:"kind",compact:!big,maxLabels:big?40:9,wheel:big,
+      onNode:id=>{sel=id;const n=G.nodes.get(id);const inc=view.edges.filter(e=>e.a===id||e.b===id);
+        show(`<p class="eyebrow">${esc(kgKind(KG.kindOf(n)))}</p><h3 dir="auto">${esc(nodeName(n))}</h3><p class="kgacts"><a class="chip" href="#a/${encodeURIComponent(id)}">${esc(t("kg_open_profile"))} →</a></p>`+inc.map(v=>kgTieRow(G,v,v.a===id?v.b:v.a,ln)).join(""));
+        $("#a-net-ev").onclick=e=>{const k=e.target.closest("[data-kge]");if(k){e.preventDefault();const v=view.edges.find(x=>x.id===k.dataset.kge);if(v)kgEv().then(()=>show(kgEvHtml(G,v,ln)));show(kgEvHtml(G,v,ln))}const s=e.target.closest("[data-kgs]");if(s){e.preventDefault();location.hash="#a/"+encodeURIComponent(s.dataset.kgs)}}},
+      onEdge:v=>{show(kgEvHtml(G,v,ln));kgEv().then(()=>{if($("#a-net-ev"))show(kgEvHtml(G,v,ln))})},
+      onBlank:()=>{},onOpen:id=>{location.hash="#a/"+encodeURIComponent(id)}});
+    $("#a-net-cap").textContent=(AC.net2?tf("kg_capped",{a:nf(view.shown1),b:nf(view.total1),c:nf(view.shown2),d:nf(view.total2)}):tf("kg_capped1",{a:nf(view.shown1),b:nf(view.total1)}))+" "+t("kg_a_hint");
+  }
+  kgNet().then(draw).catch(()=>{if(host.isConnected)host.innerHTML=aNetRadial(r)});
+}
 /* country names in the reader's language, from the browser (Unicode CLDR), for any language the site adds */
 const cName=(iso3,fallback)=>{const c=((D.world||{}).all||{})[iso3]||((D.world||{}).countries||{})[iso3]||{};try{if(c.a2){const n=new Intl.DisplayNames([loc()],{type:"region"}).of(c.a2);if(n&&n!==c.a2)return n}}catch(e){}return fallback||c.name||iso3};
 const NS={level:"person",A:"",B:"",sel:[],metric:"news",bloc:false,full:false,cur:null};
@@ -883,10 +1396,11 @@ function network(isGeo){
   return `<section class="band"><div class="wrap">
     <p class="eyebrow">${esc(t(isGeo?"geo_eb":"nw2_eb"))}</p><h1>${esc(t(isGeo?"geo_h":"nw2_h"))}</h1><p class="lede">${esc(t(isGeo?"geo_lede":"nw2_lede"))}</p>
     <div class="netwin${NS.full?" full":""}" id="nw">
+      <div class="kpis kgtop" id="kg-top"></div>
       <div class="nwbar">
         <div class="srch"><input type="search" id="nt-q" placeholder="${esc(t("search_net"))}" dir="auto" autocomplete="off" aria-label="${esc(t("search_net"))}"><div class="sugg" id="nt-s" hidden></div></div>
         <label class="meta">${esc(t("lv"))} <select id="nt-lv">${["person","party","country"].map(l=>`<option value="${l}"${NS.level===l?" selected":""}>${esc(t("lv_"+l))}</option>`).join("")}</select></label>
-        <label class="meta">${esc(t("country"))} <select id="nt-cty"><option value="">—</option></select></label>
+        <label class="meta" id="nt-ctyl">${esc(t("country"))} <select id="nt-cty"><option value="">—</option></select></label>
         <button type="button" class="chip" id="nt-full" aria-pressed="${NS.full}">${esc(NS.full?t("shrink"):t("enlarge"))}</button>
       </div>
       <div class="nwbar" id="nt-grp">
@@ -894,12 +1408,21 @@ function network(isGeo){
         <span class="meta">${esc(t("gB"))}</span><div class="srch sm"><input id="nt-B" dir="auto" placeholder="${esc(t("any"))}" aria-label="${esc(t("gB"))}"><div class="sugg" id="nt-Bs" hidden></div></div>
       </div>
       <div class="nwbar" id="nt-geo" hidden>
-        <label class="meta">${esc(t("mt"))} <select id="nt-mt">${["news","issues","un","border","lang","dist","trade","war"].map(m=>`<option value="${m}"${NS.metric===m?" selected":""}>${esc(t("mt_"+m))}</option>`).join("")}</select></label>
+        <label class="meta">${esc(t("nt_mt"))} <select id="nt-mt">${["news","issues","un","border","lang","dist","trade","war"].map(m=>`<option value="${m}"${NS.metric===m?" selected":""}>${esc(t("mt_"+m))}</option>`).join("")}</select></label>
         <label class="meta"><input type="checkbox" id="nt-bloc"${NS.bloc?" checked":""}> ${esc(t("bloc"))}</label>
         <span class="meta" id="nt-sel"></span>
       </div>
       <div class="chips" id="nt-k"></div>
-      <div class="netgrid"><div class="nwcanvas"><svg id="nt-g" viewBox="0 0 760 620" role="img"></svg><div class="key" id="nt-key"></div></div><div id="nt-i"><p class="note">${esc(t("net_loading"))}</p></div></div>
+      <div class="kgws" id="kg-ws">
+        <aside class="kgf" id="kg-f" aria-label="${esc(t("kg_f_types"))}"></aside>
+        <div class="kgmid">
+          <div class="kgact" id="kg-act"></div>
+          <div class="kgc" id="kg-c"><p class="note kgmsg">${esc(t("net_loading"))}</p></div>
+          <div class="nwcanvas" id="nt-map" hidden><svg id="nt-g" viewBox="0 0 760 620" role="img"></svg><div class="key" id="nt-key"></div></div>
+          <div class="kgkey" id="kg-key"></div><p class="note" id="kg-cap"></p>
+        </div>
+        <div id="nt-i" class="kgr"><p class="note">${esc(t("net_loading"))}</p></div>
+      </div>
     </div>
     <p class="note" style="margin-top:12px">${esc(t("net_note"))}</p>
   </div></section>`;
@@ -947,9 +1470,9 @@ function netUI(){
     input.oninput=run;input.onfocus=run;
     input.onkeydown=e=>{if(e.key==="Enter"){const b=box.querySelector("[data-id]");if(b){box.hidden=true;onpick(b.dataset.id)}}if(e.key==="Escape")box.hidden=true};
     box.onclick=e=>{const b=e.target.closest("[data-id]");if(b){box.hidden=true;onpick(b.dataset.id)}}};
-  finder($("#nt-q"),$("#nt-s"),()=>true,id=>{$("#nt-q").value="";location.hash="#"+(NS.geo?"geo":"network")+"/"+encodeURIComponent(id)});
+  finder($("#nt-q"),$("#nt-s"),()=>true,id=>{$("#nt-q").value="";NS.kgScope="ego";NS.kgSel=null;NS.kgSelE=null;location.hash="#"+(NS.geo?"geo":"network")+"/"+encodeURIComponent(id)});
   const grp=n=>n.kind==="party"||n.kind==="organization"||n.kind==="country"||n.kind==="group";
-  const setG=(k,id)=>{NS[k]=id;NETAGG={};$("#nt-"+k).value=id?nodeName(byId.get(id)):"";render()};
+  const setG=(k,id)=>{NS[k]=id;NETAGG={};NS.kgSel=null;NS.kgSelE=null;$("#nt-"+k).value=id?nodeName(byId.get(id)):"";render()};
   finder($("#nt-A"),$("#nt-As"),grp,id=>setG("A",id));finder($("#nt-B"),$("#nt-Bs"),grp,id=>setG("B",id));
   $("#nt-A").onchange=()=>{if(!$("#nt-A").value)setG("A","")};$("#nt-B").onchange=()=>{if(!$("#nt-B").value)setG("B","")};
   if(NS.A)$("#nt-A").value=nodeName(byId.get(NS.A));if(NS.B)$("#nt-B").value=nodeName(byId.get(NS.B));
@@ -962,7 +1485,7 @@ function netUI(){
   $("#nt-cty").onchange=e=>{const k=e.target.value;if(!k)return;NS.level="country";$("#nt-lv").value="country";NS.sel=["C:"+k];render()};
   $("#nt-mt").onchange=e=>{NS.metric=e.target.value;render()};
   $("#nt-bloc").onchange=e=>{NS.bloc=e.target.checked;render()};
-  $("#nt-full").onclick=()=>{NS.full=!NS.full;$("#nw").classList.toggle("full",NS.full);$("#nt-full").textContent=NS.full?t("shrink"):t("enlarge");$("#nt-full").setAttribute("aria-pressed",NS.full)};
+  $("#nt-full").onclick=()=>{NS.full=!NS.full;$("#nw").classList.toggle("full",NS.full);$("#nt-full").textContent=NS.full?t("shrink"):t("enlarge");$("#nt-full").setAttribute("aria-pressed",NS.full);if(NS.level!=="country")kgRender()};
   document.onkeydown=e=>{if(e.key==="Escape"&&NS.full)$("#nt-full").click()};
   const pick=id=>{location.hash="#"+(NS.geo?"geo":"network")+"/"+encodeURIComponent(id)};
   $("#nt-i").onclick=e=>{const a=e.target.closest("[data-go]");if(a){e.preventDefault();pick(a.dataset.go)}const d=e.target.closest("[data-drill]");if(d){e.preventDefault();drill(d.dataset.drill)}};
@@ -971,13 +1494,14 @@ function netUI(){
   render();
   function focusAt(level){const n=byId.get(NS.cur);const l=lift(n,level);return l[0]||NS.cur}
   function render(){
-    $("#nt-geo").hidden=NS.level!=="country";
-    const zb=document.querySelector(".nwcanvas .zoom");if(zb)zb.hidden=NS.level!=="country";
-    if(NS.level==="country")return mapView();
-    const id=focusAt(NS.level),n=byId.get(id)||byId.get(NS.cur);
-    const {adj}=aggregate(NS.level);
-    const ties=(adj.get(n.id)||[]).slice().sort((a,b)=>b.r.n-a.r.n);
-    draw(n,ties.slice(0,40));info(n,ties);
+    const isMap=NS.level==="country";
+    $("#nt-geo").hidden=!isMap;$("#nt-k").hidden=!isMap;$("#nt-ctyl").hidden=!isMap;$("#nt-map").hidden=!isMap;
+    ["#kg-f","#kg-c","#kg-act","#kg-key","#kg-cap"].forEach(s=>$(s).hidden=isMap);$("#kg-ws").classList.toggle("map",isMap);
+    const zb=document.querySelector(".nwcanvas .zoom");if(zb)zb.hidden=!isMap;
+    $("#kg-top").innerHTML=kgTopHtml();
+    if(isMap)return mapView();
+    if(!window.KG){$("#kg-c").innerHTML=`<p class="note kgmsg">${esc(t("loadErr","js/kg.js"))}</p>`;return}
+    kgRender();
   }
   function kindLabel(n){
     if(n.kind==="person"&&n.info.terms){const tm=n.info.terms[0],p=byId.get(`IL:party:${tm.faction_id}`);return `${t("role_mk")} · ${p?nodeName(p):""} · ${t("kn",tm.knesset)}`}
@@ -1227,24 +1751,7 @@ AC.open=AC.open||new Set();
 function aSec(id,title,summary,body){
   return `<details class="asec" data-sec="${esc(id)}"${AC.open.has(id)?" open":""}><summary><span class="asec-t">${esc(title)}</span>${summary?` <span class="meta">${esc(summary)}</span>`:""}</summary><div class="asec-b">${body}</div></details>`;
 }
-/* the small network window: the actor in the middle, its strongest ties around it; click a dot to open that actor */
-function aNet(r){
-  let N=(r.net||[]).slice();
-  if(!N.length){N=[...(r.affiliations||[]).map(a=>({o:a.id,on:{orig:a.name},k:a.kind,e:"member",w:5})),...(r.ties||[]).map(x=>({o:x.o,on:{orig:x.on},e:"reported",w:x.n||1}))];
-    const seen=new Set();N=N.filter(x=>!seen.has(x.o)&&seen.add(x.o)).slice(0,20)}
-  if(!N.length)return `<div class="anet"><p class="note">${esc(t("a_net_none"))}</p></div>`;
-  const big=AC.netBig,W=big?760:360,H=big?520:260,cx=W/2,cy=H/2,mx=Math.max(...N.map(x=>x.w)),R=Math.min(W,H)/2-(big?60:34);
-  const nm=o=>{o=o||{};return o[lang]||o.en||o.he||o.orig||"?"};
-  const pts=N.map((x,i)=>{const a=-Math.PI/2+2*Math.PI*i/N.length,rr=R*(0.62+0.38*(1-x.w/mx));return [cx+rr*Math.cos(a),cy+rr*Math.sin(a),x]});
-  const lab=big?N.length:Math.min(8,N.length);
-  const kinds=[...new Set(N.map(x=>x.e))];
-  return `<div class="anet${big?" big":""}"><div class="anet-bar"><span class="meta">${esc(t("a_net"))} · ${esc(tf("a_net_n",{n:nf(N.length)}))}</span><button type="button" class="chip" id="a-netbig">${esc(big?t("a_shrink"):t("a_enlarge"))}</button></div>
-  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(t("a_net"))}">`+
-   pts.map(([x,y,n])=>`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(${NK[n.e]||"--rule"})" stroke-opacity=".6" stroke-width="${(0.6+2.4*n.w/mx).toFixed(2)}"/>`).join("")+
-   pts.map(([x,y,n],i)=>`<a href="#a/${encodeURIComponent(n.o)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n.k==="party"||n.k==="country"?6:4.5}" fill="var(${NK[n.e]||"--mute"})"><title>${esc(nm(n.on))} · ${esc(t("k_"+n.e))}</title></circle>${i<lab?`<text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" font-size="${big?11:9.5}" text-anchor="middle" fill="currentColor" dir="auto">${esc(nm(n.on).slice(0,28))}</text>`:""}</a>`).join("")+
-   `<circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/></svg>
-  <p class="meta">${kinds.map(k=>`<span style="color:var(${NK[k]||"--mute"})">■</span> ${esc(t("k_"+k))}`).join(" &nbsp; ")}</p></div>`;
-}
+/* the network window: an interactive ego network from js/kg.js (aNet, aNetBind in the knowledge-graph block) */
 function aNames(r){
   const want=[...new Set([...(r.langs||[]),"en",lang])];
   return `<p class="meta" id="a-names">${esc(t("a_names"))}: `+want.map(l=>`<span><span class="meta">${esc(langName(l))}:</span> ${r.names[l]?`<span dir="auto" lang="${esc(l)}">${esc(r.names[l])}</span>`:`<span class="meta">${esc(t("a_notr"))}</span>`}</span>`).join(" · ")+
@@ -1359,8 +1866,7 @@ function actRender(r){
   const F=$("#a-f");if(F)F.onchange=()=>lists(F.value);
   const M=$("#a-more");if(M)M.onclick=()=>{AC.issuesAll=!AC.issuesAll;actRender(r)};
   document.querySelectorAll("#a-body [data-lvl]").forEach(b=>b.onclick=()=>{AC.lvl=b.dataset.lvl;actRender(r)});
-  const B=$("#a-netbig");if(B)B.onclick=()=>{AC.netBig=!AC.netBig;actRender(r)};
-  if(ty==="country")aCountryBasic(r);
+  if(ty==="country")aCountryBasic(r);else aNetBind(r);
 }
 
 /* ---------------------------------------------------------------- method */
@@ -1757,7 +2263,7 @@ window.addEventListener("hashchange",()=>route());
 Promise.all([load("knesset.json"),load("sources.json").catch(()=>null),load("i18n.json").catch(()=>null)]).then(([k,s,tr])=>{D.k=k;D.s=s;D.t=tr;resetTr();
   applyLang(lang);route();
   fetch("data/actors/index.json",{method:"HEAD"}).then(r=>{if(r.ok)$("#nav-a").hidden=false}).catch(()=>{});
-  load("evidence.json").then(e=>{D.e=e;if((location.hash||"")==="#news"&&$("#elist"))evidence(e)}).catch(()=>{});
+  load("evidence.json").then(e=>{D.e=e;if((location.hash||"")==="#news"&&$("#elist"))evidence(e);if($("#kg-c")&&NET&&NS.level!=="country")kgRender()}).catch(()=>{});
 }).catch(e=>{$("#main").innerHTML=`<section class="band"><div class="wrap"><p class="note">${esc(t("loadErr",e.message))}</p></div></section>`});
 }
 </script>

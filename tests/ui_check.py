@@ -1,0 +1,78 @@
+"""Browser checks for the site in all four languages: every view loads without script errors, the network workspace
+and the actor ego network draw, evidence opens, no new interface key is left untranslated, Hebrew and Arabic are
+right-to-left, and the new panels do not overflow a phone screen.
+
+Run from the repository root:  python3 tests/ui_check.py   (needs `pip install playwright` and a Chromium/Chrome;
+set CHROME=/path/to/chrome if Playwright's own browser is not installed)."""
+import asyncio, os, re, sys, threading, functools, http.server, socketserver
+from playwright.async_api import async_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LANGS = ["en", "he", "ru", "ar"]
+VIEWS = ["#overview", "#pol", "#poll", "#forecasts", "#news", "#geo", "#method", "#a", "#a/IL%3Amk%3A965", "#network/IL%3Amk%3A965"]
+KEY = re.compile(r"\b(kg|nt)_[a-z0-9_]+\b")
+IGNORE = ("Failed to load resource", "fonts.g")   # web fonts are blocked in some sandboxes; a 404 for optional files is handled by the site
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    h = functools.partial(Quiet, directory=ROOT)
+    s = socketserver.TCPServer(("127.0.0.1", 0), h)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, s.server_address[1]
+
+async def main():
+    srv, port = serve()
+    base = f"http://127.0.0.1:{port}/"
+    fails = []
+    async with async_playwright() as p:
+        kw = {"executable_path": os.environ["CHROME"]} if os.environ.get("CHROME") else {}
+        b = await p.chromium.launch(args=["--no-sandbox"], **kw)
+        for lang in LANGS:
+            pg = await b.new_page(viewport={"width": 1400, "height": 1000})
+            errs = []
+            pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
+            pg.on("console", lambda m: errs.append("console: " + m.text) if m.type == "error" and not any(x in m.text for x in IGNORE) else None)
+            for v in VIEWS:
+                await pg.goto(base + f"?lang={lang}{v}")
+                await pg.wait_for_timeout(2500 if not v.startswith(("#network", "#a/")) else 6000)
+                text = await pg.inner_text("main")
+                keys = sorted(set(m.group(0) for m in KEY.finditer(text)))
+                if keys: fails.append(f"{lang} {v}: untranslated keys {keys[:5]}")
+                d = await pg.evaluate("document.documentElement.dir")
+                if d != ("rtl" if lang in ("he", "ar") else "ltr"): fails.append(f"{lang} {v}: dir={d}")
+                if v.startswith("#network"):
+                    n = await pg.evaluate("document.querySelectorAll('#kg-c .kn').length")
+                    if n < 10: fails.append(f"{lang} network: only {n} actors drawn")
+                    await pg.evaluate("document.querySelector('#nt-i [data-kge]').click()")
+                    await pg.wait_for_timeout(600)
+                    if await pg.evaluate("!document.querySelector('#nt-i .kgrec')"): fails.append(f"{lang} network: evidence panel did not open")
+                    for tab in ("struct", "time"):
+                        await pg.click(f"[data-tab={tab}]"); await pg.wait_for_timeout(800)
+                        t2 = await pg.inner_text("#nt-i")
+                        if KEY.search(t2): fails.append(f"{lang} network {tab}: untranslated key")
+                    await pg.click("[data-pre^=votes]"); await pg.wait_for_timeout(2500)
+                    n = await pg.evaluate("document.querySelectorAll('#kg-c .kn').length")
+                    if n < 100: fails.append(f"{lang} voting communities: {n} MKs drawn")
+                    for lv in ("party", "country", "person"):
+                        await pg.select_option("#nt-lv", lv); await pg.wait_for_timeout(2500)
+                    if await pg.evaluate("document.querySelectorAll('#kg-c .kn').length") < 10: fails.append(f"{lang} network: level switch broke the graph")
+                if v.startswith("#a/"):
+                    n = await pg.evaluate("document.querySelectorAll('#a-net .kn').length")
+                    if n < 10: fails.append(f"{lang} profile: only {n} actors in the ego network")
+                    await pg.evaluate("document.querySelector('#a-net .kh').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))")
+            for e in errs: fails.append(f"{lang}: {e}")
+            await pg.close()
+            # phone width: the new panels must not push the page sideways
+            ph = await b.new_page(viewport={"width": 390, "height": 800})
+            for v in ("#network/IL%3Amk%3A965", "#a/IL%3Amk%3A965"):
+                await ph.goto(base + f"?lang={lang}{v}"); await ph.wait_for_timeout(5000)
+                wide = await ph.evaluate("[...document.querySelectorAll('#kg-ws, #kg-ws *, #a-net, #a-net *, #kg-top')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>window.innerWidth+1||r.left<-1)}).map(e=>e.id||e.className).slice(0,3)")
+                if wide: fails.append(f"{lang} {v} (390px): overflows {wide}")
+            await ph.close()
+        await b.close()
+    srv.shutdown()
+    print("\n".join(fails) if fails else f"ok: {len(LANGS)} languages x {len(VIEWS)} views, network, profile and phone checks passed")
+    sys.exit(1 if fails else 0)
+
+asyncio.run(main())
