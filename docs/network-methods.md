@@ -80,6 +80,16 @@ agreement share of at least 0.99. A missing pair is therefore not evidence of di
   a profile, 120 enlarged). **Second degree:** actors tied to the shown direct neighbours, ranked by how many shown
   neighbours connect to them, then by evidence; the top 120 are shown (50 on a profile). The caption always states
   how many were shown out of how many exist.
+- **Depth 3 and 4** (the old app's connection depth): each further degree adds the actors tied to the ones shown at
+  the degree before, ranked the same way (how many shown actors connect to them, then evidence), at most 120 per
+  degree. **Maximum actors** caps the drawing (2–350; empty = the caps above). **Ties per actor** follows at most
+  that many ties from each actor to actors not yet shown, strongest first (1–50; empty = all).
+- **Shift-click an actor** adds its neighbours (at most the ties-per-actor setting, else 12) to the drawing around
+  one actor; the added actors are cleared when the focus changes.
+- **Destination ("find a connection to…"):** every shortest chain of ties that pass the filters from the focus to
+  the chosen actor, up to 6 ties long and at most 80 actors (or the maximum actors setting). Found by breadth-first
+  search over the filtered ties; ties are not weighted, so "shortest" means fewest ties, not strongest.
+- **Actors on the drawing:** a list of every actor drawn, linked to its profile when it has one.
 - **Whole filtered network:** every tie that passes the filters. Above 700 actors it is not drawn; the page asks for
   narrower filters.
 - **Parties and organisations level:** each actor's records are drawn on the party or organisation named in its
@@ -132,3 +142,6 @@ in this network, not power, influence or control.** Around one actor that actor 
 - Co-mention ties (none extracted).
 - Party alignment *across* terms (factions get new ids each term; matching them by name would merge actors).
 - Snapshots of news ties before the earliest claims, and any claim that a relationship ended.
+- The old app's "show former ties", "include unreviewed", evidence-status minimum, node size by offices held and
+  photos (no end dates on news ties, no review status or confidence on public records, no offices or photos on
+  network nodes); the evidence minimum here counts independent claims instead.

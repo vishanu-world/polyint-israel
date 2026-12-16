@@ -204,52 +204,119 @@
     return (v.layer === "institutional" ? 3e6 : v.layer === "legislative" ? 2e6 : 0) + (v.nClaims || v.recs.length);
   }
 
-  /** An ego network: the focus, its direct ties and, at depth 2, the actors reached through them.
-      Second-degree actors are ranked by how many shown first-degree actors connect to them, then by evidence. */
+  /** An ego network: the focus, its direct ties and, at each further degree (up to 4), the actors reached through
+      the ones already shown. Each further degree is ranked by how many shown actors connect to it, then by evidence.
+      opt: depth 1-4; cap1 = most direct ties shown; cap2 = most actors added at each further degree; max = most
+      actors in all; fan = at most this many ties followed from each actor (strongest first; 0 = all). */
   function ego(G, focus, F, opt) {
-    opt = Object.assign({ depth: 1, cap1: 80, cap2: 120 }, opt || {});
+    opt = Object.assign({ depth: 1, cap1: 80, cap2: 120, max: 0, fan: 0 }, opt || {});
     if (!G.nodes.has(focus)) return emptyView();
     const keep = new Set([focus]);
-    const first = new Map();   // neighbour -> [view edges]
     const views = new Map();
     const viewOf = B => { if (views.has(B.id)) return views.get(B.id); const p = passBundle(G, B, F);
       const v = p ? Object.assign({ id: B.id, a: B.a, b: B.b, type: B.type, layer: B.layer, all: B.recs.length }, p) : null;
       if (v) v.w = edgeWeight(B.type, v.recs, v.nClaims); views.set(B.id, v); return v; };
-    for (const B of (G.adj.get(focus) || [])) {
-      const v = viewOf(B); if (!v) continue;
-      const o = B.a === focus ? B.b : B.a;
-      if (!passNode(G, o, F, keep)) continue;
-      if (!first.has(o)) first.set(o, []);
-      first.get(o).push(v);
-    }
-    const score1 = o => Math.max(...first.get(o).map(bundleRank)) + first.get(o).length;
-    const firstAll = [...first.keys()].sort((a, b) => score1(b) - score1(a) || (a < b ? -1 : 1));
-    const firstIds = firstAll.slice(0, opt.cap1);
-    const shown = new Set([focus, ...firstIds]);
-    const hop = new Map([[focus, 0], ...firstIds.map(id => [id, 1])]);
-    let secondTotal = 0;
-    if (opt.depth >= 2) {
-      const cand = new Map();   // id -> {via:Set, ev}
-      for (const m of firstIds) for (const B of (G.adj.get(m) || [])) {
-        const o = B.a === m ? B.b : B.a;
-        if (shown.has(o)) continue;
-        const v = viewOf(B); if (!v || !passNode(G, o, F, keep)) continue;
-        let c = cand.get(o); if (!c) { c = { via: new Set(), ev: 0 }; cand.set(o, c); }
-        c.via.add(m); c.ev += v.nClaims || v.recs.length;
+    const ties = (id, skip) => {   // id's passing ties to actors not yet shown that pass the filter, strongest first, cut to the fan-out
+      const by = new Map();
+      for (const B of (G.adj.get(id) || [])) {
+        const o = B.a === id ? B.b : B.a;
+        if (skip && skip.has(o)) continue;
+        const v = viewOf(B); if (!v) continue;
+        if (!passNode(G, o, F, keep)) continue;
+        if (!by.has(o)) by.set(o, []);
+        by.get(o).push(v);
       }
-      secondTotal = cand.size;
+      const sc = o => Math.max(...by.get(o).map(bundleRank)) + by.get(o).length;
+      const out = [...by.keys()].sort((a, b) => sc(b) - sc(a) || (a < b ? -1 : 1)).map(o => [o, by.get(o)]);
+      return opt.fan > 0 ? out.slice(0, opt.fan) : out;
+    };
+    const first = ties(focus);
+    const room = () => opt.max > 0 ? Math.max(0, opt.max - shown.size) : Infinity;
+    const shown = new Set([focus]);
+    const firstIds = first.map(x => x[0]).slice(0, Math.min(opt.cap1, opt.max > 0 ? opt.max - 1 : Infinity));
+    firstIds.forEach(id => shown.add(id));
+    const hop = new Map([[focus, 0], ...firstIds.map(id => [id, 1])]);
+    let frontier = firstIds, secondTotal = 0, further = 0;
+    for (let d = 2; d <= Math.min(4, opt.depth); d++) {
+      const cand = new Map();   // id -> {via:Set, ev}
+      for (const m of frontier) for (const [o, vs] of ties(m, shown)) {
+        if (shown.has(o)) continue;
+        let c = cand.get(o); if (!c) { c = { via: new Set(), ev: 0 }; cand.set(o, c); }
+        c.via.add(m); for (const v of vs) c.ev += v.nClaims || v.recs.length;
+      }
+      if (d === 2) secondTotal = cand.size; else further += cand.size;
       const order = [...cand.entries()].sort((x, y) => y[1].via.size - x[1].via.size || y[1].ev - x[1].ev || (x[0] < y[0] ? -1 : 1));
-      for (const [id] of order.slice(0, opt.cap2)) { shown.add(id); hop.set(id, 2); }
+      frontier = order.slice(0, Math.min(opt.cap2, room())).map(x => x[0]);
+      frontier.forEach(id => { shown.add(id); hop.set(id, d); });
+      if (!frontier.length) break;
     }
-    // every passing bundle among the shown actors (so ties between neighbours are visible too)
+    return Object.assign(viewFrom(G, shown, viewOf), { hop, focus, total1: first.length, shown1: firstIds.length, total2: secondTotal,
+      shown2: shown.size - 1 - firstIds.length, further });
+  }
+  /** Every passing bundle among the shown actors (so ties between neighbours are visible too). */
+  function viewFrom(G, shown, viewOf) {
     const edges = [];
     for (const id of shown) for (const B of (G.adj.get(id) || [])) {
       if (B.a !== id) continue;   // visit each bundle once, from its smaller end
       if (!shown.has(B.b)) continue;
       const v = viewOf(B); if (v) edges.push(v);
     }
-    return { nodes: [...shown], hop, edges, focus, total1: first.size, shown1: firstIds.length, total2: secondTotal,
-      shown2: shown.size - 1 - firstIds.length };
+    return { nodes: [...shown], edges };
+  }
+  function viewMaker(G, F) {
+    const views = new Map();
+    return B => { if (views.has(B.id)) return views.get(B.id); const p = passBundle(G, B, F);
+      const v = p ? Object.assign({ id: B.id, a: B.a, b: B.b, type: B.type, layer: B.layer, all: B.recs.length }, p) : null;
+      if (v) v.w = edgeWeight(B.type, v.recs, v.nClaims); views.set(B.id, v); return v; };
+  }
+  /** Add the neighbours of some shown actors to a view (shift-click "add its neighbours"): at most `fan` each. */
+  function expand(G, view, ids, F, fan) {
+    const viewOf = viewMaker(G, F), shown = new Set(view.nodes), hop = new Map(view.hop || []), keep = new Set(ids);
+    for (const id of ids) {
+      if (!G.nodes.has(id)) continue;
+      if (!shown.has(id)) { shown.add(id); hop.set(id, 9); }
+      const by = new Map();
+      for (const B of (G.adj.get(id) || [])) { const v = viewOf(B); if (!v) continue; const o = B.a === id ? B.b : B.a;
+        if (!passNode(G, o, F, keep)) continue; by.set(o, Math.max(by.get(o) || 0, bundleRank(v))); }
+      [...by.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, fan > 0 ? fan : 12)
+        .forEach(([o]) => { if (!shown.has(o)) { shown.add(o); hop.set(o, 9); } });
+    }
+    return Object.assign({}, view, viewFrom(G, shown, viewOf), { hop, added: shown.size - view.nodes.length });
+  }
+  /** How two actors connect: every shortest chain of passing ties between them, up to maxHops ties long.
+      Returns the actors and ties on those chains (at most `max` actors), or {none:true}. */
+  function path(G, from, to, F, maxHops, max) {
+    maxHops = maxHops || 6; max = max || 80;
+    if (!G.nodes.has(from) || !G.nodes.has(to)) return { none: true, nodes: [], edges: [] };
+    const viewOf = viewMaker(G, F), keep = new Set([from, to]);
+    const dist = new Map([[from, 0]]), pred = new Map();
+    let level = [from];
+    while (level.length && !dist.has(to)) {
+      const next = [];
+      const d = dist.get(level[0]);
+      if (d >= maxHops) break;
+      for (const id of level) for (const B of (G.adj.get(id) || [])) {
+        const o = B.a === id ? B.b : B.a;
+        if (dist.has(o) && dist.get(o) <= d) continue;
+        if (!passNode(G, o, F, keep) || !viewOf(B)) continue;
+        if (!dist.has(o)) { dist.set(o, d + 1); next.push(o); pred.set(o, []); }
+        pred.get(o).push([id, B]);
+      }
+      level = next;
+    }
+    if (!dist.has(to)) return { none: true, nodes: [], edges: [], hops: null };
+    const on = new Set([to]), eids = new Set(), stack = [to];
+    while (stack.length) {
+      const id = stack.pop();
+      for (const [p, B] of (pred.get(id) || [])) {
+        eids.add(B.id);
+        if (!on.has(p)) { if (on.size >= max) continue; on.add(p); stack.push(p); }
+      }
+    }
+    on.add(from);
+    const hop = new Map([...on].map(id => [id, dist.get(id)]));
+    const edges = [...eids].map(id => viewOf(G.bundles.get(id))).filter(v => v && on.has(v.a) && on.has(v.b));
+    return { nodes: [...on], edges, hop, focus: from, target: to, hops: dist.get(to), path: true };
   }
   function emptyView() { return { nodes: [], hop: new Map(), edges: [], focus: null, total1: 0, shown1: 0, total2: 0, shown2: 0 }; }
 
@@ -545,6 +612,6 @@
   const bestClass = v => v.layer === "institutional" ? "official" : v.layer === "legislative" ? "official_derived" : (v.type === "co_mention" ? "co_mention" : "auto");
 
   return { LAYERS, TYPES, TYPE_ORDER, CLASSES, SOURCE_GROUPS, KINDS, PRED_TYPE, typeOf, layerOf, recordClass, isoDate, claimIndex,
-    build, attachEvidence, defaultFilter, passBundle, passNode, kindOf, ego, whole, analyse, layout, hash, terms, compareTerms,
+    build, attachEvidence, defaultFilter, passBundle, passNode, kindOf, ego, expand, path, whole, analyse, layout, hash, terms, compareTerms,
     factionAgreement, monthly, span, termCommunities, evidenceFor, bestClass, edgeWeight, _internal: { simple, betweenness, harmonic, louvain, components } };
 });

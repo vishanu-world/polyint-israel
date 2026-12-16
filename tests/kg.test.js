@@ -243,3 +243,25 @@ test("real data: every news edge stays news, every claim resolves, no co-mention
   const tc = KG.termCommunities(G, "25");
   assert.ok(tc.communities >= 2 && tc.modularity > 0.3);
 });
+
+test("ego: further degrees, fan-out and a total cap", () => {
+  const chain = { nodes: ["a", "b", "c", "d", "e", "x", "y"].map(id => ({ id: "IL:mk:" + id, kind: "person", names: { en: id } })),
+    edges: [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["a", "x"], ["a", "y"]].map(([s, t]) =>
+      ({ s: "IL:mk:" + s, t: "IL:mk:" + t, kind: "reported", source: "news", p: "met_with", claims: ["k" + s + t] })) };
+  const G = KG.build(chain), F = KG.defaultFilter(), ids = v => v.nodes.map(x => x.slice(6)).sort().join("");
+  assert.equal(ids(KG.ego(G, "IL:mk:a", F, { depth: 1 })), "abxy");
+  assert.equal(ids(KG.ego(G, "IL:mk:a", F, { depth: 2 })), "abcxy");
+  const v4 = KG.ego(G, "IL:mk:a", F, { depth: 4 });
+  assert.equal(ids(v4), "abcdexy");
+  assert.equal(v4.hop.get("IL:mk:e"), 4);
+  assert.equal(KG.ego(G, "IL:mk:a", F, { depth: 4, fan: 1 }).nodes.length, 5);   // one tie followed from each actor
+  assert.equal(KG.ego(G, "IL:mk:a", F, { depth: 4, max: 4 }).nodes.length, 4);
+  const p = KG.path(G, "IL:mk:x", "IL:mk:e", F);
+  assert.equal(p.hops, 5);
+  assert.equal(ids(p), "abcdex");
+  assert.equal(p.edges.length, 5);
+  assert.ok(KG.path(G, "IL:mk:x", "IL:mk:e", F, 3).none);
+  const e = KG.expand(G, KG.ego(G, "IL:mk:a", F, { depth: 1 }), ["IL:mk:b"], F, 5);
+  assert.equal(ids(e), "abcxy");
+  assert.equal(e.added, 1);
+});
