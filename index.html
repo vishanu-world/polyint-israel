@@ -1927,25 +1927,26 @@ function openDrawer(r,id,ctx){
    and up to two compared actors (c1, c2) */
 function memL(M){let w=0,s=0;(M||[]).forEach(m=>{if(m[2]!=null){w+=m[3];s+=m[2]*m[3]}});return w?s/w:null}
 function axHtml(x,ctx){
-  const P=x.pts||[],M=(x.mem||[]).filter(m=>m[2]!=null),hist=M.length>20,W=440,X=v=>W/2+v*(W/2-28),yb=hist?58:30,H=yb+(M.length&&!hist?44:30);
+  const P=x.pts||[],M=(x.mem||[]).filter(m=>m[2]!=null),hist=M.length>20,W=440,X=v=>W/2+v*(W/2-28),yb=hist?66:40,H=yb+(M.length&&!hist?50:34);
   const own=P.filter(p=>p[3]===-1),mx=Math.max(1e-9,...P.map(p=>p[1]));
   let s=`<svg class="spec ax" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(t("pr_scale"))}">`;
   if(hist){const B=16,h=Array(B).fill(0);M.forEach(m=>h[Math.min(B-1,Math.floor((m[2]+1)/2*B))]++);const hm=Math.max(...h);
     s+=h.map((c,i)=>c?`<rect x="${(X(-1+i*2/B)+1).toFixed(1)}" y="${(yb-10-34*c/hm).toFixed(1)}" width="${(X(-1+2/B)-X(-1)-2).toFixed(1)}" height="${(34*c/hm).toFixed(1)}" fill="var(--plum)" opacity=".35"><title>${esc(tf("pr_bin",{n:nf(c),a:S2(-1+i*2/B),b:S2(-1+(i+1)*2/B)}))}</title></rect>`:"").join("")}
-  s+=`<line x1="${X(-1)}" x2="${X(1)}" y1="${yb}" y2="${yb}" stroke="var(--rule)" stroke-width="2"/>`+[-1,-.5,0,.5,1].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${yb-4}" y2="${yb+4}" stroke="var(--rule)"/><text x="${X(v)}" y="${yb+16}" font-size="10" text-anchor="middle" fill="currentColor">${v>0?"+"+v*2:v<0?"−"+(-v*2):"0"}</text>`).join("");
+  s+=`<line x1="${X(-1)}" x2="${X(1)}" y1="${yb}" y2="${yb}" stroke="var(--rule)" stroke-width="2"/>`+[-1,-.5,0,.5,1].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="${yb-4}" y2="${yb+4}" stroke="var(--rule)"/><text x="${X(v)}" y="${yb+28}" font-size="10" text-anchor="middle" fill="currentColor">${v>0?"+"+v*2:v<0?"−"+(-v*2):"0"}</text>`).join("");
   if(x.pos!=null&&x.spread!=null){const a=Math.max(-1,x.pos-x.spread),b=Math.min(1,x.pos+x.spread);s+=`<rect x="${X(a).toFixed(1)}" y="${yb-6}" width="${Math.max(1,X(b)-X(a)).toFixed(1)}" height="12" fill="var(--teal)" opacity=".12"/>`}
-  s+=(hist?own:P.filter(p=>p[3]<0)).map((p,i)=>`<circle class="itdot" data-it="${esc(p[4])}" tabindex="0" cx="${(X(p[0])+((i*13)%7)-3).toFixed(1)}" cy="${yb+((i*5)%9)-4}" r="${(2+3.5*Math.sqrt(p[1]/mx)).toFixed(1)}" fill="${p[2]?"var(--ink)":"var(--teal)"}" fill-opacity=".55"><title>${esc((p[2]?t("a_acts"):t("a_words"))+" · "+S2(p[0])+" · "+t("pr_weight")+" "+fx(p[1],2))}</title></circle>`).join("");
+  const bk=new Map(),dy=p=>{const k=Math.round(X(p[0])/7),n=bk.get(k)||0;bk.set(k,n+1);return n?(n%2?-1:1)*Math.min(16,Math.ceil(n/2)*6):0};
+  s+=(hist?own:P.filter(p=>p[3]<0)).slice().sort((a,b)=>b[1]-a[1]).map(p=>`<circle class="itdot" data-it="${esc(p[4])}" tabindex="0" cx="${X(p[0]).toFixed(1)}" cy="${yb+dy(p)}" r="${(2+3.5*Math.sqrt(p[1]/mx)).toFixed(1)}" fill="${p[2]?"var(--ink)":"var(--teal)"}" fill-opacity=".55"><title>${esc((p[2]?t("a_acts"):t("a_words"))+" · "+S2(p[0])+" · "+t("pr_weight")+" "+fx(p[1],2))}</title></circle>`).join("");
   const line=x.pos;
-  if(M.length&&!hist)s+=M.map((m,i)=>{const o=line!=null&&Math.abs(m[2]-line)>=.5;return `<a href="#a/${encodeURIComponent(m[0])}"><circle cx="${X(m[2]).toFixed(1)}" cy="${yb+30+((i*5)%9)-4}" r="4" fill="${o?"var(--plum)":"var(--teal)"}" fill-opacity=".6"><title>${esc(m[1]+" · "+S2(m[2])+(o?" · "+t("pr_outlier"):""))}</title></circle></a>`}).join("");
+  if(M.length&&!hist)s+=M.map((m,i)=>{const o=line!=null&&Math.abs(m[2]-line)>=.5;return `<a href="#a/${encodeURIComponent(m[0])}"><circle cx="${X(m[2]).toFixed(1)}" cy="${yb+42+((i*5)%9)-4}" r="4" fill="${o?"var(--plum)":"var(--teal)"}" fill-opacity=".6"><title>${esc(m[1]+" · "+S2(m[2])+(o?" · "+t("pr_outlier"):""))}</title></circle></a>`}).join("");
   if(hist&&line!=null)s+=M.filter(m=>Math.abs(m[2]-line)>=.5).map(m=>`<a href="#a/${encodeURIComponent(m[0])}"><circle cx="${X(m[2]).toFixed(1)}" cy="${yb-10}" r="3" fill="var(--plum)"><title>${esc(m[1]+" · "+S2(m[2])+" · "+t("pr_outlier"))}</title></circle></a>`).join("");
   const box=(v,txt,ttl,cls)=>`<g class="${cls}"><rect x="${(X(v)-7).toFixed(1)}" y="${yb-22}" width="14" height="13" rx="2" fill="var(--bg)" stroke="currentColor"/><text x="${X(v).toFixed(1)}" y="${yb-12}" font-size="10" text-anchor="middle" fill="currentColor">${txt}<title>${esc(ttl)}</title></text></g>`;
-  const Dp=x.own&&x.own.pos!=null&&M.length?x.own.pos:null,Lp=M.length?memL(M):null;
+  const Dp=x.own&&x.own.pos!=null&&M.length?x.own.pos:null,Lp=M.length>1?memL(M):null;
   if(Dp!=null)s+=box(Dp,"D",t("pr_D")+" "+S2(Dp),"dmk");
   if(Lp!=null)s+=box(Lp,"L",t("pr_L")+" "+S2(Lp),"lmk");
   if(ctx&&ctx.party&&ctx.party.pos!=null)s+=`<path d="M${X(ctx.party.pos).toFixed(1)} ${yb-7} l6 7 l-6 7 l-6 -7z" fill="none" stroke="var(--warn)" stroke-width="2"><title>${esc(ctx.party.name+" "+S2(ctx.party.pos))}</title></path>`;
   ((ctx&&ctx.cmp)||[]).forEach((c,i)=>{if(c.pos!=null)s+=`<a href="#a/${encodeURIComponent(c.id)}"><circle cx="${X(c.pos).toFixed(1)}" cy="${yb}" r="7" fill="none" stroke="var(--c${i+1})" stroke-width="3"><title>${esc(c.name+" "+S2(c.pos))}</title></circle></a>`});
   if(line!=null)s+=`<path d="M${X(line).toFixed(1)} ${yb-8} l-6 -10 h12z" fill="var(--warn)"><title>${esc(tf("pr_pos_line",{p:S2(line),s:fx((x.spread||0)*2,1)}))}</title></path>`;
-  s+=`<text x="${X(-1)}" y="${H-2}" font-size="10" fill="var(--plum)">${esc(t("sp_against"))}</text><text x="${X(1)}" y="${H-2}" font-size="10" text-anchor="end" fill="var(--teal)">${esc(t("sp_for"))}</text></svg>`;
+  s+=`<text x="${X(-1)-14}" y="11" font-size="10" fill="var(--plum)">${esc(t("sp_against"))}</text><text x="${X(1)+14}" y="11" font-size="10" text-anchor="end" fill="var(--teal)">${esc(t("sp_for"))}</text></svg>`;
   const cap=[line!=null?tf("pr_pos_line",{p:S2(line),s:fx((x.spread||0)*2,1)}):"",Dp!=null?"D "+S2(Dp):"",Lp!=null?"L "+S2(Lp):"",hist?tf("pr_hist",{n:nf(M.length)}):M.length?tf("gr_members_n",{n:nf(M.length)}):"",
     ctx&&ctx.party&&ctx.party.pos!=null?"◇ "+ctx.party.name+" "+S2(ctx.party.pos):"",...((ctx&&ctx.cmp)||[]).map(c=>c.name+" "+(c.pos!=null?S2(c.pos):t("pr_cmp_none")))].filter(Boolean);
   return s+`<p class="meta">${cap.map(esc).join(" · ")}</p>`+evBlock(x,ctx);
