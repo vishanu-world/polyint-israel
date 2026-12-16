@@ -9,8 +9,9 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["en", "he", "ru", "ar"]
-VIEWS = ["#overview", "#pol", "#poll", "#forecasts", "#news", "#geo", "#method", "#a", "#a/IL%3Amk%3A965", "#network/IL%3Amk%3A965"]
-KEY = re.compile(r"\b(kg|nt)_[a-z0-9_]+\b")
+VIEWS = ["#overview", "#pol", "#pol/people", "#pol/countries/ISR", "#poll", "#poll/groups", "#forecasts", "#news", "#geo", "#method", "#a",
+         "#a/IL%3Aparty%3A1113", "#a/IL%3Amk%3A965", "#network/IL%3Amk%3A965", "#/person/IL:mk:965"]
+KEY = re.compile(r"\b(kg|nt|pr|lb|dr|tr|gr|pp|dt|cat|sph)_[a-z0-9_]+\b")
 IGNORE = ("Failed to load resource", "fonts.g")   # web fonts are blocked in some sandboxes; a 404 for optional files is handled by the site
 
 def serve():
@@ -51,6 +52,13 @@ async def main():
                         await pg.click(f"[data-tab={tab}]"); await pg.wait_for_timeout(800)
                         t2 = await pg.inner_text("#nt-i")
                         if KEY.search(t2): fails.append(f"{lang} network {tab}: untranslated key")
+                    # the toolbar above the drawing must change the view (it once did nothing)
+                    await pg.click("[data-dstep='1']"); await pg.wait_for_timeout(2500)
+                    if await pg.evaluate("document.querySelector('#kg-depth').value") != "2": fails.append(f"{lang} network: depth + did nothing")
+                    n2 = await pg.evaluate("document.querySelectorAll('#kg-c .kn').length")
+                    if n2 <= n: fails.append(f"{lang} network: second degree added no actors ({n} -> {n2})")
+                    await pg.click("[data-dstep='-1']"); await pg.wait_for_timeout(1500)
+                    if await pg.evaluate("!document.querySelector('#kg-dir details')"): fails.append(f"{lang} network: no list of actors on the drawing")
                     await pg.click("[data-pre^=votes]"); await pg.wait_for_timeout(2500)
                     n = await pg.evaluate("document.querySelectorAll('#kg-c .kn').length")
                     if n < 100: fails.append(f"{lang} voting communities: {n} MKs drawn")
@@ -61,12 +69,25 @@ async def main():
                     n = await pg.evaluate("document.querySelectorAll('#a-net .kn').length")
                     if n < 10: fails.append(f"{lang} profile: only {n} actors in the ego network")
                     await pg.evaluate("document.querySelector('#a-net .kh').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))")
+                    if v.startswith("#a/IL%3Amk"):
+                        await pg.evaluate("document.querySelectorAll('#a-body details.asec').forEach(d=>d.open=true)")
+                        await pg.wait_for_timeout(500)
+                        if await pg.evaluate("document.querySelectorAll('svg.ax').length") < 1: fails.append(f"{lang} profile: no issue spectrum drawn")
+                        await pg.evaluate("document.querySelector('circle.itdot').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
+                        await pg.wait_for_timeout(800)
+                        if await pg.evaluate("!document.querySelector('#drawer') || document.querySelector('#drawer').hidden"): fails.append(f"{lang} profile: evidence drawer did not open")
+                        t3 = await pg.inner_text("#drawer")
+                        if KEY.search(t3): fails.append(f"{lang} drawer: untranslated key")
+                        await pg.keyboard.press("Escape")
+                if v.startswith("#/person/") and "#a/" not in pg.url: fails.append(f"{lang} old address {v} did not open the profile")
             for e in errs: fails.append(f"{lang}: {e}")
             await pg.close()
             # phone width: the new panels must not push the page sideways
             ph = await b.new_page(viewport={"width": 390, "height": 800})
-            for v in ("#network/IL%3Amk%3A965", "#a/IL%3Amk%3A965"):
+            for v in ("#network/IL%3Amk%3A965", "#a/IL%3Amk%3A965", "#pol/people", "#poll/groups"):
                 await ph.goto(base + f"?lang={lang}{v}"); await ph.wait_for_timeout(5000)
+                sw = await ph.evaluate("document.documentElement.scrollWidth")
+                if sw > 391: fails.append(f"{lang} {v} (390px): page is {sw}px wide")
                 wide = await ph.evaluate("[...document.querySelectorAll('#kg-ws, #kg-ws *, #a-net, #a-net *, #kg-top')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>window.innerWidth+1||r.left<-1)}).map(e=>e.id||e.className).slice(0,3)")
                 if wide: fails.append(f"{lang} {v} (390px): overflows {wide}")
             await ph.close()
