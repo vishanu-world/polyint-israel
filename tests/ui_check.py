@@ -103,6 +103,14 @@ async def main():
         await b.close()
     srv.shutdown()
     print("\n".join(fails) if fails else f"ok: {len(LANGS)} languages x {len(VIEWS)} views, network, profile and phone checks passed")
+    if os.environ.get("GITHUB_ACTIONS"):          # annotations are readable without signing in to GitHub; logs are not
+        for f in fails[:40]:
+            print("::error title=site check::" + f.replace("%", "%25").replace("\r", "").replace("\n", " "))
     sys.exit(1 if fails else 0)
 
-asyncio.run(main())
+try:
+    asyncio.run(main())
+except Exception as e:                            # a crash (e.g. a timeout) must say where, in the annotations too
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::error title=site check crashed::" + repr(e)[:900].replace("\n", " "))
+    raise
