@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["en", "he", "ru", "ar"]
-VIEWS = ["#world", "#world/ISR", "#hop/C%3AISR/C%3AQAT", "#research/How%20is%20Iran%20connected%20to%20Qatar%3F", "#coverage", "#overview", "#pol", "#pol/people", "#pol/countries/ISR", "#poll", "#poll/groups", "#forecasts", "#news", "#geo", "#method", "#a",
+VIEWS = ["#world", "#world/ISR", "#hop/C%3AIRN/C%3AUSA", "#research/How%20is%20Iran%20connected%20to%20Qatar%3F", "#coverage", "#overview", "#pol", "#pol/people", "#pol/countries/ISR", "#poll", "#poll/groups", "#forecasts", "#news", "#geo", "#method", "#a",
          "#a/IL%3Aparty%3A1113", "#a/IL%3Amk%3A965", "#network/IL%3Amk%3A965", "#/person/IL:mk:965"]
 KEY = re.compile(r"\b(kg|nt|pr|lb|dr|tr|gr|pp|dt|cat|sph)_[a-z0-9_]+\b")
 IGNORE = ("Failed to load resource", "fonts.g")   # web fonts are blocked in some sandboxes; a 404 for optional files is handled by the site
@@ -79,6 +79,15 @@ async def main():
                         t3 = await pg.inner_text("#drawer")
                         if KEY.search(t3): fails.append(f"{lang} drawer: untranslated key")
                         await pg.keyboard.press("Escape")
+                if v.startswith("#hop/"):
+                    # every kind of click target opens its evidence: a direct relation, a path step, a drawn node, a list node
+                    await pg.wait_for_timeout(2500)
+                    for sel, want in (("[data-d]", "outlet"), ("[data-p]", "upport"), (".px-pg [data-node]", "relations in this graph"),
+                                      ("[data-se]", "upport"), (".px-chain [data-node]", "relations in this graph")):
+                        if not await pg.query_selector(sel): fails.append(f"{lang} hop: nothing to click for {sel}"); continue
+                        await pg.evaluate(f"document.querySelector({sel!r}).dispatchEvent(new MouseEvent('click',{{bubbles:true}}))")
+                        await pg.wait_for_timeout(400)
+                        if want not in await pg.inner_text("#hp-ev"): fails.append(f"{lang} hop: {sel} did not open its evidence")
                 if v.startswith("#/person/") and "#a/" not in pg.url: fails.append(f"{lang} old address {v} did not open the profile")
             for e in errs: fails.append(f"{lang}: {e}")
             await pg.close()
@@ -91,6 +100,15 @@ async def main():
                 wide = await ph.evaluate("[...document.querySelectorAll('#kg-ws, #kg-ws *, #a-net, #a-net *, #kg-top')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>window.innerWidth+1||r.left<-1)}).map(e=>e.id||e.className).slice(0,3)")
                 if wide: fails.append(f"{lang} {v} (390px): overflows {wide}")
             await ph.close()
+        # the Polina console: loads, lists research-agent questions, opens one with its citations
+        pc = await b.new_page(viewport={"width": 1400, "height": 1000}); perr = []
+        pc.on("pageerror", lambda e: perr.append(str(e)))
+        await pc.goto(base + "polina.html"); await pc.wait_for_timeout(3000)
+        if await pc.evaluate("document.querySelectorAll('#qs [data-q]').length") < 1: fails.append("polina.html: no research questions listed")
+        if "Citations" not in await pc.inner_text("#ans") and "Abstained" not in await pc.inner_text("#ans"): fails.append("polina.html: no answer shown")
+        if await pc.evaluate("document.querySelectorAll('#runsx tr').length") < 3: fails.append("polina.html: runs table empty")
+        fails += [f"polina.html: {e}" for e in perr]
+        await pc.close()
         await b.close()
     srv.shutdown()
     print("\n".join(fails) if fails else f"ok: {len(LANGS)} languages x {len(VIEWS)} views, network, profile and phone checks passed")

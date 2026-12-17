@@ -139,14 +139,19 @@ function graph(){
   const cm=IN.entity_country||{},canon=id=>cm[id]?"C:"+cm[id]:id;
   const N=new Map(),A=new Map(),E=[],claim=new Map();
   EV.claims.forEach(c=>claim.set(c.id,c));
-  for(const x of EV.entities){const id=canon(x.id);if(!N.has(id))N.set(id,{id,n:x.n,ty:x.ty,m:x.m||0,al:x.al||[],src:x.id});else{const o=N.get(id);o.m+=x.m||0;o.al=o.al.concat(x.al||[])}}
+  for(const x of EV.entities){const id=canon(x.id);if(!N.has(id))N.set(id,{id,n:x.n,ty:x.ty,m:x.m||0,al:x.al||[],src:x.id,cl:x.cl||[]});else{const o=N.get(id);o.m+=x.m||0;o.al=o.al.concat(x.al||[]);o.cl=o.cl.concat(x.cl||[])}}
   for(const [iso,c] of Object.entries(IN.countries)){const id="C:"+iso;if(!N.has(id))N.set(id,{id,n:c.n,ty:"country",m:0,al:[c.n]});else{const o=N.get(id);o.ty="country";o.n=c.n}}
   const add=e=>{e.i=E.length;E.push(e);for(const k of [e.a,e.b]){if(!A.has(k))A.set(k,[]);A.get(k).push(e.i)}};
   for(const c of EV.connections){const a=canon(c.f),b=canon(c.t);if(a===b||!N.has(a)||!N.has(b))continue;
     const cl=(c.e||[]).filter(i=>claim.has(i)),out=new Set(cl.map(i=>claim.get(i).s)).size;
-    add({a,b,p:c.p,k:"x",cl,out:Math.max(out,cl.length?1:0),s:1-Math.pow(.5,Math.max(1,out))})}
+    const ys=cl.map(i=>+String(claim.get(i).pub||"").slice(0,4)).filter(Boolean);
+    add({a,b,p:c.p,k:"x",cl,out:Math.max(out,cl.length?1:0),s:1-Math.pow(.5,Math.max(1,out)),y0:ys.length?Math.min(...ys):null,y1:ys.length?Math.max(...ys):null})}
+  const flows=new Map();
   for(const t of IN.trade_edges){const a="C:"+t.a,b="C:"+t.b;if(!N.has(b))continue;
-    add({a:t.d==="x"?a:b,b:t.d==="x"?b:a,p:"exports to",k:"t",v:t.v,y:t.y,sh:t.sh,rep:t.a,s:.95})}
+    const ex=t.d==="x"?a:b,im=t.d==="x"?b:a,key=ex+"|"+im+"|"+t.y,o=flows.get(key);
+    const side={rep:t.a,d:t.d,sh:t.sh};
+    if(o){o.sides.push(side);continue}
+    const e={a:ex,b:im,p:"exports to",k:"t",v:t.v,y:t.y,sides:[side],s:.95};flows.set(key,e);add(e)}
   return G={N,A,E,claim};
 }
 function index(){
@@ -157,7 +162,9 @@ function index(){
 function entSearch(q){const g=graph(),out=[],seen=new Set();
   for(const [a,id] of index()){if(a.includes(q)&&!seen.has(id)){seen.add(id);out.push(g.N.get(id))}if(out.length>400)break}
   return out.sort((x,y)=>(y.ty==="country")-(x.ty==="country")||(x.n.toLowerCase().startsWith(q)?-1:0)-(y.n.toLowerCase().startsWith(q)?-1:0)||y.m-x.m).slice(0,8).map(n=>[n.id,n.n,(n.ty||"").replace("_"," ")+(n.m?" · "+n.m+" mentions":"")])}
-const ok=e=>HS.kinds[e.k]&&(e.k!=="x"||(e.out>=HS.minOut&&(!HS.pred||e.p===HS.pred)));
+const ok=e=>HS.kinds[e.k]&&(e.k!=="x"||(e.out>=HS.minOut&&(!HS.pred||e.p===HS.pred)&&(!HS.since||(e.y1&&e.y1>=HS.since))));
+const span=e=>e.y1?(e.y0===e.y1?String(e.y1):e.y0+"–"+e.y1):"undated";
+const chip=e=>e.k==="t"?`${usdK(e.v)} · ${e.y}`:`${e.out} outlet${e.out>1?"s":""} · ${span(e)}`;
 function nbrs(u){const g=graph(),out=new Map();for(const i of g.A.get(u)||[]){const e=g.E[i];if(!ok(e))continue;const v=e.a===u?e.b:e.a;const o=out.get(v);if(!o||o.s<e.s)out.set(v,e)}return out}
 
 /* Bounded path search. Distances from the destination (BFS, at most `depth`), then a depth-first walk from the
@@ -181,18 +188,32 @@ function contradictions(a,b){const g=graph(),ps=new Set();for(const i of g.A.get
 const nm=id=>{const n=graph().N.get(id);return n?n.n:id};
 const nlink=id=>id.startsWith("C:")?`#world/${id.slice(2)}`:`#a/${encodeURIComponent("IL:ev:"+id)}`;
 const band=p=>p>=.7?["strong","px-s3"]:p>=.35?["moderate","px-s2"]:p>=.15?["weak","px-s1"]:["very weak","px-s0"];
-function edgeLabel(e,from){const fwd=e.a===from;return e.k==="t"?(fwd?"exports to":"imports from"):(fwd?e.p.replace(/_/g," "):"← "+e.p.replace(/_/g," "))}
-function chainHtml(r,s,pi){let cur=s,h=`<a href="${nlink(s)}" class="px-node">${esc(nm(s))}</a>`;
-  r.es.forEach((e,j)=>{const nx=e.a===cur?e.b:e.a;h+=`<button class="px-edge px-ek-${e.k}" data-p="${pi}" data-e="${j}" title="Inspect the evidence">${esc(edgeLabel(e,cur))}<i>${e.k==="x"?e.out+" src":usdK(e.v)}</i></button><a href="${nlink(nx)}" class="px-node">${esc(nm(nx))}</a>`;cur=nx});return h}
+const pl=p=>p==="other"?"linked (unspecified)":p.replace(/_/g," ");
+function edgeLabel(e,from){const fwd=e.a===from;return e.k==="t"?(fwd?"exports to →":"← imports from"):(fwd?pl(e.p)+" →":"← "+pl(e.p))}
+function chainHtml(r,s,pi){let cur=s,h=`<button class="px-node" data-node="${esc(s)}">${esc(nm(s))}</button>`;
+  r.es.forEach((e,j)=>{const nx=e.a===cur?e.b:e.a;h+=`<button class="px-edge px-ek-${e.k}" data-p="${pi}" data-e="${j}" title="Inspect the evidence">${esc(edgeLabel(e,cur))}<i>${chip(e)}</i></button><button class="px-node" data-node="${esc(nx)}">${esc(nm(nx))}</button>`;cur=nx});return h}
+function names(id){const n=graph().N.get(id);return [...new Set([n.n,...n.al].map(x=>String(x||"").toLowerCase()).filter(x=>x.length>2))]}
+function cdate(c){return c.pub?`published <b>${esc(c.pub)}</b>`:"publication date not found"}
 function evidenceHtml(e){
   const g=graph();
-  if(e.k==="t")return `<h3>${esc(nm(e.a))} exports to ${esc(nm(e.b))} ${tag("t")}</h3><p class="px-big">${usdK(e.v)} <small>in ${e.y}</small></p>
-    <p>${e.sh!=null?`${num(e.sh*100,1)}% of ${esc(nm("C:"+e.rep))}'s ${e.rep===e.a.slice(2)?"exports":"imports"} that year; one of its five largest partners.`:""}</p>
-    <p class="px-src">Source: CEPII BACI HS92 (observed bilateral flows, reconciled by CEPII). Share and rank calculated by POLYINT. Edge support 0.95: official statistics, one dataset.</p><a class="px-btn" href="#geo/${e.a.slice(2)},${e.b.slice(2)}">Compare in GEO INT</a>`;
-  const cs=e.cl.map(i=>g.claim.get(i)).filter(Boolean),c2=contradictions(e.a,e.b);
+  if(e.k==="t")return `<h3>Trade flow ${tag("t")}</h3><table class="px-kv"><tr><th>Direction</th><td><b>${esc(nm(e.a))}</b> → <b>${esc(nm(e.b))}</b> (exporter → importer)</td></tr><tr><th>Year</th><td>${e.y}</td></tr><tr><th>Value</th><td><b>${usdK(e.v)}</b> (current US dollars, goods only)</td></tr>
+    ${e.sides.map(sd=>`<tr><th>Share</th><td>${sd.sh!=null?num(sd.sh*100,1)+"%":"—"} of ${esc(nm("C:"+sd.rep))}'s ${sd.d==="x"?"exports":"imports"}: one of its 5 largest ${sd.d==="x"?"markets":"suppliers"}</td></tr>`).join("")}</table>
+    <p class="px-src">Observed: CEPII BACI HS92 bilateral flows (reconciled exporter and importer declarations). Calculated by POLYINT: share and rank. Support 0.95 (official statistics, one dataset). A large share means exposure; it is not by itself evidence of dependency or influence.</p><a class="px-btn" href="#geo/${e.a.slice(2)},${e.b.slice(2)}">Compare in GEO INT</a>`;
+  const cs=e.cl.map(i=>g.claim.get(i)).filter(Boolean),c2=contradictions(e.a,e.b),na=names(e.a),nb=names(e.b);
+  const chk=c=>{const q=String(c.q||"").toLowerCase(),A=na.some(x=>q.includes(x)),B=nb.some(x=>q.includes(x));return A&&B?["both","names both"]:A||B?["one","names "+(A?nm(e.a):nm(e.b))+" only"]:["none","names neither (linked by the extraction's roles)"]};
+  const ck=cs.map(chk),both=ck.filter(x=>x[0]==="both").length;
   return `<h3>${esc(nm(e.a))} — ${esc(e.p.replace(/_/g," "))} → ${esc(nm(e.b))} ${tag("x")}</h3>
-   <p class="px-src">${cs.length} claim${cs.length===1?"":"s"} from ${e.out} independent outlet${e.out===1?"":"s"}. Edge support ${e.s.toFixed(2)} = 1 − 0.5<sup>outlets</sup>. ${c2.length?`<b class="px-warn">Contradictory relations recorded between these two: ${c2.map(p=>p.join(" vs ")).join("; ")}.</b>`:""}</p>
-   <ol class="px-cites">${cs.slice(0,12).map(c=>`<li><q lang="${esc(c.l)}" dir="auto">${esc(c.q)}</q><div><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.s)}</a> · ${esc(c.l)} · date as written: ${c.d?`<span dir="auto">“${esc(c.d)}”</span>`:"none"}</div></li>`).join("")}</ol>`;
+   <p class="px-src">${cs.length} claim${cs.length===1?"":"s"} from ${e.out} independent outlet${e.out===1?"":"s"}, ${span(e)}. Edge support ${e.s.toFixed(2)} = 1 − 0.5<sup>outlets</sup>. Verification: each quote was located in its source document when extracted; in ${both} of ${cs.length} the quote itself names both ends. ${c2.length?`<b class="px-warn">Contradictory relations recorded between these two: ${c2.map(p=>p.join(" vs ")).join("; ")}.</b>`:""}</p>
+   <ol class="px-cites">${cs.slice(0,12).map((c,i)=>`<li><q lang="${esc(c.l)}" dir="auto">${esc(c.q)}</q><div><span class="px-vf px-vf-${ck[i][0]}">${esc(ck[i][1])}</span> <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.s)}</a> · ${esc(c.l)} · ${cdate(c)}${c.st?` · date in text: <span dir="auto">“${esc(c.st)}”</span>`:""}${c.ds?` · doc ${esc(c.ds.slice(0,10))}…`:""}</div></li>`).join("")}</ol>${cs.length>12?`<p class="px-src">and ${cs.length-12} more.</p>`:""}`;
+}
+function nodeHtml(id){
+  const g=graph(),n=g.N.get(id);if(!n)return "";const deg=(g.A.get(id)||[]).length,iso=id.startsWith("C:")?id.slice(2):null,c=iso&&IN.countries[iso];
+  const cs=[...new Set(n.cl)].map(i=>g.claim.get(i)).filter(Boolean).sort((a,b)=>String(b.pub||"").localeCompare(String(a.pub||""))).slice(0,6);
+  return `<p class="px-eb">${esc((n.ty||"entity").replace("_"," "))}</p><h3>${esc(n.n)}</h3>
+   <p class="px-src">${num(n.m)} mentions in the news evidence · ${num(deg)} relations in this graph${n.al.length>1?` · also: <span dir="auto">${esc([...new Set(n.al)].filter(a=>a!==n.n).slice(0,6).join(" · "))}</span>`:""}</p>
+   ${c&&c.tr?`<p class="px-src">Trade ${c.tr.y}: exports ${usdK(c.tr.x)}, imports ${usdK(c.tr.m)} (BACI).${c.vi?` Conflict ${c.vi.y}: ${num(c.vi.d)} deaths (UCDP).`:""}</p>`:""}
+   ${cs.length?`<h3>Latest claims naming it ${tag("x")}</h3><ol class="px-cites">${cs.map(x=>`<li><q lang="${esc(x.l)}" dir="auto">${esc(x.q)}</q><div><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.s)}</a> · ${cdate(x)}</div></li>`).join("")}</ol>`:""}
+   <div class="px-acts"><a class="px-btn px-pri" href="#hop/${encodeURIComponent(id)}">Start from here</a><a class="px-btn" href="${nlink(id)}">Profile</a>${iso?`<a class="px-btn" href="#geo/${iso}">GEO INT</a>`:""}</div>`;
 }
 function pathSvg(res,s){
   const rs=res.found.slice(0,6);if(!rs.length)return "";
@@ -201,10 +222,10 @@ function pathSvg(res,s){
   cols.set(0,[s]);const Wd=900,Hh=Math.max(150,Math.max(...[...cols.values()].map(c=>c.length))*46+30);
   for(const [k,ids] of cols)ids.forEach((id,i)=>{if(!pos.has(id))pos.set(id,[40+k*(Wd-80)/L,(i+1)*Hh/(ids.length+1)])});
   let ed="",nd="";const drawn=new Set();
-  rs.forEach((r,ri)=>{let cur=s;r.es.forEach(e=>{const nx=e.a===cur?e.b:e.a,key=cur+"|"+nx;if(!drawn.has(key)){drawn.add(key);const [x1,y1]=pos.get(cur),[x2,y2]=pos.get(nx);
-    ed+=`<path class="px-ge px-ek-${e.k}" d="M${x1},${y1}C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}" style="stroke-width:${1+3*e.s};opacity:${ri?.55:1}"/>`}cur=nx})});
-  for(const [id,[x,y]] of pos)nd+=`<g class="px-gn${id.startsWith("C:")?" ctry":""}"><circle cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y-12}" text-anchor="middle">${esc(nm(id).slice(0,26))}</text></g>`;
-  return `<svg class="px-pg" viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="Paths drawn left to right">${ed}${nd}</svg>`;
+  rs.forEach((r,ri)=>{let cur=s;r.es.forEach((e,j)=>{const nx=e.a===cur?e.b:e.a,key=cur+"|"+nx;if(!drawn.has(key)){drawn.add(key);const [x1,y1]=pos.get(cur),[x2,y2]=pos.get(nx);
+    ed+=`<path data-se="${ri},${j}" class="px-ge px-ek-${e.k}" d="M${x1},${y1}C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}" style="stroke-width:${1+3*e.s};opacity:${ri?.55:1}"/>`}cur=nx})});
+  for(const [id,[x,y]] of pos)nd+=`<g class="px-gn${id.startsWith("C:")?" ctry":""}" data-node="${esc(id)}" tabindex="0" role="button"><circle cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y-12}" text-anchor="middle">${esc(nm(id).slice(0,26))}</text></g>`;
+  return `<svg class="px-pg" viewBox="0 0 ${Wd} ${Hh}" role="group" aria-label="Paths drawn left to right; click a node or a line for its evidence">${ed}${nd}</svg>`;
 }
 
 PX.hop=function(){
@@ -218,7 +239,8 @@ PX.hop=function(){
     <label><input type="checkbox" id="hp-kx" ${HS.kinds.x?"checked":""}> News relations</label><label><input type="checkbox" id="hp-kt" ${HS.kinds.t?"checked":""}> Trade flows</label>
     <label>Evidence ≥ <select id="hp-o">${[1,2,3].map(o=>`<option value="${o}" ${o===HS.minOut?"selected":""}>${o} outlet${o>1?"s":""}</option>`).join("")}</select></label>
     <label>Relation <select id="hp-p"><option value="">any</option></select></label>
-    <span class="px-src" title="Claim dates in the published evidence are the phrase found in the text, not normalised dates">Time filter: trade year shown on each flow; news claim dates are not normalised yet.</span></div>
+    <label>News published since <select id="hp-y"><option value="">any year</option>${[2026,2025,2024,2020,2015,2010].map(y=>`<option ${y===HS.since?"selected":""}>${y}</option>`).join("")}</select></label>
+    <span class="px-src">Trade flows: latest BACI year. Undated news relations drop out when a year is set.</span></div>
    <div id="hp-out" class="px-out">${skel(3)}</div>
    <details class="px-method"><summary>Method</summary><p>Nodes: entities from the evidence graph and the 233 GEOINT countries; a news entity is the same node as a country only when its name or an alias is exactly that country's English name (${"${n}"} matches). Edges: <b>Extracted</b> relations from news claims, support 1 − 0.5<sup>k</sup> for k independent outlets; <b>Calculated</b> trade ties, each country's five largest export and import partners in the latest BACI year, support 0.95. Path support is the product of its edges, so a five-step chain of single-source links scores at most 0.03. Search: breadth-first distances from the destination, then a bounded depth-first walk without revisits (no cycles), keeping paths up to one step longer than the shortest; at most 300 paths and 60,000 steps.</p></details>
   </div></section>`;
@@ -236,8 +258,14 @@ PX.hopBind=function(){
     finder(H.$("#hp-b"),H.$("#hp-bs"),entSearch,id=>{HS.to=id;go()});
     H.$("#hp-b").addEventListener("search",()=>{if(!H.$("#hp-b").value){HS.to=null;go()}});
     H.$("#hp-swap").onclick=()=>{if(!HS.to)return;[HS.from,HS.to]=[HS.to,HS.from];H.$("#hp-a").value=nm(HS.from);H.$("#hp-b").value=nm(HS.to);go()};
-    H.$("#hp-d").onchange=e=>{HS.depth=+e.target.value;run()};H.$("#hp-o").onchange=e=>{HS.minOut=+e.target.value;run()};H.$("#hp-p").onchange=e=>{HS.pred=e.target.value;run()};
+    H.$("#hp-d").onchange=e=>{HS.depth=+e.target.value;run()};H.$("#hp-o").onchange=e=>{HS.minOut=+e.target.value;run()};H.$("#hp-p").onchange=e=>{HS.pred=e.target.value;run()};H.$("#hp-y").onchange=e=>{HS.since=+e.target.value||null;run()};
     H.$("#hp-kx").onchange=e=>{HS.kinds.x=e.target.checked?1:0;run()};H.$("#hp-kt").onchange=e=>{HS.kinds.t=e.target.checked?1:0;run()};
+    out.addEventListener("click",ev=>{const P=H.$("#hp-ev");if(!P)return;
+      const nd=ev.target.closest("[data-node]");if(nd){P.innerHTML=nodeHtml(nd.dataset.node);return}
+      const se=ev.target.closest("[data-se]");if(se&&HS.res){const [i,j]=se.dataset.se.split(",").map(Number);P.innerHTML=evidenceHtml(HS.res.found[i].es[j]);return}
+      const pe=ev.target.closest("[data-p]");if(pe&&HS.res){out.querySelectorAll(".px-edge.on").forEach(x=>x.classList.remove("on"));pe.classList.add("on");P.innerHTML=evidenceHtml(HS.res.found[+pe.dataset.p].es[+pe.dataset.e]);return}
+      const de=ev.target.closest("[data-d]");if(de&&HS.direct){P.innerHTML=evidenceHtml(HS.direct[+de.dataset.d]);return}
+      const nn=ev.target.closest("[data-n]");if(nn&&HS.nb){P.innerHTML=evidenceHtml(HS.nb[+nn.dataset.n][1])}});
     run();
   }).catch(e=>fail(out,e));
   function run(){
@@ -245,18 +273,20 @@ PX.hopBind=function(){
     if(!HS.from||!g.N.has(HS.from)){out.innerHTML=`<div class="px-empty"><b>Start with an entity.</b> Try one of these real investigations:<div class="px-ex">${EXAMPLES.map(([a,b,l])=>`<a class="px-btn" href="#hop/${encodeURIComponent(a)}${b?"/"+encodeURIComponent(b):""}">${esc(l)}</a>`).join("")}</div></div>`;return}
     if(!HS.to){const nb=[...nbrs(HS.from)].sort((a,b)=>b[1].s-a[1].s||(b[1].v||0)-(a[1].v||0));
       out.innerHTML=`<div class="px-sum"><b>${esc(nm(HS.from))}</b>: ${nb.length} direct ties under these filters. Add a destination to search paths up to ${HS.depth} steps.</div>
-       <div class="px-cols"><ol class="px-paths">${nb.slice(0,30).map(([v,e],i)=>`<li><div class="px-chain"><a class="px-node" href="${nlink(HS.from)}">${esc(nm(HS.from))}</a><button class="px-edge px-ek-${e.k}" data-n="${i}">${esc(edgeLabel(e,HS.from))}<i>${e.k==="x"?e.out+" src":usdK(e.v)}</i></button><a class="px-node" href="#hop/${encodeURIComponent(HS.from)}/${encodeURIComponent(v)}">${esc(nm(v))}</a></div></li>`).join("")}</ol><aside id="hp-ev" class="px-evp"><div class="px-empty">Open any step to see its evidence.</div></aside></div>`;
-      out.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{H.$("#hp-ev").innerHTML=evidenceHtml(nb[+b.dataset.n][1])});return}
+       <div class="px-cols"><ol class="px-paths">${nb.slice(0,30).map(([v,e],i)=>`<li><div class="px-chain"><button class="px-node" data-node="${esc(HS.from)}">${esc(nm(HS.from))}</button><button class="px-edge px-ek-${e.k}" data-n="${i}">${esc(edgeLabel(e,HS.from))}<i>${chip(e)}</i></button><a class="px-node" href="#hop/${encodeURIComponent(HS.from)}/${encodeURIComponent(v)}">${esc(nm(v))}</a></div></li>`).join("")}</ol><aside id="hp-ev" class="px-evp"><div class="px-empty">Open any step to see its evidence.</div></aside></div>`;
+      HS.nb=nb;return}
     out.innerHTML=skel(3);
     setTimeout(()=>{const r=paths(HS.from,HS.to,HS.depth);HS.res=r;
-      if(!r.found.length){out.innerHTML=`<div class="px-empty px-abst"><b>No chain of up to ${HS.depth} steps connects ${esc(nm(HS.from))} and ${esc(nm(HS.to))} under these filters.</b> POLYINT does not infer a link that is not in the record. Try a greater depth, include trade flows, or lower the evidence threshold.</div>`;return}
-      const c=contradictions(HS.from,HS.to);
-      out.innerHTML=`<div class="px-sum"><b>${r.total}${r.cut?"+":""} path${r.total===1?"":"s"}</b> found; shortest ${r.shortest} step${r.shortest===1?"":"s"}; best support <b>${r.found[0].p.toFixed(2)}</b> (${band(r.found[0].p)[0]}); searched in ${num(r.ms,0)} ms.${r.cut?" Search capped: more paths exist.":""}
+      if(!r.found.length&&!(graph().A.get(HS.from)||[]).some(i=>{const e=graph().E[i];return ok(e)&&(e.a===HS.to||e.b===HS.to)})){out.innerHTML=`<div class="px-empty px-abst"><b>No chain of up to ${HS.depth} steps connects ${esc(nm(HS.from))} and ${esc(nm(HS.to))} under these filters.</b> POLYINT does not infer a link that is not in the record. Try a greater depth, include trade flows, or lower the evidence threshold.</div>`;return}
+      const c=contradictions(HS.from,HS.to),g=graph();
+      const direct=HS.direct=(g.A.get(HS.from)||[]).map(i=>g.E[i]).filter(e=>ok(e)&&(e.a===HS.to||e.b===HS.to));
+      HS.nInd=r.total-r.found.filter(p=>p.es.length===1).length;r.found=r.found.filter(p=>p.es.length>1);
+      const dirHtml=`<h3 class="px-h">Direct relations · 1 step</h3>${direct.length?`<ul class="px-direct">${direct.map((e,i)=>`<li><div class="px-chain"><button class="px-node" data-node="${esc(HS.from)}">${esc(nm(HS.from))}</button><button class="px-edge px-ek-${e.k}" data-d="${i}">${esc(edgeLabel(e,HS.from))}<i>${chip(e)}</i></button><button class="px-node" data-node="${esc(HS.to)}">${esc(nm(HS.to))}</button></div></li>`).join("")}</ul>`:`<p class="px-src">None recorded under these filters: any link below is indirect.</p>`}`;
+      out.innerHTML=`<div class="px-sum"><b>${direct.length} direct relation${direct.length===1?"":"s"}</b> and <b>${HS.nInd}${r.cut?"+":""} indirect path${HS.nInd===1?"":"s"}</b>${HS.nInd>r.found.length?` (best ${r.found.length} listed)`:""}; searched in ${num(r.ms,0)} ms.${r.cut?" Search capped: more paths exist.":""}
+        <div class="px-score"><b>How paths are scored.</b> Each step has a support: a news relation scores 1 − 0.5<sup>k</sup> for k independent outlets (1 outlet 0.50, 2 → 0.75, 3 → 0.88); a trade flow scores 0.95 (official statistics). A path's support is the product of its steps, so every uncertain step lowers it. Support measures how well documented the links are, not how strong the relationship is. A path shows that records connect two entities; it never shows cause, control or dependency.</div>
         ${c.length?`<br><b class="px-warn">The record holds contradictory direct relations: ${c.map(p=>p.join(" vs ")).join("; ")}.</b>`:""}</div>
-        ${pathSvg(r,HS.from)}
-        <div class="px-cols"><ol class="px-paths">${r.found.map((p,i)=>{const b=band(p.p);return `<li><div class="px-pm"><span class="px-bar ${b[1]}"><i style="width:${Math.max(4,p.p*100)}%"></i></span><b>${p.p.toFixed(2)}</b> ${b[0]} · ${p.es.length} step${p.es.length>1?"s":""} · weakest: ${esc(edgeLabel(p.w,p.w.a))} (${p.w.s.toFixed(2)})</div><div class="px-chain">${chainHtml(p,HS.from,i)}</div><p class="px-why">${why(p)}</p></li>`}).join("")}</ol>
-        <aside id="hp-ev" class="px-evp"><div class="px-empty">Open any step to see its evidence.</div></aside></div>`;
-      out.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{out.querySelectorAll(".px-edge.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");H.$("#hp-ev").innerHTML=evidenceHtml(r.found[+b.dataset.p].es[+b.dataset.e])});
+        <div class="px-cols"><div>${dirHtml}<h3 class="px-h">Indirect paths · 2+ steps</h3>${r.found.length?pathSvg(r,HS.from):`<p class="px-src">No indirect path within ${HS.depth} steps.</p>`}<ol class="px-paths">${r.found.map((p,i)=>{const b=band(p.p);return `<li><div class="px-pm"><span class="px-bar ${b[1]}"><i style="width:${Math.max(4,p.p*100)}%"></i></span><b>${p.p.toFixed(2)}</b> ${b[0]} · ${p.es.length} step${p.es.length>1?"s":""} · weakest: ${esc(edgeLabel(p.w,p.w.a))} (${p.w.s.toFixed(2)})</div><div class="px-chain">${chainHtml(p,HS.from,i)}</div><p class="px-why">${why(p)}</p></li>`}).join("")}</ol></div>
+        <aside id="hp-ev" class="px-evp"><div class="px-empty">Click any entity or step, in the list or the drawing, to see its evidence.</div></aside></div>`;
     },20);
   }
 };
@@ -294,7 +324,7 @@ PX.researchBind=function(){
     Promise.all([loadIntel(),loadEv()]).then(()=>setTimeout(()=>out.innerHTML=answer(s),10)).catch(e=>fail(out,e))};
   f.onsubmit=e=>{e.preventDefault();go()};q.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go()}};
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{q.value=b.dataset.q;go()});
-  out.onclick=e=>{const b=e.target.closest("[data-rp]");if(b){const [pi,ei]=b.dataset.rp.split(",").map(Number);H.$("#rs-ev").innerHTML=evidenceHtml(HS.rres.found[pi].es[ei])}};
+  out.onclick=e=>{const nd=e.target.closest("[data-node]");if(nd&&H.$("#rs-ev")){H.$("#rs-ev").innerHTML=nodeHtml(nd.dataset.node);return}const b=e.target.closest("[data-rp]");if(b){const [pi,ei]=b.dataset.rp.split(",").map(Number);H.$("#rs-ev").innerHTML=evidenceHtml(HS.rres.found[pi].es[ei])}};
   if(hq)go();
 };
 function answer(q){
@@ -305,14 +335,14 @@ function answer(q){
   const con=ents.length>=2?contradictions(ents[0],ents[1]):[];
   const abstain=!ents.length&&strong.length<3||(ents.length>=2&&!(pr&&pr.found.length)&&strong.length<3);
   const conf=abstain?["Abstained","px-s0"]:outlets.size>=4?["Corroborated across outlets","px-s3"]:outlets.size>=2?["Limited corroboration","px-s2"]:["Single source","px-s1"];
-  const cites=strong.map((h,i)=>`<li id="c${i+1}"><q lang="${esc(h.c.l)}" dir="auto">${esc(h.c.q)}</q><div><span class="px-k px-k-x">${esc(h.c.p.replace(/_/g," "))}</span> <a href="${esc(h.c.u)}" target="_blank" rel="noopener">${esc(h.c.s)}</a> · ${esc(h.c.l)} · date as written: ${h.c.d?`<span dir="auto">“${esc(h.c.d)}”</span>`:"none"}</div></li>`).join("");
+  const cites=strong.map((h,i)=>`<li id="c${i+1}"><q lang="${esc(h.c.l)}" dir="auto">${esc(h.c.q)}</q><div><span class="px-k px-k-x">${esc(h.c.p.replace(/_/g," "))}</span> <a href="${esc(h.c.u)}" target="_blank" rel="noopener">${esc(h.c.s)}</a> · ${esc(h.c.l)} · ${cdate(h.c)}</div></li>`).join("");
   return `<div class="px-steps">
    <div class="px-verdict ${conf[1]}"><b>${conf[0]}</b><span>${abstain?"The published record does not hold enough evidence to answer this. POLYINT abstains rather than guess.":`${strong.length} relevant claim${strong.length===1?"":"s"} from ${outlets.size} outlet${outlets.size===1?"":"s"} in ${langs.size} language${langs.size===1?"":"s"}${pr&&pr.found.length?`; ${pr.total} path${pr.total===1?"":"s"} between the entities (best support ${pr.found[0].p.toFixed(2)})`:""}. Corroboration counts independent outlets, not truth.`}</span><em>${num(performance.now()-t0,0)} ms over ${num(EV.claims.length)} claims and ${num(g.E.length)} relations</em></div>
    <div class="px-step"><h3>1 · Entities recognised</h3>${ents.length?ents.map(id=>`<a class="px-chip" href="${nlink(id)}">${esc(nm(id))} <em>${esc((g.N.get(id).ty||"").replace("_"," "))}</em></a>`).join(" "):"<p class='px-src'>None of the registry's names or aliases occur in the question.</p>"}</div>
    ${ents.length>=2?`<div class="px-step"><h3>2 · How ${esc(nm(ents[0]))} and ${esc(nm(ents[1]))} are linked</h3>${pr.found.length?`${pathSvg(pr,ents[0])}<div class="px-cols"><ol class="px-paths">${pr.found.slice(0,5).map((p,i)=>`<li><div class="px-pm"><b>${p.p.toFixed(2)}</b> ${band(p.p)[0]} · ${p.es.length} step${p.es.length>1?"s":""}</div><div class="px-chain">${chainHtml(p,ents[0],i).replace(/data-p="(\d+)" data-e="(\d+)"/g,'data-rp="$1,$2"')}</div><p class="px-why">${why(p)}</p></li>`).join("")}</ol><aside id="rs-ev" class="px-evp"><div class="px-empty">Open a step for its evidence.</div></aside></div><a class="px-btn" href="#hop/${encodeURIComponent(ents[0])}/${encodeURIComponent(ents[1])}">Open in the multi-hop explorer</a>`:`<p class="px-abst">No chain of up to 4 steps links them in the record.</p>`}
      ${con.length?`<p class="px-warn"><b>Contradiction:</b> the record holds both ${con.map(p=>p.join(" and ")).join("; ")} between them.</p>`:`<p class="px-src">No directly contradictory relations (supports/opposes, approved/rejected, met with/attacked) between them in the record.</p>`}</div>`:""}
    <div class="px-step"><h3>${ents.length>=2?3:2} · What the record says ${tag("x")}</h3>${strong.length?`<ol class="px-cites">${cites}</ol>`:"<p class='px-abst'>No claim in the published evidence matches the question's words.</p>"}</div>
-   <div class="px-step"><h3>Limits</h3><p class="px-src">Claims are extracted automatically from ${num(IN.coverage.evidence.documents)} news documents and checked against their exact source sentence; only some are checked by people. Dates are shown as written in the text (not yet normalised), so recency cannot be ranked. Retrieval is keyword-based (BM25) plus exact-name entity matching; reworded questions may miss relevant claims. The Moriah research agent (local language model, planner and judge) is evaluated offline and not yet served here.</p></div>
+   <div class="px-step"><h3>Limits</h3><p class="px-src">Claims are extracted automatically from ${num(IN.coverage.evidence.documents)} news documents and checked against their exact source sentence; only some are checked by people. Dates are publication dates where the parser found one; claims without one are marked. Retrieval is keyword-based (BM25) plus exact-name entity matching; reworded questions may miss relevant claims. The Moriah research agent (local language model, planner and judge) is evaluated offline and not yet served here.</p></div>
   </div>`;
 }
 
@@ -334,7 +364,7 @@ PX.coverageBind=function(){const out=H.$("#cv-out");loadIntel().then(()=>{
    <tr><td>Country pairs (gravity, UN votes, trade)</td><td>${tag("t")}</td><td>${g.pairs} countries with pair files</td><td>GEOINT build</td><td>${st("ok","annual")}</td><td>CEPII Gravity V202211</td></tr>
   </tbody></table>
   <div class="px-cvgrid"><div><h3>News claims by language</h3>${bars(e.by_lang)}</div><div><h3>Entities by type</h3>${bars(e.by_type)}</div><div><h3>Sources monitored by kind (${num(s.n)})</h3>${bars(s.by_kind)}</div><div><h3>Sources by country</h3>${bars(Object.fromEntries(Object.entries(s.by_country||{}).slice(0,10)))}</div><div><h3>Relations most often extracted</h3>${bars(e.by_pred)}</div><div><h3>Actors by kind</h3>${bars(c.actors.by_kind)}</div></div>
-  <h3>Missing or incomplete</h3><ul class="px-miss"><li>No BACI trade record for ${miss.length} of ${allC} map entries${miss.length?`: ${esc(miss.slice(0,12).join(", "))}${miss.length>12?" …":""}`:""}.</li><li>News claim dates are the phrase found in the text (${num(e.dated)} of ${num(e.claims)} normalised), so news cannot yet be filtered by time.</li><li>News sources are concentrated in Israel and the region; global news collection is not yet running.</li><li>The CEO's newer harmonised GEOINT outputs were not found on the cluster (expected under <code>data_moshe/</code>, which is empty); the site shows the GEOINT build of 2026-12-12.</li><li>New views are in English; Hebrew, Russian and Arabic fall back to English text.</li></ul>
+  <h3>Missing or incomplete</h3><ul class="px-miss"><li>No BACI trade record for ${miss.length} of ${allC} map entries${miss.length?`: ${esc(miss.slice(0,12).join(", "))}${miss.length>12?" …":""}`:""}.</li><li>${num(e.claims-e.dated)} of ${num(e.claims)} news claims have no publication date (the parser found none, often on homepages); they drop out when news is filtered by year.</li><li>News sources are concentrated in Israel and the region; global news collection is not yet running.</li><li>The CEO's newer harmonised GEOINT outputs were not found on the cluster (expected under <code>data_moshe/</code>, which is empty); the site shows the GEOINT build of 2026-12-12.</li><li>New views are in English; Hebrew, Russian and Arabic fall back to English text.</li></ul>
   <p class="px-src">Built ${esc(day(c.generated_at))} by <code>python -m polina.site_intel</code> from the site's own data files.</p>`}).catch(e=>fail(out,e))};
 const tag2=l=>`<span class="px-k px-k-o">${l}</span>`;
 
