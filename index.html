@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>POLYINT Israel</title>
+<title>POLYINT</title>
 <meta name="claude:search" content="POLYINT, evidence-based political intelligence on Israel from the official Knesset records: parties and every MK, cohorts and how parties vote together, scored forecasts for bills and votes, and the news sources and sourced claims behind it. A clean research site in white and deep teal with Hebrew and English.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="POLYINT: evidence-based political intelligence on Israel. Every MK, every vote, scored forecasts and sourced claims, from the official record.">
@@ -193,17 +193,19 @@ abbr.mt{font-size:10px;color:var(--mute);text-decoration:none;border:1px solid v
 </style>
 
 <header><div class="wrap">
-  <a class="brand" href="#overview" aria-label="POLYINT"><svg class="logo" viewBox="0 0 848 207" role="img" aria-label="POLYINT" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><title>POLYINT</title>
+  <a class="brand" href="#world" aria-label="POLYINT"><svg class="logo" viewBox="0 0 848 207" role="img" aria-label="POLYINT" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><title>POLYINT</title>
     <path d="M33 103H812"/><circle cx="33" cy="103" r="6" class="dot"/><circle cx="812" cy="103" r="6" class="dot"/>
     <path d="M100 63V141M100 63H131A21 21 0 0 1 131 105H100"/><circle cx="243" cy="103" r="58"/><path d="M243 18V188"/><circle cx="243" cy="103" r="9" class="dot"/>
-    <path d="M338 63V141H384M428 63L470 106L512 63M470 106V141M562 63V141M612 141V63L670 141V63M706 63H772M739 63V141"/></svg><span id="tagline">evidence-based political intelligence · Israel</span></a>
-  <nav aria-label="Divisions"><a href="#overview" data-t="nav_overview">Overview</a><a href="#pol" data-t="nav_pol">POL INT</a><a href="#poll" data-t="nav_poll">POLL INT</a><a href="#forecasts" data-t="nav_forecasts">Forecasts</a><a href="#news" data-t="nav_news">NEWS INT</a><a href="#geo" data-t="nav_geo">GEO INT</a><a href="#network" data-t="nav_network">Network</a><a href="#a" data-t="nav_actors" id="nav-a" hidden>Actors</a><a href="#method" data-t="nav_method">Method</a></nav>
+    <path d="M338 63V141H384M428 63L470 106L512 63M470 106V141M562 63V141M612 141V63L670 141V63M706 63H772M739 63V141"/></svg><span id="tagline">evidence-based global intelligence</span></a>
+  <nav aria-label="Divisions"><a href="#world" data-t="nav_world">World</a><a href="#overview" data-t="nav_overview">Israel</a><a href="#pol" data-t="nav_pol">POL INT</a><a href="#poll" data-t="nav_poll">POLL INT</a><a href="#forecasts" data-t="nav_forecasts">Forecasts</a><a href="#news" data-t="nav_news">NEWS INT</a><a href="#geo" data-t="nav_geo">GEO INT</a><a href="#network" data-t="nav_network">Network</a><a href="#a" data-t="nav_actors" id="nav-a" hidden>Actors</a><a href="#hop" data-t="nav_hop">Investigate</a><a href="#coverage" data-t="nav_coverage">Coverage</a><a href="#method" data-t="nav_method">Method</a></nav>
   <label class="lang" id="lang-label"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option></select></label>
 </div></header>
 <main id="main"><section class="band"><div class="wrap"><p class="note" id="loading">Loading the record…</p></div></section></main>
 <footer class="band"><div class="wrap" id="foot">POLYINT · Israel · data from the Knesset's official open-data service</div></footer>
 
+<link rel="stylesheet" href="css/intel.css">
 <script src="js/kg.js"></script>
+<script src="js/intel.js"></script>
 <script>
 {
 /* ---------------------------------------------------------------- languages
@@ -212,9 +214,9 @@ abbr.mt{font-size:10px;color:var(--mute);text-decoration:none;border:1px solid v
 const ordEn=k=>k+(["th","st","nd","rd"][((k%100-20)%10+10)%10>3||[11,12,13].includes(k%100)?0:k%10]||"th");
 const I={
 en:{
-  name:"English",dir:"ltr",loc:"en-US",title:"POLYINT Israel",
-  tagline:"evidence-based political intelligence · Israel",lang:"Language",
-  nav_overview:"Overview",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Forecasts",nav_news:"NEWS INT",nav_method:"Method",
+  name:"English",dir:"ltr",loc:"en-US",title:"POLYINT",
+  tagline:"evidence-based global intelligence",lang:"Language",
+  nav_world:"World",nav_hop:"Investigate",nav_coverage:"Coverage",nav_overview:"Israel",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Forecasts",nav_news:"NEWS INT",nav_method:"Method",
   loading:"Loading the record…",
   footer:d=>`POLYINT · Israel · Knesset data exported ${d} from the Knesset's official open-data service`,
   footer0:"POLYINT · Israel · data from the Knesset's official open-data service",
@@ -311,9 +313,9 @@ en:{
   PRED:{}
 },
 he:{
-  name:"עברית",dir:"rtl",loc:"he-IL",title:"POLYINT ישראל",
-  tagline:"מודיעין פוליטי מבוסס ראיות · ישראל",lang:"שפה",
-  nav_overview:"סקירה",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"תחזיות",nav_news:"NEWS INT",nav_method:"שיטה",
+  name:"עברית",dir:"rtl",loc:"he-IL",title:"POLYINT",
+  tagline:"מודיעין גלובלי מבוסס ראיות",lang:"שפה",
+  nav_world:"עולם",nav_hop:"חקירה",nav_coverage:"כיסוי",nav_overview:"ישראל",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"תחזיות",nav_news:"NEWS INT",nav_method:"שיטה",
   loading:"טוען את הנתונים…",
   footer:d=>`POLYINT · ישראל · נתוני הכנסת יוצאו ב-${d} משירות המידע הפתוח הרשמי של הכנסת`,
   footer0:"POLYINT · ישראל · נתונים משירות המידע הפתוח הרשמי של הכנסת",
@@ -410,9 +412,9 @@ he:{
   PRED:{reported:"דווח",said:"אמר",other:"אחר",approved:"אישר",attacked:"תקף",holds_position:"מכהן בתפקיד",announced:"הודיע",arrested:"עצר",filed:"הגיש",proposed:"הציע",met_with:"נפגש עם",urged:"קרא ל",provided:"סיפק",accused:"האשים",warned:"הזהיר",criticized:"מתח ביקורת",appointed:"מינה",resigned:"התפטר",opposes:"מתנגד",ordered:"הורה",supports:"תומך",rejected:"דחה",visited:"ביקר",denied:"הכחיש",investigated:"חקר",leads:"עומד בראש",praised:"שיבח",founded:"ייסד",sanctioned:"הטיל סנקציות",protested:"מחה",expressed_concern:"הביע דאגה",elected:"נבחר",blocked:"חסם",dismissed:"פיטר",allied_with:"בברית עם",signed:"חתם",participant:"משתתף",organizer:"מארגן",target:"יעד",affected:"מושפע",decided:"החליט",speaker:"דובר",voted_for:"הצביע בעד"}
 },
 ru:{
-  name:"Русский",dir:"ltr",loc:"ru-RU",title:"POLYINT Израиль",
-  tagline:"политическая аналитика на основе доказательств · Израиль",lang:"Язык",
-  nav_overview:"Обзор",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Прогнозы",nav_news:"NEWS INT",nav_method:"Метод",
+  name:"Русский",dir:"ltr",loc:"ru-RU",title:"POLYINT",
+  tagline:"глобальная аналитика на основе доказательств",lang:"Язык",
+  nav_world:"Мир",nav_hop:"Расследование",nav_coverage:"Охват",nav_overview:"Израиль",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Прогнозы",nav_news:"NEWS INT",nav_method:"Метод",
   loading:"Загрузка данных…",
   footer:d=>`POLYINT · Израиль · данные Кнессета выгружены ${d} из официального сервиса открытых данных Кнессета`,
   footer0:"POLYINT · Израиль · данные из официального сервиса открытых данных Кнессета",
@@ -509,9 +511,9 @@ ru:{
   PRED:{reported:"сообщается",said:"заявил",other:"другое",approved:"одобрил",attacked:"атаковал",holds_position:"занимает пост",announced:"объявил",arrested:"арестовал",filed:"подал",proposed:"предложил",met_with:"встретился с",urged:"призвал",provided:"предоставил",accused:"обвинил",warned:"предупредил",criticized:"раскритиковал",appointed:"назначил",resigned:"ушёл в отставку",opposes:"против",ordered:"распорядился",supports:"поддерживает",rejected:"отклонил",visited:"посетил",denied:"опроверг",investigated:"расследовал",leads:"возглавляет",praised:"похвалил",founded:"основал",sanctioned:"ввёл санкции",protested:"протестовал",expressed_concern:"выразил обеспокоенность",elected:"избран",blocked:"заблокировал",dismissed:"уволил",allied_with:"в союзе с",signed:"подписал",participant:"участник",organizer:"организатор",target:"объект",affected:"затронут",decided:"решил",speaker:"выступающий",voted_for:"голосовал за"}
 },
 ar:{
-  name:"العربية",dir:"rtl",loc:"ar-u-nu-latn",title:"POLYINT إسرائيل",
-  tagline:"استخبارات سياسية قائمة على الأدلة · إسرائيل",lang:"اللغة",
-  nav_overview:"نظرة عامة",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"التوقعات",nav_news:"NEWS INT",nav_method:"المنهجية",
+  name:"العربية",dir:"rtl",loc:"ar-u-nu-latn",title:"POLYINT",
+  tagline:"استخبارات عالمية قائمة على الأدلة",lang:"اللغة",
+  nav_world:"العالم",nav_hop:"تحقيق",nav_coverage:"التغطية",nav_overview:"إسرائيل",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"التوقعات",nav_news:"NEWS INT",nav_method:"المنهجية",
   loading:"جارٍ تحميل البيانات…",
   footer:d=>`POLYINT · إسرائيل · بيانات الكنيست صُدّرت في ${d} من خدمة البيانات المفتوحة الرسمية للكنيست`,
   footer0:"POLYINT · إسرائيل · بيانات من خدمة البيانات المفتوحة الرسمية للكنيست",
@@ -2731,13 +2733,14 @@ function gIssue(k,arr,Q){
 function pollView(){const s=hashParts()[1]||"";if(s==="groups"||s==="group"||s==="edit")return groupsView();return poll()}
 function pollViewBind(){const s=hashParts()[1]||"";if(s==="groups"||s==="group"||s==="edit")return groupsBind();return pollBind()}
 const VIEWS={overview:[overview,ovBind],pol:[polView,polViewBind],poll:[pollView,pollViewBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],geo:[geoView,geoBind],network:[()=>network(false),networkBind],a:[actors,actorsBind],method:[method]};
+if(window.POLYINT_X)Object.assign(VIEWS,window.POLYINT_X({esc,t,D,load,$,hashParts:()=>hashParts()}));
 let lastView=null;
 function route(keepScroll){
   if((location.hash||"").startsWith("#/")){const to=oldRoute(location.hash);if(to){location.replace(to);return}}
-  const h=(location.hash||"#overview").slice(1).split("/")[0],v=VIEWS[h]?h:"overview";
+  const h=(location.hash||"#world").slice(1).split("/")[0],v=VIEWS[h]?h:"world";
   if(v===lastView&&(v==="network"||v==="geo"||v==="a"))keepScroll=v==="network"||v==="geo";
   lastView=v;
-  const sub=hashParts()[1]||"",div=v==="pol"||v==="network"?"pol":v==="poll"?"poll":null;
+  const sub=hashParts()[1]||"",div=v==="pol"||v==="network"?"pol":v==="poll"?"poll":v==="research"?"hop":null;
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+(div||v)?"page":"false"));
   if(!D.k){return}
   const tabs=div==="pol"?divTabs("pol",v==="network"?"network":(sub||"home")):div==="poll"?divTabs("poll",["groups","group","edit"].includes(sub)?"groups":"blocs"):"";
