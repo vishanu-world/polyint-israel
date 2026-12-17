@@ -100,15 +100,6 @@ async def main():
                 wide = await ph.evaluate("[...document.querySelectorAll('#kg-ws, #kg-ws *, #a-net, #a-net *, #kg-top')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>window.innerWidth+1||r.left<-1)}).map(e=>e.id||e.className).slice(0,3)")
                 if wide: fails.append(f"{lang} {v} (390px): overflows {wide}")
             await ph.close()
-        # the Polina console: loads, lists research-agent questions, opens one with its citations
-        pc = await b.new_page(viewport={"width": 1400, "height": 1000}); perr = []
-        pc.on("pageerror", lambda e: perr.append(str(e)))
-        await pc.goto(base + "polina.html"); await pc.wait_for_timeout(3000)
-        if await pc.evaluate("document.querySelectorAll('#qs [data-q]').length") < 1: fails.append("polina.html: no research questions listed")
-        if "Citations" not in await pc.inner_text("#ans") and "Abstained" not in await pc.inner_text("#ans"): fails.append("polina.html: no answer shown")
-        if await pc.evaluate("document.querySelectorAll('#runsx tr').length") < 3: fails.append("polina.html: runs table empty")
-        fails += [f"polina.html: {e}" for e in perr]
-        await pc.close()
         await b.close()
     srv.shutdown()
     print("\n".join(fails) if fails else f"ok: {len(LANGS)} languages x {len(VIEWS)} views, network, profile and phone checks passed")

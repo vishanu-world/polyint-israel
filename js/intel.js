@@ -1,5 +1,5 @@
 /* POLYINT global views: Command centre (#world), Multi-hop explorer (#hop), Research (#research), Coverage (#coverage).
-   Reads data/intel.json (built by `python -m polina.site_intel`) and data/evidence.json. No dependencies.
+   Reads data/intel.json (built by the data pipeline) and data/evidence.json. No dependencies.
    Kinds stay apart everywhere: OBSERVED records, EXTRACTED news claims (verified against their sentence, not facts),
    CALCULATED values. Nothing is generated text: every line shown points to a record. */
 (function(){
@@ -31,7 +31,7 @@ const loadWorld=()=>WORLD?Promise.resolve(WORLD):(H.D.world?Promise.resolve(WORL
 const LAYERS={
   trade:{l:"Trade volume",u:"exports + imports, latest BACI year",v:c=>c.tr?(c.tr.x||0)+(c.tr.m||0):null,f:usdK,k:"Observed · CEPII BACI"},
   conflict:{l:"Conflict deaths",u:"UCDP best estimate, latest year with events",v:c=>c.vi?c.vi.d:null,f:v=>num(v),k:"Observed · UCDP GED 26.1"},
-  actors:{l:"POLYINT actors",u:"people, parties and bodies linked to the country",v:c=>c.ac||null,f:v=>num(v),k:"Polina registry"}};
+  actors:{l:"POLYINT actors",u:"people, parties and bodies linked to the country",v:c=>c.ac||null,f:v=>num(v),k:"POLYINT registry"}};
 function scale(vals){const v=vals.filter(x=>x>0).map(Math.log);const lo=Math.min(...v),hi=Math.max(...v);return x=>!(x>0)?null:hi===lo?1:(Math.log(x)-lo)/(hi-lo)}
 const RAMP=["#0f3b40","#13575a","#187370","#2a9088","#4bb0a2","#7fcfbd","#c4ecd9"];
 const colour=f=>f==null?null:RAMP[Math.min(RAMP.length-1,Math.floor(f*RAMP.length))];
@@ -342,7 +342,7 @@ function answer(q){
    ${ents.length>=2?`<div class="px-step"><h3>2 · How ${esc(nm(ents[0]))} and ${esc(nm(ents[1]))} are linked</h3>${pr.found.length?`${pathSvg(pr,ents[0])}<div class="px-cols"><ol class="px-paths">${pr.found.slice(0,5).map((p,i)=>`<li><div class="px-pm"><b>${p.p.toFixed(2)}</b> ${band(p.p)[0]} · ${p.es.length} step${p.es.length>1?"s":""}</div><div class="px-chain">${chainHtml(p,ents[0],i).replace(/data-p="(\d+)" data-e="(\d+)"/g,'data-rp="$1,$2"')}</div><p class="px-why">${why(p)}</p></li>`).join("")}</ol><aside id="rs-ev" class="px-evp"><div class="px-empty">Open a step for its evidence.</div></aside></div><a class="px-btn" href="#hop/${encodeURIComponent(ents[0])}/${encodeURIComponent(ents[1])}">Open in the multi-hop explorer</a>`:`<p class="px-abst">No chain of up to 4 steps links them in the record.</p>`}
      ${con.length?`<p class="px-warn"><b>Contradiction:</b> the record holds both ${con.map(p=>p.join(" and ")).join("; ")} between them.</p>`:`<p class="px-src">No directly contradictory relations (supports/opposes, approved/rejected, met with/attacked) between them in the record.</p>`}</div>`:""}
    <div class="px-step"><h3>${ents.length>=2?3:2} · What the record says ${tag("x")}</h3>${strong.length?`<ol class="px-cites">${cites}</ol>`:"<p class='px-abst'>No claim in the published evidence matches the question's words.</p>"}</div>
-   <div class="px-step"><h3>Limits</h3><p class="px-src">Claims are extracted automatically from ${num(IN.coverage.evidence.documents)} news documents and checked against their exact source sentence; only some are checked by people. Dates are publication dates where the parser found one; claims without one are marked. Retrieval is keyword-based (BM25) plus exact-name entity matching; reworded questions may miss relevant claims. The Moriah research agent (local language model, planner and judge) is evaluated offline and not yet served here.</p></div>
+   <div class="px-step"><h3>Limits</h3><p class="px-src">Claims are extracted automatically from ${num(IN.coverage.evidence.documents)} news documents and checked against their exact source sentence; only some are checked by people. Dates are publication dates where the parser found one; claims without one are marked. Retrieval is keyword-based (BM25) plus exact-name entity matching; reworded questions may miss relevant claims. A model-based research agent is evaluated offline and is not served here.</p></div>
   </div>`;
 }
 
@@ -365,7 +365,7 @@ PX.coverageBind=function(){const out=H.$("#cv-out");loadIntel().then(()=>{
   </tbody></table>
   <div class="px-cvgrid"><div><h3>News claims by language</h3>${bars(e.by_lang)}</div><div><h3>Entities by type</h3>${bars(e.by_type)}</div><div><h3>Sources monitored by kind (${num(s.n)})</h3>${bars(s.by_kind)}</div><div><h3>Sources by country</h3>${bars(Object.fromEntries(Object.entries(s.by_country||{}).slice(0,10)))}</div><div><h3>Relations most often extracted</h3>${bars(e.by_pred)}</div><div><h3>Actors by kind</h3>${bars(c.actors.by_kind)}</div></div>
   <h3>Missing or incomplete</h3><ul class="px-miss"><li>No BACI trade record for ${miss.length} of ${allC} map entries${miss.length?`: ${esc(miss.slice(0,12).join(", "))}${miss.length>12?" …":""}`:""}.</li><li>${num(e.claims-e.dated)} of ${num(e.claims)} news claims have no publication date (the parser found none, often on homepages); they drop out when news is filtered by year.</li><li>News sources are concentrated in Israel and the region; global news collection is not yet running.</li><li>The CEO's newer harmonised GEOINT outputs were not found on the cluster (expected under <code>data_moshe/</code>, which is empty); the site shows the GEOINT build of 2026-12-12.</li><li>New views are in English; Hebrew, Russian and Arabic fall back to English text.</li></ul>
-  <p class="px-src">Built ${esc(day(c.generated_at))} by <code>python -m polina.site_intel</code> from the site's own data files.</p>`}).catch(e=>fail(out,e))};
+  <p class="px-src">Built ${esc(day(c.generated_at))} from the site's own data files.</p>`}).catch(e=>fail(out,e))};
 const tag2=l=>`<span class="px-k px-k-o">${l}</span>`;
 
 window.POLYINT_X=function(helpers){H=helpers;return {
