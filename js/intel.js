@@ -368,7 +368,7 @@ PX.coverageBind=function(){const out=H.$("#cv-out");loadIntel().then(()=>{
   <p class="px-src">Built ${esc(day(c.generated_at))} from the site's own data files.</p>`}).catch(e=>fail(out,e))};
 // ------------------------------------------------------------ sanctions
 let SAN=null;const SNOTE={};const SS={q:"",s:"",t:"",g:"",both:false,open:null};
-const SAUTH={un_sc:"UN",ofac_sdn:"US OFAC",uk_fcdo:"UK",eu_fsf:"EU"};
+const SAUTH={un_sc:"UN",ofac_sdn:"US OFAC",us_ofac_cons:"US OFAC (non-SDN)",us_csl:"US Commerce/State",uk_fcdo:"UK",eu_fsf:"EU",ca_sema:"Canada",ch_seco:"Switzerland"};
 const STYPE={person:"Person",entity:"Entity",vessel:"Vessel",aircraft:"Aircraft"};
 const loadSan=()=>SAN?Promise.resolve(SAN):H.load("sanctions/index.json").then(d=>{d.rows.forEach(r=>{r.h=[r.n,r.o,r.r,r.x,...(r.al||[])].filter(Boolean).join(" | ").toLowerCase()});return SAN=d});
 PX.sanctions=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Sanctions and designations · official lists</p>
@@ -386,7 +386,7 @@ function snFilters(){const d=SAN,regs={};d.rows.forEach(r=>{if((!SS.s||r.s===SS.
   H.$("#sn-filt").innerHTML=btn("s","","All authorities")+Object.keys(d.authorities).map(s=>btn("s",s,SAUTH[s]||s)).join("")+
    ` · `+btn("t","","All types")+Object.keys(STYPE).map(t=>btn("t",t,STYPE[t])).join("")+
    ` · <label class="px-src"><input type="checkbox" id="sn-both" ${SS.both?"checked":""}> listed by both the UK and the UN (as the UK record states)</label>`+
-   `<div class="px-tabs">${btn("g","","Every regime")}${top.map(([g,n])=>btn("g",g,`${g} (${num(n)})`)).join("")}</div>`;
+   `<div class="px-tabs">${btn("g","","Every regime")}${top.map(([g,n])=>btn("g",g,`${g.length>70?g.slice(0,67)+"…":g} (${num(n)})`)).join("")}</div>`;
   document.querySelectorAll("#sn-filt button").forEach(b=>b.onclick=()=>{SS[b.dataset.k]=b.dataset.v;if(b.dataset.k==="s")SS.g="";snFilters();snList()});
   H.$("#sn-both").onchange=e=>{SS.both=e.target.checked;snList()}}
 function snMatch(r){if(SS.s&&r.s!==SS.s)return false;if(SS.t&&r.t!==SS.t)return false;if(SS.g&&!(r.g||"").split("; ").includes(SS.g))return false;
@@ -411,7 +411,7 @@ function snOpen(key){const [s,ref]=key.split("|"),r=SAN.rows.find(x=>x.s===s&&x.
   const ready=SNOTE[s]?Promise.resolve(SNOTE[s]):H.load(`sanctions/notes-${s}.json`).then(n=>SNOTE[s]=n).catch(()=>SNOTE[s]={});
   ready.then(n=>{if(SS.open!==key)return;draw(n[r.r]);box.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>snOpen(b.dataset.sn))})}
 PX.sanctionsBind=function(){const out=H.$("#sn-out"),q=H.$("#sn-q");SS.q=decodeURIComponent(H.hashParts().slice(1).join("/")||"");q.value=SS.q;
-  loadSan().then(d=>{H.$("#sn-auth").innerHTML=`<div class="px-cvgrid">${Object.entries(d.authorities).map(([s,a])=>`<div><h3>${esc(a.authority)}</h3><p>${esc(a.list)} · edition ${esc(a.edition)}</p><p><b>${num(a.n)}</b> listings: ${Object.entries(a.by_type).map(([t,n])=>`${num(n)} ${esc((STYPE[t]||t).toLowerCase())}`).join(", ")}</p><p class="px-src">Valid in: ${esc(a.jurisdiction)}</p></div>`).join("")}${Object.values(d.not_available||{}).map(n=>`<div><h3>${esc(n)}</h3><p class="px-src">Not available: the publisher's service did not return the list. Retried daily.</p></div>`).join("")}</div>`;
+  loadSan().then(d=>{H.$("#sn-auth").innerHTML=`<div class="px-cvgrid">${Object.entries(d.authorities).map(([s,a])=>`<div><h3>${esc(a.authority)}</h3><p>${esc(a.list)} · edition ${esc(a.edition)}</p><p><b>${num(a.n)}</b> listings: ${Object.entries(a.by_type).map(([t,n])=>`${num(n)} ${esc((STYPE[t]||t).toLowerCase())}`).join(", ")}</p><p class="px-src">Valid in: ${esc(a.jurisdiction)}</p>${a.meaning?`<p class="px-src">${esc(a.meaning)}</p>`:""}</div>`).join("")}${Object.values(d.not_available||{}).map(n=>`<div><h3>${esc(n)}</h3><p class="px-src">Not available: the publisher's service did not return the list. Retried daily.</p></div>`).join("")}</div>`;
     snFilters();snList();
     let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{SS.q=q.value;history.replaceState(null,"","#sanctions"+(SS.q?"/"+encodeURIComponent(SS.q):""));snList()},150)};
     H.$("#sn-f").onsubmit=e=>e.preventDefault()}).catch(e=>fail(out,e))};
