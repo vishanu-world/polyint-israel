@@ -1,4 +1,4 @@
-/* POLYINT global views: Command centre (#world), Multi-hop explorer (#hop), Research (#research), Coverage (#coverage), Sanctions (#sanctions), Institutions (#inst).
+/* POLYINT global views: Command centre (#world), Multi-hop explorer (#hop), Research (#research), Coverage (#coverage), Sanctions (#sanctions), Institutions (#inst), Actors worldwide (#actors).
    Reads data/intel.json (built by the data pipeline) and data/evidence.json. No dependencies.
    Kinds stay apart everywhere: OBSERVED records, EXTRACTED news claims (verified against their sentence, not facts),
    CALCULATED values. Nothing is generated text: every line shown points to a record. */
@@ -509,8 +509,50 @@ PX.instBind=function(){const out=H.$("#in-out"),hp=H.hashParts();if(hp[1]&&ITABS
     const sel=H.$("#in-e"),reg={};d.economies.forEach(e=>(reg[e.region||"Other economies and territories"]=reg[e.region||"Other economies and territories"]||[]).push(e));
     sel.innerHTML=Object.keys(reg).sort().map(r=>`<optgroup label="${esc(r)}">${reg[r].sort((a,b)=>a.n.localeCompare(b.n)).map(e=>`<option value="${e.iso3}" ${e.iso3===IS.iso?"selected":""}>${esc(e.n)}</option>`).join("")}</optgroup>`).join("");
     sel.onchange=()=>{IS.iso=sel.value;IS.code=null;inGo()};inGo()}).catch(e=>fail(out,e))};
+// ------------------------------------------------------------ actors worldwide (Wikidata, GLEIF, ROR)
+let AW=null;const AWF={};const AS={c:"ISR",k:"p",q:"",sub:-1,n:200};
+const AWK=["p","o","y","f","i","s","e"];
+const loadAw=()=>AW?Promise.resolve(AW):H.load("actors/index.json").then(d=>(AW=d));
+const loadAwf=(c,k)=>AWF[c+k]?Promise.resolve(AWF[c+k]):H.load(`actors/c/${c}-${k}.json`).then(d=>{d.forEach(r=>r.h=(r[1]+" "+r[3]).toLowerCase());return AWF[c+k]=d});
+PX.actors=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Actors worldwide · Wikidata, GLEIF, ROR</p>
+  <h1>Who acts, where: people in public roles, organisations, parties and offices.</h1>
+  <p class="lede">One index built from open registers. Records from different registers are joined only when they share an exact identifier (a Wikidata item stating an LEI, ROR stating a Wikidata item), never by name. Artworks, patents, post offices, roads, ships, journals and fictional people are removed by stated rules, each with its reason.</p>
+  <div id="aw-k">${skel(2)}</div>
+  <div class="px-ipick"><label for="aw-c">Country</label><select id="aw-c"></select></div>
+  <div class="px-tabs" id="aw-t" role="tablist"></div>
+  <form id="aw-f" class="px-ask" role="search"><div class="px-search"><label for="aw-q">Filter names and descriptions</label><input id="aw-q" autocomplete="off" placeholder="e.g. minister, central bank, university"></div></form>
+  <div id="aw-out" class="px-out">${skel(5)}</div>
+  </div></section>`};
+function awHead(){const d=AW;H.$("#aw-k").innerHTML=`<div class="px-kpis px-awk">${[[num(d.total_index),"actors in the index","Wikidata, GLEIF and ROR, cleaned and joined"],
+   [num(d.listed),"listed on this site","anchored in Wikidata or ROR"],[num(d.by_kind.person||0),"people in public roles","Wikidata: holders of positions or party members"],
+   [num(d.gleif_total),"legal entities with an LEI","GLEIF: counted per country, searchable at GLEIF"]].map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><em>${c}</em></div>`).join("")}</div>`}
+function awTabs(){const c=AW.countries.find(x=>x.iso3===AS.c)||{k:{}};
+  H.$("#aw-t").innerHTML=AWK.filter(k=>c.k[k]).map(k=>`<button type="button" role="tab" data-ak="${k}" aria-selected="${AS.k===k}">${esc(AW.kinds[k])} (${num(c.k[k])})</button>`).join("")||`<span class="px-src">No actors listed for this country.</span>`;
+  document.querySelectorAll("#aw-t [data-ak]").forEach(b=>b.onclick=()=>{AS.k=b.dataset.ak;AS.sub=-1;AS.n=200;awGo()})}
+function awGo(){const c=AW.countries.find(x=>x.iso3===AS.c);if(!c)return;if(!c.k[AS.k])AS.k=AWK.find(k=>c.k[k])||"p";
+  history.replaceState(null,"",`#actors/${AS.c}/${AS.k}`);awTabs();const out=H.$("#aw-out");
+  if(!c.k[AS.k]){out.innerHTML="";return}out.innerHTML=skel(5);loadAwf(AS.c,AS.k).then(rows=>awList(out,rows,c)).catch(e=>fail(out,e))}
+function awList(out,rows,c){const q=AS.q.trim().toLowerCase(),ws=q?q.split(/\s+/):[];
+  const hit=rows.filter(r=>(AS.sub<0||r[2]===AS.sub)&&ws.every(w=>r.h.includes(w)));
+  const subs={};rows.forEach(r=>subs[r[2]]=(subs[r[2]]||0)+1);
+  const link=r=>{const L=[];if(/^Q\d+$/.test(r[0]))L.push(`<a href="https://www.wikidata.org/wiki/${r[0]}" rel="noopener">Wikidata</a>`);
+    if(r[5])L.push(`<a href="https://search.gleif.org/#/record/${encodeURIComponent(r[5])}" rel="noopener">LEI</a>`);
+    const ror=r[6]||(r[0].startsWith("R:")?"https://ror.org/"+r[0].slice(2):"");if(ror)L.push(`<a href="${esc(ror)}" rel="noopener">ROR</a>`);return L.join(" · ")};
+  out.innerHTML=`${Object.keys(subs).length>1?`<div class="px-tabs" id="aw-s"><button type="button" data-as="-1" aria-selected="${AS.sub<0}">All types</button>${Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<button type="button" data-as="${s}" aria-selected="${AS.sub===+s}">${esc(AW.subkinds[s])} (${num(n)})</button>`).join("")}</div>`:""}
+   <p class="px-src">${num(hit.length)} of ${num(rows.length)} ${esc(AW.kinds[AS.k].toLowerCase())} in ${esc(c.n)}${hit.length>AS.n?` · showing ${num(AS.n)}, most referenced first: filter to narrow`:""}.${AS.k==="o"&&c.gleif?` GLEIF also lists ${num(c.gleif)} legal entities here; those not linked to Wikidata are searchable at <a href="https://search.gleif.org/" rel="noopener">GLEIF</a>.`:""}</p>
+   <table class="px-tab px-awtab"><thead><tr><th>Name</th><th>Type</th><th>Description</th><th>Records</th></tr></thead><tbody>${hit.slice(0,AS.n).map(r=>`<tr><td dir="auto">${esc(r[1])}</td><td>${esc(AW.subkinds[r[2]])}</td><td dir="auto" class="px-src">${esc(r[3]||"")}</td><td>${link(r)}</td></tr>`).join("")}</tbody></table>
+   ${hit.length>AS.n?`<button type="button" class="px-btn" id="aw-more">Show ${num(Math.min(1000,hit.length-AS.n))} more</button>`:""}
+   <details class="px-method"><summary>How this list is made</summary><pre class="px-irules">${esc(AW.rules)}</pre><p class="px-src">Licences: Wikidata, GLEIF and ROR data are CC0. Excluded from Wikidata: ${Object.entries(AW.excluded.wikidata).map(([k,n])=>`${esc(k)} ${num(n)}`).join("; ")}. Excluded from GLEIF: ${Object.entries(AW.excluded.gleif).map(([k,n])=>`${esc(k)} ${num(n)}`).join("; ")}.</p></details>`;
+  out.querySelectorAll("#aw-s [data-as]").forEach(b=>b.onclick=()=>{AS.sub=+b.dataset.as;AS.n=200;awList(out,rows,c)});
+  const m=H.$("#aw-more");if(m)m.onclick=()=>{AS.n+=1000;awList(out,rows,c)}}
+PX.actorsBind=function(){const out=H.$("#aw-out"),hp=H.hashParts();if(hp[1])AS.c=hp[1].toUpperCase();if(hp[2]&&AWK.includes(hp[2]))AS.k=hp[2];
+  loadAw().then(d=>{awHead();if(!d.countries.some(c=>c.iso3===AS.c))AS.c="ISR";const sel=H.$("#aw-c");
+    sel.innerHTML=d.countries.map(c=>`<option value="${esc(c.iso3)}" ${c.iso3===AS.c?"selected":""}>${esc(c.n)} (${num(Object.values(c.k).reduce((a,b)=>a+b,0))})</option>`).join("");
+    sel.onchange=()=>{AS.c=sel.value;AS.sub=-1;AS.n=200;awGo()};
+    let t=null;const q=H.$("#aw-q");q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{AS.q=q.value;AS.n=200;const c=AW.countries.find(x=>x.iso3===AS.c);loadAwf(AS.c,AS.k).then(r=>awList(out,r,c))},200)};
+    H.$("#aw-f").onsubmit=e=>e.preventDefault();awGo()}).catch(e=>fail(out,e))};
 const tag2=l=>`<span class="px-k px-k-o">${l}</span>`;
 
 window.POLYINT_X=function(helpers){H=helpers;return {
-  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind],sanctions:[PX.sanctions,PX.sanctionsBind],inst:[PX.inst,PX.instBind]}};
+  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind],sanctions:[PX.sanctions,PX.sanctionsBind],inst:[PX.inst,PX.instBind],actors:[PX.actors,PX.actorsBind]}};
 })();

@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["en", "he", "ru", "ar"]
-VIEWS = ["#world", "#world/ISR", "#sanctions", "#sanctions/Hezbollah", "#inst", "#inst/weo/USA", "#inst/oecd_eo/DEU", "#inst/method/ISR", "#hop/C%3AIRN/C%3AUSA", "#research/How%20is%20Iran%20connected%20to%20Qatar%3F", "#coverage", "#overview", "#pol", "#pol/people", "#pol/countries/ISR", "#poll", "#poll/groups", "#forecasts", "#news", "#geo", "#method", "#a",
+VIEWS = ["#world", "#world/ISR", "#sanctions", "#sanctions/Hezbollah", "#inst", "#inst/weo/USA", "#inst/oecd_eo/DEU", "#inst/method/ISR", "#actors", "#actors/USA/o", "#actors/FRA/p", "#hop/C%3AIRN/C%3AUSA", "#research/How%20is%20Iran%20connected%20to%20Qatar%3F", "#coverage", "#overview", "#pol", "#pol/people", "#pol/countries/ISR", "#poll", "#poll/groups", "#forecasts", "#news", "#geo", "#method", "#a",
          "#a/IL%3Aparty%3A1113", "#a/IL%3Amk%3A965", "#network/IL%3Amk%3A965", "#/person/IL:mk:965"]
 KEY = re.compile(r"\b(kg|nt|pr|lb|dr|tr|gr|pp|dt|cat|sph)_[a-z0-9_]+\b")
 IGNORE = ("Failed to load resource", "fonts.g")   # web fonts are blocked in some sandboxes; a 404 for optional files is handled by the site
