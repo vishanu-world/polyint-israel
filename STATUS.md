@@ -17,6 +17,7 @@ described here.
 | **Research** | `#research/<question>` | Experimental | Entities recognised in a question, matching claims with citations and publication dates, paths between entities, contradictions, and abstention when evidence is thin. No generated text |
 | Coverage | `#coverage` | Production | Every dataset with kind, coverage, last update, freshness, validation, and what is missing |
 | Sanctions | `#sanctions` | Production | Official sanctions and export-control listings from the UN, US (OFAC; Commerce and State), UK, Canada and Switzerland: search names, aliases and references; filter by authority, type and regime; each authority's own narrative; cross-references where an authority's record states the UN reference |
+| Institutions | `#inst` | Production | World Bank, IMF, OECD and UN statistics in separate tabs (headline indicators per economy, with the publisher's status and IMF revisions between editions), and a Compare tab classifying every gap between two publishers for nine quantities by stated rules; Method tab with outcomes, rules and known limits |
 
 Intelligence answers "how are these connected, and on what record"; Research answers "what does the record say
 about this question, and how sure can we be". They share the published data, not their logic.
@@ -31,6 +32,7 @@ about this question, and how sure can we be". They share the published data, not
 | `data/geoint/` | Trade (BACI 1995–2024), conflict (UCDP GED 1989–2025), World Bank indicators, country pairs | CEPII (Etalab 2.0), UCDP (CC BY 4.0), World Bank (CC BY 4.0) | Per GEOINT build |
 | `data/intel.json` | Country summaries, 2,240 calculated trade edges, news-entity ↔ country identities (exact name only), coverage counts | Computed from the files above | Daily |
 | `data/sanctions/` | 48,701 listings (UN 1,008 · US OFAC SDN 19,618 · US OFAC non-SDN 489 · US Commerce/State 6,218 · UK 6,479 · Canada 5,830 · Switzerland 9,059), aliases, regimes, listing dates, the authorities' narratives; no identity documents, addresses, full birth dates or contact details; no name-based links to other actors | UN Security Council, US Treasury OFAC (US public domain), UK FCDO (OGL v3.0), US Consolidated Screening List (US public domain), Global Affairs Canada, Swiss SECO; EU list not yet available (publisher service down) | Daily, 06:15 Israel time; a day's update is held back if any authority's count falls by more than a fifth |
+| `data/institutions/` | 238 economies: World Bank WDI (32 headline indicators), IMF WEO (11), OECD Economic Outlook (8, 51 economies), UN World Population Prospects (4); 99,392 pairwise comparisons with outcome, gap, confidence and reason | World Bank (CC BY 4.0), IMF, OECD (CC BY 4.0), UN DESA (CC BY 3.0 IGO) | With each new edition |
 
 Kinds are never mixed: **observed** (official records, statistics), **extracted** (news claims), **calculated**
 (shares, ranks, path support).

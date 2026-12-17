@@ -100,3 +100,15 @@
 .px-sntab{width:100%}.px-sntab td{vertical-align:top}.px-sntab .px-node{text-align:start}
 #sn-filt label{display:inline-flex;gap:6px;align-items:center;margin-inline-start:8px}
 @media(max-width:700px){.px-sntab th:nth-child(4),.px-sntab td:nth-child(4),.px-sntab th:nth-child(6),.px-sntab td:nth-child(6){display:none}}
+
+/* institutions */
+.px-i4{grid-template-columns:repeat(4,minmax(0,1fr))}.px-ikey{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-inline-end:6px;vertical-align:middle}
+.px-ipick{display:flex;gap:10px;align-items:center;margin:10px 0 16px}.px-ipick select{background:transparent;color:inherit;border:1px solid var(--pln);border-radius:6px;padding:6px 10px;font:inherit;max-width:100%}
+.px-ipick select option,.px-ipick select optgroup{color:#111;background:#fff}
+.px-ichart{width:100%;height:auto;max-height:280px;display:block;margin:8px 0}.px-ichart .px-ig{stroke:var(--pln);stroke-width:1}.px-ichart .px-i0{stroke:var(--pmu);stroke-width:1}
+.px-ichart .px-it{fill:var(--pmu);font:11px Inter,system-ui,sans-serif}.px-ichart polyline,.px-isp polyline{fill:none;stroke-width:2}.px-il{stroke-linejoin:round}
+.px-isp{width:100px;height:24px}.px-ib{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.px-icmp{margin-bottom:4px}.px-itab td{font-variant-numeric:tabular-nums}.px-isel td{background:var(--pac2)}.px-icols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.px-irules{white-space:pre-wrap;font:13px/1.5 Inter,system-ui,sans-serif;color:var(--pmu)}.px-iabout code{word-break:break-all}
+@media(max-width:1100px){.px-i4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.px-io3{color:#4fd1c5}.px-io2{color:#9cc56b}.px-io1{color:#e5a54b}.px-io0{color:var(--pmu)}

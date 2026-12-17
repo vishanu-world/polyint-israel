@@ -1,4 +1,4 @@
-/* POLYINT global views: Command centre (#world), Multi-hop explorer (#hop), Research (#research), Coverage (#coverage), Sanctions (#sanctions).
+/* POLYINT global views: Command centre (#world), Multi-hop explorer (#hop), Research (#research), Coverage (#coverage), Sanctions (#sanctions), Institutions (#inst).
    Reads data/intel.json (built by the data pipeline) and data/evidence.json. No dependencies.
    Kinds stay apart everywhere: OBSERVED records, EXTRACTED news claims (verified against their sentence, not facts),
    CALCULATED values. Nothing is generated text: every line shown points to a record. */
@@ -415,8 +415,102 @@ PX.sanctionsBind=function(){const out=H.$("#sn-out"),q=H.$("#sn-q");SS.q=decodeU
     snFilters();snList();
     let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{SS.q=q.value;history.replaceState(null,"","#sanctions"+(SS.q?"/"+encodeURIComponent(SS.q):""));snList()},150)};
     H.$("#sn-f").onsubmit=e=>e.preventDefault()}).catch(e=>fail(out,e))};
+// ------------------------------------------------------------ institutions: World Bank, IMF, OECD, UN
+let INS=null;const IEC={};const IS={tab:"compare",iso:"ISR",concept:"gdp_growth",code:null};
+const ICOL={wdi:"#5b9bd5",weo:"#4fbf8f",oecd_eo:"#e0a040",un_wpp:"#b48ee8"};
+const ITABS=[["compare","Compare"],["wdi","World Bank"],["weo","IMF"],["oecd_eo","OECD"],["un_wpp","UN"],["method","Method"]];
+const ICON={gdp_growth:"GDP growth",gdp_usd:"GDP, US dollars",inflation:"Inflation",unemployment:"Unemployment",gov_debt:"Government debt",
+  current_account:"Current account",exports_volume:"Export volume",imports_volume:"Import volume",population:"Population"};
+const IOUT={"AGREEMENT":"px-io3","CLOSE AGREEMENT":"px-io2","METHODOLOGICAL DIFFERENCE":"px-io0","ESTIMATE VS ACTUAL":"px-io0","TEMPORAL DIFFERENCE":"px-io0","MATERIAL DISCREPANCY":"px-io1","INSUFFICIENT EVIDENCE":"px-io0"};
+const loadIns=()=>INS?Promise.resolve(INS):H.load("institutions/index.json").then(d=>(INS=d));
+const loadIec=iso=>IEC[iso]?Promise.resolve(IEC[iso]):H.load(`institutions/econ/${iso}.json`).then(d=>(IEC[iso]=d));
+const ifmt=(v,u)=>{if(v==null)return "—";if(u==="persons"){return Math.abs(v)>=1e6?num(v/1e6,2)+" m":num(v)}
+  if(u==="thousands")return num(v/1e3,2)+" m";if(u==="current US$"){const a=Math.abs(v);return a>=1e12?"$"+num(v/1e12,2)+" tn":a>=1e9?"$"+num(v/1e9,1)+" bn":a>=1e6?"$"+num(v/1e6,1)+" m":"$"+num(v)}
+  return num(v,Math.abs(v)<10?2:1)};
+const ibadge=o=>`<span class="px-ib ${IOUT[o]||"px-io0"}" title="${esc((INS.outcomes||{})[o]||"")}">${esc(o.toLowerCase())}</span>`;
+const iname=iso=>((INS.economies.find(e=>e.iso3===iso))||{}).n||iso;
+function ichart(lines,unit){ // lines: [{src, pts:[[year,value,proj]]}]
+  const all=lines.flatMap(l=>l.pts);if(!all.length)return `<div class="px-empty">No values for this economy.</div>`;
+  const W=720,Hh=230,L=64,R=12,T=12,B=26,ys=all.map(p=>p[0]),vs=all.map(p=>p[1]);
+  let x0=Math.min(...ys),x1=Math.max(...ys),y0=Math.min(...vs),y1=Math.max(...vs);if(x0===x1)x1++;if(y0===y1){y0-=1;y1+=1}
+  if(y0>0&&unit.startsWith("%"))y0=0;const pad=(y1-y0)*.06;y0-=pad;y1+=pad;
+  const X=y=>L+(y-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(Hh-T-B);
+  const ticks=[0,1,2,3,4].map(i=>y0+(y1-y0)*i/4);
+  let g=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" class="px-ig"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end" class="px-it">${esc(ifmt(t,unit))}</text>`).join("");
+  if(y0<0&&y1>0)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" class="px-i0"/>`;
+  const step=Math.max(1,Math.ceil((x1-x0)/8));for(let y=Math.ceil(x0/step)*step;y<=x1;y+=step)g+=`<text x="${X(y)}" y="${Hh-8}" text-anchor="middle" class="px-it">${y}</text>`;
+  const seg=(pts,dash)=>pts.length>1?`<polyline points="${pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" ${dash?'stroke-dasharray="4 4"':""}/>`:"";
+  const ln=lines.map(l=>{const a=l.pts.filter(p=>!p[2]),b=l.pts.filter(p=>p[2]);if(a.length&&b.length)b.unshift(a[a.length-1]);
+    return `<g class="px-il" stroke="${ICOL[l.src]}"><title>${esc(INS.sources[l.src].short)}</title>${seg(a,0)}${seg(b,1)}${l.pts.length===1?`<circle cx="${X(l.pts[0][0])}" cy="${Y(l.pts[0][1])}" r="3" fill="${ICOL[l.src]}"/>`:""}</g>`}).join("");
+  return `<svg class="px-ichart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Values by year">${g}${ln}</svg>
+   <p class="px-src">${lines.map(l=>`<span class="px-ikey" style="--c:${ICOL[l.src]}"></span>${esc(INS.sources[l.src].short)}`).join(" · ")} · dashed: estimate or projection</p>`}
+PX.inst=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Institutions · official statistics</p>
+  <h1>What the World Bank, IMF, OECD and UN publish, side by side.</h1>
+  <p class="lede">Each number is the publisher's own. Where two of them report the same quantity for the same economy and year, the gap is classified by a stated rule. A disagreement is not evidence of error or dishonesty, an agreement is not proof of accuracy, and nothing here decides which publisher is right.</p>
+  <div id="in-src">${skel(2)}</div>
+  <div class="px-tabs" id="in-tabs" role="tablist"></div>
+  <div class="px-ipick"><label for="in-e">Economy</label><select id="in-e"></select></div>
+  <div id="in-out" class="px-out">${skel(5)}</div>
+  </div></section>`};
+function inSrc(){const d=INS;H.$("#in-src").innerHTML=`<div class="px-cvgrid px-i4">${d.order.map(s=>{const a=d.sources[s];
+  return `<div><h3><span class="px-ikey" style="--c:${ICOL[s]}"></span>${esc(a.publisher)}</h3><p>${esc(a.dataset)}</p><p><b>${num(a.economies)}</b> economies · ${num(a.indicators.length)} indicators</p><p class="px-src">Edition ${esc(a.edition||"—")}</p></div>`}).join("")}</div>
+  <p class="px-src">${num(d.comparisons)} comparisons across ${num(d.economies.length)} economies and ${Object.keys(d.concepts).length} quantities.</p>`}
+function inTabs(){H.$("#in-tabs").innerHTML=ITABS.map(([k,l])=>`<button type="button" role="tab" data-it="${k}" aria-selected="${IS.tab===k}">${esc(l)}</button>`).join("");
+  document.querySelectorAll("#in-tabs [data-it]").forEach(b=>b.onclick=()=>{IS.tab=b.dataset.it;IS.code=null;inGo()})}
+function inGo(){history.replaceState(null,"",`#inst/${IS.tab}/${IS.iso}`);inTabs();H.$(".px-ipick").hidden=IS.tab==="method";const out=H.$("#in-out");
+  if(IS.tab==="method")return inMethod(out);out.innerHTML=skel(4);
+  loadIec(IS.iso).then(e=>IS.tab==="compare"?inCompare(out,e):inPub(out,e,IS.tab)).catch(err=>fail(out,err))}
+function inCompare(out,e){const d=INS,c=d.concepts[IS.concept],unit=c.unit;
+  const st={};e.cmp.forEach(r=>{if(r[0]!==IS.concept)return;if(r[11])st[r[1]+"|"+r[3]]=r[11];if(r[12])st[r[2]+"|"+r[3]]=r[12]});
+  const proj=s=>/project|estimat|forecast/.test(s||"");
+  const lines=d.order.filter(s=>c.by[s]).map(s=>{const b=c.by[s],pts=((e.series[s]||{})[b.code]||[]).map(p=>[p[0],p[1]*b.scale,proj(p[2]||st[s+"|"+p[0]])]);return {src:s,pts}}).filter(l=>l.pts.length);
+  const rows=e.cmp.filter(r=>r[0]===IS.concept),years=[...new Set(rows.map(r=>r[3]))].sort((a,b)=>b-a);
+  const oc={};rows.forEach(r=>oc[r[6]]=(oc[r[6]]||0)+1);
+  const pairs=[...new Set(rows.map(r=>r[1]+"|"+r[2]))];
+  const val=(s,y)=>{const b=c.by[s];if(!b)return null;const p=((e.series[s]||{})[b.code]||[]).find(p=>p[0]===y);return p?p[1]*b.scale:null};
+  const srcs=d.order.filter(s=>c.by[s]&&lines.some(l=>l.src===s));
+  out.innerHTML=`<div class="px-tabs" id="in-c">${Object.keys(d.concepts).map(k=>`<button type="button" data-ic="${k}" aria-selected="${IS.concept===k}">${esc(ICON[k]||k)}</button>`).join("")}</div>
+   <h2>${esc(e.name)}: ${esc(ICON[IS.concept]||IS.concept)} <span class="px-src">(${esc(unit)})</span></h2>
+   ${ichart(lines,unit)}
+   <p>${Object.entries(oc).sort((a,b)=>b[1]-a[1]).map(([o,n])=>`${ibadge(o)} ${num(n)}`).join(" &nbsp; ")||"No pair of publishers reports this quantity for this economy."}</p>
+   ${pairs.map(p=>{const [a,b]=p.split("|"),dep=d.dependence[`${a}|${b}|${IS.concept}`];return dep&&dep!=="independent"?`<p class="px-src">${esc(d.sources[a].short)} and ${esc(d.sources[b].short)}: ${esc(dep)}. Agreement between them is not independent corroboration.</p>`:""}).join("")}
+   <details class="px-method"><summary>What each publisher measures</summary><table class="px-tab"><thead><tr><th>Publisher</th><th>Series</th><th>Coverage</th><th>Method</th><th>Built from</th></tr></thead><tbody>
+   ${d.order.filter(s=>c.by[s]).map(s=>{const b=c.by[s];return `<tr><td>${esc(d.sources[s].short)}</td><td>${esc(b.code)}</td><td>${esc(b.coverage)}</td><td>${esc(b.method)}</td><td>${esc(b.upstream)}</td></tr>`}).join("")}</tbody></table></details>
+   ${years.length?`<table class="px-tab px-itab"><thead><tr><th>Year</th>${srcs.map(s=>`<th>${esc(d.sources[s].short)}</th>`).join("")}<th>Comparison</th></tr></thead><tbody>${years.map(y=>{
+     const rs=rows.filter(r=>r[3]===y);return `<tr><td>${y}</td>${srcs.map(s=>`<td>${esc(ifmt(val(s,y),unit))}</td>`).join("")}<td>${rs.map(r=>`<div class="px-icmp"><b>${esc(d.sources[r[1]].short)}–${esc(d.sources[r[2]].short)}</b> ${ibadge(r[6])}${unit==="persons"||unit==="current US$"?(r[8]!=null?` gap ${esc(num(Math.abs(r[8])*100,1))} %`:""):(r[7]!=null?` gap ${esc(num(Math.abs(r[7]),2))} pts`:"")} <span class="px-src">${esc(e.why[r[10]]||"")}${r[9]?` · confidence ${esc(r[9])}`:""}</span></div>`).join("")}</td></tr>`}).join("")}</tbody></table>`:""}`;
+  document.querySelectorAll("#in-c [data-ic]").forEach(b=>b.onclick=()=>{IS.concept=b.dataset.ic;inCompare(out,e)})}
+function inPub(out,e,s){const d=INS,a=d.sources[s],ser=e.series[s]||{};
+  const rows=a.indicators.filter(i=>ser[i.code]&&ser[i.code].length);
+  if(!IS.code||!ser[IS.code])IS.code=rows.length?rows[0].code:null;
+  const cur=a.indicators.find(i=>i.code===IS.code);
+  const proj=p=>/project|estimat|forecast/i.test(p[2]||"");
+  const spark=pts=>{if(pts.length<2)return "";const vs=pts.map(p=>p[1]),lo=Math.min(...vs),hi=Math.max(...vs)||1,x0=pts[0][0],x1=pts[pts.length-1][0]||x0+1;
+    return `<svg class="px-isp" viewBox="0 0 100 24" aria-hidden="true"><polyline stroke="${ICOL[s]}" points="${pts.map(p=>((p[0]-x0)/(x1-x0||1)*100).toFixed(1)+","+(22-(p[1]-lo)/((hi-lo)||1)*20).toFixed(1)).join(" ")}"/></svg>`};
+  const rev=s==="weo"?e.rev.filter(r=>r[0]===IS.code):[];
+  out.innerHTML=`<div class="px-iabout"><p><b>${esc(a.name)}</b>. ${esc(a.publisher)}, edition ${esc(a.edition||"—")}. ${esc(a.licence||"")}</p>
+    <p class="px-src">Source endpoint: <code>${esc(a.api)}</code>. Quantities compared with the other publishers: ${a.compared.map(k=>esc(ICON[k]||k)).join(", ")}.${s==="wdi"?" Shown: a fixed set of headline indicators out of the 1,498 in World Development Indicators.":""}</p></div>
+   ${rows.length?`<div class="px-cols px-icols"><div><table class="px-tab px-itab"><thead><tr><th>Indicator</th><th>Latest</th><th>Year</th><th></th></tr></thead><tbody>${rows.map(i=>{const pts=ser[i.code],l=[...pts].reverse().find(p=>!proj(p))||pts[pts.length-1];
+     return `<tr class="${i.code===IS.code?"px-isel":""}"><td><button type="button" class="px-node" data-ii="${esc(i.code)}">${esc(i.name)}</button><div class="px-src">${esc(i.code)}${i.unit?` · ${esc(i.unit)}`:""}</div></td><td>${esc(ifmt(l[1],i.unit))}</td><td>${l[0]}</td><td>${spark(pts)}</td></tr>`}).join("")}</tbody></table></div>
+    <div>${cur?`<h3>${esc(e.name)}: ${esc(cur.name)}</h3>${ichart([{src:s,pts:ser[cur.code].map(p=>[p[0],p[1],proj(p)])}],cur.unit||"")}
+     <table class="px-tab px-itab"><thead><tr><th>Year</th><th>Value</th><th>Status</th></tr></thead><tbody>${[...ser[cur.code]].reverse().map(p=>`<tr><td>${p[0]}</td><td>${esc(ifmt(p[1],cur.unit))}</td><td class="px-src">${esc(p[2]||(s==="wdi"?"as published":s==="un_wpp"?"":"no status in the data"))}</td></tr>`).join("")}</tbody></table>
+     ${rev.length?`<h4>Revisions between IMF editions</h4><table class="px-tab px-itab"><thead><tr><th>Year</th><th>First</th><th>Latest</th><th></th></tr></thead><tbody>${rev.map(r=>`<tr><td>${r[1]}</td><td>${esc(ifmt(r[2],cur.unit))} <span class="px-src">${esc(r[4])}</span></td><td>${esc(ifmt(r[3],cur.unit))} <span class="px-src">${esc(r[5])}</span></td><td>${r[6]?'<span class="px-ib px-io1">large</span>':""}</td></tr>`).join("")}</tbody></table>`:""}`:""}</div></div>`
+    :`<div class="px-empty">${esc(a.publisher)} publishes none of these indicators for ${esc(e.name)}.${s==="oecd_eo"?" The OECD Economic Outlook covers OECD members and a few partner economies.":""}</div>`}`;
+  out.querySelectorAll("[data-ii]").forEach(b=>b.onclick=()=>{IS.code=b.dataset.ii;inPub(out,e,s)})}
+function inMethod(out){const d=INS,P=Object.entries(d.pairs);
+  const tot=o=>Object.values(o).reduce((s,x)=>s+Object.values(x).reduce((a,b)=>a+b,0),0);
+  out.innerHTML=`<h2>How the comparison works</h2><table class="px-tab"><thead><tr><th>Outcome</th><th>Meaning</th></tr></thead><tbody>${Object.entries(d.outcomes).map(([o,m])=>`<tr><td>${ibadge(o)}</td><td>${esc(m)}</td></tr>`).join("")}</tbody></table>
+   <h3>Rules</h3><pre class="px-irules">${esc((d.rules||"").replace(/^\(stated[^)]*\):\s*/,""))}</pre>
+   <h3>Known limits</h3><ul>${d.limits.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+   <h3>Outcomes by pair of publishers (all economies)</h3><table class="px-tab"><thead><tr><th>Pair</th><th>Comparisons</th>${Object.keys(d.outcomes).map(o=>`<th>${esc(o.toLowerCase())}</th>`).join("")}</tr></thead><tbody>${P.map(([k,v])=>{const [a,b]=k.split("|"),sum={};Object.values(v).forEach(x=>Object.entries(x).forEach(([o,n])=>sum[o]=(sum[o]||0)+n));
+     return `<tr><td>${esc(d.sources[a].short)}–${esc(d.sources[b].short)}</td><td>${num(tot(v))}</td>${Object.keys(d.outcomes).map(o=>`<td>${num(sum[o]||0)}</td>`).join("")}</tr>`}).join("")}</tbody></table>
+   <h3>Sources</h3><ul>${d.order.map(s=>{const a=d.sources[s];return `<li><b>${esc(a.name)}</b>, edition ${esc(a.edition||"—")}. ${esc(a.licence||"")}</li>`}).join("")}</ul>`}
+PX.instBind=function(){const out=H.$("#in-out"),hp=H.hashParts();if(hp[1]&&ITABS.some(t=>t[0]===hp[1]))IS.tab=hp[1];if(hp[2])IS.iso=hp[2].toUpperCase();
+  loadIns().then(d=>{inSrc();if(!d.economies.some(e=>e.iso3===IS.iso))IS.iso="ISR";
+    const sel=H.$("#in-e"),reg={};d.economies.forEach(e=>(reg[e.region||"Other economies and territories"]=reg[e.region||"Other economies and territories"]||[]).push(e));
+    sel.innerHTML=Object.keys(reg).sort().map(r=>`<optgroup label="${esc(r)}">${reg[r].sort((a,b)=>a.n.localeCompare(b.n)).map(e=>`<option value="${e.iso3}" ${e.iso3===IS.iso?"selected":""}>${esc(e.n)}</option>`).join("")}</optgroup>`).join("");
+    sel.onchange=()=>{IS.iso=sel.value;IS.code=null;inGo()};inGo()}).catch(e=>fail(out,e))};
 const tag2=l=>`<span class="px-k px-k-o">${l}</span>`;
 
 window.POLYINT_X=function(helpers){H=helpers;return {
-  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind],sanctions:[PX.sanctions,PX.sanctionsBind]}};
+  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind],sanctions:[PX.sanctions,PX.sanctionsBind],inst:[PX.inst,PX.instBind]}};
 })();
