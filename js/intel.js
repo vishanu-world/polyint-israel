@@ -1,4 +1,4 @@
-/* POLYINT global views: Command centre (#world), Multi-hop explorer (#hop), Research (#research), Coverage (#coverage).
+/* POLYINT global views: Command centre (#world), Multi-hop explorer (#hop), Research (#research), Coverage (#coverage), Sanctions (#sanctions).
    Reads data/intel.json (built by the data pipeline) and data/evidence.json. No dependencies.
    Kinds stay apart everywhere: OBSERVED records, EXTRACTED news claims (verified against their sentence, not facts),
    CALCULATED values. Nothing is generated text: every line shown points to a record. */
@@ -87,7 +87,7 @@ PX.world=function(){
    <div><p class="eyebrow">Conflict · observed</p><h2>Highest death tolls, latest year</h2><div id="px-war">${skel(4)}</div></div>
   </div></section>
   <section class="band px-ws"><div class="wrap"><p class="eyebrow">Workspaces</p><div class="px-wsgrid">
-   ${[["#overview","Israel","Parliament, parties, every MK and vote, forecasts."],["#geo","GEO INT","Trade by technology group, integration indices, bilateral and bloc views."],["#hop","Multi-hop explorer","Paths between any two entities across news and trade, each edge with its evidence."],["#research","Research","Ask a question; get the records that bear on it, with citations, contradictions and abstention."],["#network","Network","Who is tied to whom, layered by evidence class."],["#coverage","Coverage","What the data covers, how fresh it is, and what is missing."]].map(([h,a,b])=>`<a class="px-wscard" href="${h}"><b>${a}</b><span>${b}</span></a>`).join("")}
+   ${[["#overview","Israel","Parliament, parties, every MK and vote, forecasts."],["#geo","GEO INT","Trade by technology group, integration indices, bilateral and bloc views."],["#hop","Multi-hop explorer","Paths between any two entities across news and trade, each edge with its evidence."],["#research","Research","Ask a question; get the records that bear on it, with citations, contradictions and abstention."],["#network","Network","Who is tied to whom, layered by evidence class."],["#sanctions","Sanctions","Official UN, US and UK sanctions listings: who is listed, by whom, under which regime."],["#coverage","Coverage","What the data covers, how fresh it is, and what is missing."]].map(([h,a,b])=>`<a class="px-wscard" href="${h}"><b>${a}</b><span>${b}</span></a>`).join("")}
   </div></div></section>`;
 };
 PX.worldBind=function(){
@@ -366,8 +366,57 @@ PX.coverageBind=function(){const out=H.$("#cv-out");loadIntel().then(()=>{
   <div class="px-cvgrid"><div><h3>News claims by language</h3>${bars(e.by_lang)}</div><div><h3>Entities by type</h3>${bars(e.by_type)}</div><div><h3>Sources monitored by kind (${num(s.n)})</h3>${bars(s.by_kind)}</div><div><h3>Sources by country</h3>${bars(Object.fromEntries(Object.entries(s.by_country||{}).slice(0,10)))}</div><div><h3>Relations most often extracted</h3>${bars(e.by_pred)}</div><div><h3>Actors by kind</h3>${bars(c.actors.by_kind)}</div></div>
   <h3>Missing or incomplete</h3><ul class="px-miss"><li>No BACI trade record for ${miss.length} of ${allC} map entries${miss.length?`: ${esc(miss.slice(0,12).join(", "))}${miss.length>12?" …":""}`:""}.</li><li>${num(e.claims-e.dated)} of ${num(e.claims)} news claims have no publication date (the parser found none, often on homepages); they drop out when news is filtered by year.</li><li>News sources are concentrated in Israel and the region; global news collection is not yet running.</li><li>The CEO's newer harmonised GEOINT outputs were not found on the cluster (expected under <code>data_moshe/</code>, which is empty); the site shows the GEOINT build of 2026-12-12.</li><li>New views are in English; Hebrew, Russian and Arabic fall back to English text.</li></ul>
   <p class="px-src">Built ${esc(day(c.generated_at))} from the site's own data files.</p>`}).catch(e=>fail(out,e))};
+// ------------------------------------------------------------ sanctions
+let SAN=null;const SNOTE={};const SS={q:"",s:"",t:"",g:"",both:false,open:null};
+const SAUTH={un_sc:"UN",ofac_sdn:"US OFAC",uk_fcdo:"UK",eu_fsf:"EU"};
+const STYPE={person:"Person",entity:"Entity",vessel:"Vessel",aircraft:"Aircraft"};
+const loadSan=()=>SAN?Promise.resolve(SAN):H.load("sanctions/index.json").then(d=>{d.rows.forEach(r=>{r.h=[r.n,r.o,r.r,r.x,...(r.al||[])].filter(Boolean).join(" | ").toLowerCase()});return SAN=d});
+PX.sanctions=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Sanctions and designations · official lists</p>
+  <h1>Who is listed, by whom, and under which regime.</h1>
+  <p class="lede">Each row is an official listing exactly as the authority publishes it. A listing is a legal measure by that authority under that sanctions regime, valid in its own jurisdiction. It is not a court finding or a conviction, and one authority's listing is not a classification by any other.</p>
+  <div id="sn-auth">${skel(2)}</div>
+  <form id="sn-f" class="px-ask" role="search"><div class="px-search"><label for="sn-q">Search names, aliases or reference numbers</label><input id="sn-q" autocomplete="off" placeholder="e.g. Hezbollah, KPe.001, Wagner"></div></form>
+  <div class="px-tabs" id="sn-filt"></div>
+  <div class="px-cols"><div id="sn-out" class="px-out">${skel(5)}</div><aside id="sn-one" class="px-evp"><div class="px-empty">Open a listing to see the authority's record.</div></aside></div>
+  <p class="px-src">Identity documents, addresses, full dates of birth and contact details from the source lists are not shown. No listing here is linked to other people or organisations on this site by name.</p>
+  </div></section>`};
+function snFilters(){const d=SAN,regs={};d.rows.forEach(r=>{if((!SS.s||r.s===SS.s)&&r.g)r.g.split("; ").forEach(g=>regs[g]=(regs[g]||0)+1)});
+  const top=Object.entries(regs).sort((a,b)=>b[1]-a[1]).slice(0,40);
+  const btn=(k,v,l)=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-selected="${SS[k]===v}">${esc(l)}</button>`;
+  H.$("#sn-filt").innerHTML=btn("s","","All authorities")+Object.keys(d.authorities).map(s=>btn("s",s,SAUTH[s]||s)).join("")+
+   ` · `+btn("t","","All types")+Object.keys(STYPE).map(t=>btn("t",t,STYPE[t])).join("")+
+   ` · <label class="px-src"><input type="checkbox" id="sn-both" ${SS.both?"checked":""}> listed by both the UK and the UN (as the UK record states)</label>`+
+   `<div class="px-tabs">${btn("g","","Every regime")}${top.map(([g,n])=>btn("g",g,`${g} (${num(n)})`)).join("")}</div>`;
+  document.querySelectorAll("#sn-filt button").forEach(b=>b.onclick=()=>{SS[b.dataset.k]=b.dataset.v;if(b.dataset.k==="s")SS.g="";snFilters();snList()});
+  H.$("#sn-both").onchange=e=>{SS.both=e.target.checked;snList()}}
+function snMatch(r){if(SS.s&&r.s!==SS.s)return false;if(SS.t&&r.t!==SS.t)return false;if(SS.g&&!(r.g||"").split("; ").includes(SS.g))return false;
+  if(SS.both&&!(r.ds==="UK|UN"||(r.s==="uk_fcdo"&&r.x)))return false;const q=SS.q.trim().toLowerCase();return !q||q.split(/\s+/).every(w=>r.h.includes(w))}
+function snList(){const out=H.$("#sn-out"),hits=SAN.rows.filter(snMatch),show=hits.slice(0,200);
+  out.innerHTML=`<p class="px-src">${num(hits.length)} listing${hits.length===1?"":"s"}${hits.length>200?" · showing the first 200: narrow the search":""}</p>
+  <table class="px-tab px-sntab"><thead><tr><th>Listed name</th><th>Type</th><th>Authority</th><th>Regime</th><th>Listed on</th><th>Nationality</th></tr></thead><tbody>${show.map(r=>
+   `<tr><td><button type="button" class="px-node" data-sn="${esc(r.s+"|"+r.r)}">${esc(r.n)}</button>${r.al?` <em class="px-src">+${r.al.length} alias${r.al.length>1?"es":""}</em>`:""}</td><td>${esc(STYPE[r.t]||r.t)}</td><td>${esc(SAUTH[r.s]||r.s)}</td><td>${esc(r.g||"—")}</td><td>${esc(r.l||"—")}</td><td>${esc((r.na||[]).join(", ")||"—")}</td></tr>`).join("")}</tbody></table>`;
+  out.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>snOpen(b.dataset.sn))}
+function snOpen(key){const [s,ref]=key.split("|"),r=SAN.rows.find(x=>x.s===s&&x.r===ref),A=SAN.authorities[s]||{},box=H.$("#sn-one");if(!r)return;SS.open=key;
+  const same=r.x?SAN.rows.filter(o=>o!==r&&(o.r===r.x||o.x===r.x)):SAN.rows.filter(o=>o.x===r.r&&o!==r);
+  const row=(l,v)=>v?`<div class="px-row"><span>${l}</span><b>${v}</b></div>`:"";
+  const draw=note=>box.innerHTML=`<h3>${esc(r.n)}</h3>${r.o?`<p dir="auto">${esc(r.o)}</p>`:""}
+   ${row("Authority",esc(A.authority||s))}${row("List",esc(A.list||""))}${row("Regime",esc(r.g||"—"))}${row("Reference",esc(r.r))}
+   ${row("Type",esc(STYPE[r.t]||r.t))}${row("Listed on",esc(r.l||(s==="ofac_sdn"?"not stated in the SDN file":"—")))}${row("Last updated",esc(r.u||"—"))}
+   ${row("Title",esc(r.ti||""))}${row("Stated role",esc(r.ro||""))}${row("Nationality",esc((r.na||[]).join(", ")))}${row("Year of birth",esc((r.by||[]).join(", ")))}
+   ${r.al?`<div class="px-row"><span>Aliases</span><b>${r.al.map(a=>`<span class="px-chip">${esc(a)}</span>`).join(" ")}</b></div>`:""}
+   ${same.length?`<div class="px-row"><span>Also listed</span><b>${same.map(o=>`<button type="button" class="px-chip" data-sn="${esc(o.s+"|"+o.r)}">${esc(SAUTH[o.s]||o.s)} ${esc(o.r)}</button>`).join(" ")}</b></div><p class="px-src">Linked only where the UK record states the UN reference number.</p>`:""}
+   ${note?`<h4>The authority's narrative</h4><p dir="auto">${esc(note)}</p>`:""}
+   <p class="px-src">${esc(SAN.meaning)}</p><p class="px-src">Source: <a href="${esc(A.url||"#")}" rel="noopener">${esc(A.list||s)}</a>, edition ${esc(A.edition||"—")}. ${esc(A.licence||"")}</p>`;
+  draw(null);box.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>snOpen(b.dataset.sn));
+  const ready=SNOTE[s]?Promise.resolve(SNOTE[s]):H.load(`sanctions/notes-${s}.json`).then(n=>SNOTE[s]=n).catch(()=>SNOTE[s]={});
+  ready.then(n=>{if(SS.open!==key)return;draw(n[r.r]);box.querySelectorAll("[data-sn]").forEach(b=>b.onclick=()=>snOpen(b.dataset.sn))})}
+PX.sanctionsBind=function(){const out=H.$("#sn-out"),q=H.$("#sn-q");SS.q=decodeURIComponent(H.hashParts().slice(1).join("/")||"");q.value=SS.q;
+  loadSan().then(d=>{H.$("#sn-auth").innerHTML=`<div class="px-cvgrid">${Object.entries(d.authorities).map(([s,a])=>`<div><h3>${esc(a.authority)}</h3><p>${esc(a.list)} · edition ${esc(a.edition)}</p><p><b>${num(a.n)}</b> listings: ${Object.entries(a.by_type).map(([t,n])=>`${num(n)} ${esc((STYPE[t]||t).toLowerCase())}`).join(", ")}</p><p class="px-src">Valid in: ${esc(a.jurisdiction)}</p></div>`).join("")}${Object.values(d.not_available||{}).map(n=>`<div><h3>${esc(n)}</h3><p class="px-src">Not available: the publisher's service did not return the list. Retried daily.</p></div>`).join("")}</div>`;
+    snFilters();snList();
+    let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{SS.q=q.value;history.replaceState(null,"","#sanctions"+(SS.q?"/"+encodeURIComponent(SS.q):""));snList()},150)};
+    H.$("#sn-f").onsubmit=e=>e.preventDefault()}).catch(e=>fail(out,e))};
 const tag2=l=>`<span class="px-k px-k-o">${l}</span>`;
 
 window.POLYINT_X=function(helpers){H=helpers;return {
-  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind]}};
+  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind],sanctions:[PX.sanctions,PX.sanctionsBind]}};
 })();
