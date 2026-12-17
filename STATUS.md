@@ -1,0 +1,60 @@
+# POLYINT site status
+
+Last updated: 2026-12-17 · Live: https://vishanu-world.github.io/polyint-israel/ · Branch `main` (deploys on push)
+
+This file tracks the public website only. The research engine that produces the data is private and is not
+described here.
+
+## Views
+
+| View | Address | State | What it shows |
+| --- | --- | --- | --- |
+| World command centre | `#world` (landing) | Production | World map (trade volume, conflict deaths, recorded actors), country panel, latest Knesset laws, largest trade flows, highest conflict tolls |
+| Israel | `#overview`, `#pol`, `#poll`, `#forecasts`, `#news` | Production | Parliament, parties, every MK and vote, scored forecasts, news sources and sourced claims |
+| GEO INT | `#geo` | Production | Trade by technology group, integration indices, bilateral and bloc views (CEO-owned GEOINT outputs, read as published) |
+| Network | `#network`, `#a/…` | Production | Actors and ties by evidence class; actor profiles |
+| **Intelligence: multi-hop explorer** | `#hop/<from>/<to>` | Production | Direct relations and indirect paths (1–5 steps) across news relations and trade flows; every node and step opens its evidence; path support = product of step supports; filters by relation, outlets, publication year |
+| **Research** | `#research/<question>` | Experimental | Entities recognised in a question, matching claims with citations and publication dates, paths between entities, contradictions, and abstention when evidence is thin. No generated text |
+| Coverage | `#coverage` | Production | Every dataset with kind, coverage, last update, freshness, validation, and what is missing |
+
+Intelligence answers "how are these connected, and on what record"; Research answers "what does the record say
+about this question, and how sure can we be". They share the published data, not their logic.
+
+## Data on the site
+
+| File | Content | Source and licence | Refreshed |
+| --- | --- | --- | --- |
+| `data/knesset.json` | Bills, plenum votes, MK votes, factions | Knesset OData (official) | Daily |
+| `data/network.json`, `data/actors/` | Actors and ties | Knesset records, Wikidata (CC0), news claims | Daily |
+| `data/evidence.json` | 10,364 news claims from 716 documents, 119 outlets, 4 languages; 9,533 with a publication date; document hash and offsets | Extracted from news and checked against the exact source sentence; partly human-checked. Claims are reports, not facts | With each published graph build |
+| `data/geoint/` | Trade (BACI 1995–2024), conflict (UCDP GED 1989–2025), World Bank indicators, country pairs | CEPII (Etalab 2.0), UCDP (CC BY 4.0), World Bank (CC BY 4.0) | Per GEOINT build |
+| `data/intel.json` | Country summaries, 2,240 calculated trade edges, news-entity ↔ country identities (exact name only), coverage counts | Computed from the files above | Daily |
+
+Kinds are never mixed: **observed** (official records, statistics), **extracted** (news claims), **calculated**
+(shares, ranks, path support).
+
+## Quality
+
+* CI (`.github/workflows/site-checks.yml`) on every push: `tests/kg.test.js` and `tests/ui_check.py` (every view
+  in en/he/ru/ar, no script errors, no untranslated keys, right-to-left, phone width; clicks every kind of
+  evidence target in the multi-hop explorer). Last green: commit 956b96a.
+* Nothing reaches `main` before CI passes on the `global-views` branch.
+
+## Known limitations
+
+* New views (World, Investigate, Research, Coverage) are in English; other languages fall back to English.
+* 831 news claims have no publication date; they drop out when news is filtered by year.
+* Research uses keyword retrieval plus exact-name entity matching; reworded questions can miss evidence.
+* News sources are concentrated in Israel and the region.
+* A path between two entities shows that records connect them; it never shows cause, control or dependency.
+
+## Deployment and rollback
+
+* Deploy: commit on `global-views` → CI green → fast-forward `main` → GitHub Pages rebuilds.
+* Roll back a change: `git revert <commit>` on `main`. Full restore point: branch `baseline-2026-12-16`.
+
+## Next
+
+1. Global actors and organisations for every country (in preparation; not yet on the site).
+2. Cross-institution consistency of economic figures (experimental; not yet on the site).
+3. Translations of the new views.
