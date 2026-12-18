@@ -68,12 +68,14 @@ async def main():
                 if v.startswith("#a/"):
                     n = await pg.evaluate("document.querySelectorAll('#a-net .kn').length")
                     if n < 10: fails.append(f"{lang} profile: only {n} actors in the ego network")
-                    await pg.evaluate("document.querySelector('#a-net .kh').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))")
+                    if not await pg.evaluate("(()=>{const e=document.querySelector('#a-net .kh');if(e)e.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return !!e})()"):
+                        fails.append(f"{lang} {v}: no centre node (#a-net .kh) in the ego network")
                     if v.startswith("#a/IL%3Amk"):
                         await pg.evaluate("document.querySelectorAll('#a-body details.asec').forEach(d=>d.open=true)")
                         await pg.wait_for_timeout(500)
                         if await pg.evaluate("document.querySelectorAll('svg.ax').length") < 1: fails.append(f"{lang} profile: no issue spectrum drawn")
-                        await pg.evaluate("document.querySelector('circle.itdot').dispatchEvent(new MouseEvent('click',{bubbles:true}))")
+                        if not await pg.evaluate("(()=>{const e=document.querySelector('circle.itdot');if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true}));return !!e})()"):
+                            fails.append(f"{lang} {v}: no issue dot (circle.itdot) to click")
                         await pg.wait_for_timeout(800)
                         if await pg.evaluate("!document.querySelector('#drawer') || document.querySelector('#drawer').hidden"): fails.append(f"{lang} profile: evidence drawer did not open")
                         t3 = await pg.inner_text("#drawer")
