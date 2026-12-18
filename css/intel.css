@@ -125,3 +125,7 @@
 .px-journey li::before{content:counter(j);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:#12403c;color:#a5e3db;font:600 13px/26px Inter,system-ui,sans-serif;text-align:center}
 .px-journey p{margin:4px 0}
 .px-scroll{overflow-x:auto;max-height:640px;overflow-y:auto}
+/* status of people: quiet, typographic, never an alarm */
+.px-life{font-size:.86em;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.px-sttabs{margin-bottom:6px}.px-sttabs button{font-size:13px}
+.px-defs{margin:10px 0 14px}.px-defs pre{white-space:pre-wrap;font-size:12.5px;line-height:1.5;max-height:360px;overflow:auto}

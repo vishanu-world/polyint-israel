@@ -1,4 +1,4 @@
-# Runs on every push and pull request: the network library's unit tests, then the site in a real browser in all four
+# Runs on every push and pull request: the network library's unit tests, the cross-file data consistency check, then the site in a real browser in all four
 # languages (views load without script errors, no untranslated keys, right-to-left where needed, the network toolbar
 # changes the drawing, the profile's evidence drawer opens, nothing overflows a phone screen).
 name: site checks
@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: published data agrees with itself (counts, directory, profiles, crosswalk, journeys)
+        run: python tests/consistency_check.py
       - name: install the browser
         run: |
           pip install playwright==1.49.1

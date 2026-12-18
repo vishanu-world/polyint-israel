@@ -20,7 +20,7 @@
      "label": "Benjamin Netanyahu",
      "kind": "person",
      "link": "#profile/Q43723",
-     "what": "36 positions recorded, current: Prime Minister of Israel, Knesset member; parties: Likud; 16 relationship statements, 1 cross-border.",
+     "what": "36 positions recorded, current: Prime Minister of Israel, Knesset member; parties: Likud; 15 relationship statements, 1 cross-border.",
      "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
     },
     {
@@ -108,7 +108,7 @@
      "label": "Siemens",
      "kind": "organisation",
      "link": "#profile/Q81230",
-     "what": "213 relationship statements, 107 cross-border; GLEIF legal record: Siemens Aktiengesellschaft (DE).",
+     "what": "213 relationship statements, 111 cross-border; GLEIF legal record: Siemens Aktiengesellschaft (DE).",
      "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present; official register: GLEIF legal entity records joined by exact LEI"
     },
     {
@@ -145,7 +145,7 @@
      "label": "President of Syria",
      "kind": "office",
      "link": "#profile/Q648464",
-     "what": "24 holders recorded; current: Ahmed al-Sharaa; before: Bashar al-Assad (2000–2024), Abdul Halim Khaddam (2000–2000), Q118725 (1971–2000).",
+     "what": "24 holders recorded; current: Ahmed al-Sharaa; before: Bashar al-Assad (2000–2024), Abdul Halim Khaddam (2000–2000), حافظ الأسد (1971–2000).",
      "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
     },
     {
@@ -218,7 +218,7 @@
      "label": "Félix Tshisekedi",
      "kind": "person",
      "link": "#profile/Q29032770",
-     "what": "4 positions recorded, current: President of the Democratic Republic of the Congo; parties: Union for Democracy and Social Progress; 8 relationship statements, 0 cross-border.",
+     "what": "4 positions recorded, current: President of the Democratic Republic of the Congo; parties: Union for Democracy and Social Progress; 7 relationship statements, 0 cross-border.",
      "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
     },
     {
@@ -236,7 +236,7 @@
      "label": "Joseph Kabila",
      "kind": "person",
      "link": "#profile/Q57416",
-     "what": "1 position recorded; parties: People's Party for Reconstruction and Democracy; 4 relationship statements, 0 cross-border.",
+     "what": "1 position recorded; parties: People's Party for Reconstruction and Democracy; 3 relationship statements, 0 cross-border.",
      "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
     },
     {
@@ -254,7 +254,7 @@
      "label": "African Union",
      "kind": "international organisation",
      "link": "#profile/Q7159",
-     "what": "90 relationship statements, 0 cross-border.",
+     "what": "87 relationship statements, 0 cross-border.",
      "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
     },
     {
