@@ -347,8 +347,32 @@ function answer(q){
 }
 
 // ------------------------------------------------------------ coverage
-PX.coverage=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Data and coverage</p><h1>What POLYINT knows, and what it doesn't yet.</h1><p class="lede">Every figure on this page is counted from the files the site publishes, at build time. Nothing is estimated.</p><div id="cv-out">${skel(6)}</div></div></section>`};
-PX.coverageBind=function(){const out=H.$("#cv-out");loadIntel().then(()=>{
+PX.coverage=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Data and coverage</p><h1>What POLYINT knows, and what it doesn't yet.</h1><p class="lede">Every figure on this page is counted from the files the site publishes, at build time. Nothing is estimated.</p><div id="cv-out">${skel(6)}</div><div id="cv-src">${skel(4)}</div></div></section>`};
+// ------------------------------------------------------------ official sources worldwide (catalogue)
+const SRC_ST={h:["ok","held"],a:["mid","open, not yet held"],r:["bad","restricted"],u:["bad","listed, unverified"],n:["","nothing listed"]};
+const srcSt=k=>{const[c,l]=SRC_ST[k]||["",k];return `<span class="px-st ${c}">${esc(l)}</span>`};
+const famL=f=>f.replace(/_/g," ");
+function cvSources(){const out=H.$("#cv-src");if(!out)return;H.load("sources/world.json").then(D=>{
+  const S=D.summary,iso=decodeURIComponent(location.hash.split("/")[1]||""),C=D.countries,F=D.families;
+  const dsRow=id=>{const d=D.datasets[id];if(!d)return "";return `<tr><td>${d.u?`<a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.n)}</a>`:esc(d.n)}</td><td>${esc(d.p)}</td><td>${esc(d.a)}</td><td>${esc(d.l)}</td><td>${esc(d.h)}</td><td>${srcSt(d.s)}</td></tr>`};
+  const head=`<thead><tr><th>Source</th><th>Publisher</th><th>Access</th><th>Licence as stated</th><th>Period</th><th>State</th></tr></thead>`;
+  let html=`<h2 id="cv-sources">Official sources worldwide</h2>
+   <p class="lede">${num(S.datasets)} official and institutional data sources catalogued for ${num(S.countries)} countries and territories. ${num(S.countries_with_any_national_source)} have at least one national source listed; ${num(S.countries_with_a_held_national_source)} ${S.countries_with_a_held_national_source===1?"has":"have"} a national source we hold. Everywhere else, what is shown rests on worldwide sources.</p>
+   <p class="px-src">States: ${Object.entries(S.by_state||{}).map(([k,v])=>`${esc(k)} ${num(v)}`).join(" · ")}. "Held" means downloaded, validated and recorded; "open" means our probe reached a public file or API; "restricted" means a key, registration, payment or restrictive licence; "unverified" means listed but our probe failed or was not run. "Nothing listed" is a gap in this catalogue, not proof that no source exists.</p>`;
+  if(iso&&C[iso]){const c=C[iso];
+    html+=`<h3>${esc(c.n)}: sources by family</h3><p><a href="#coverage">← all countries</a></p>`+F.map(f=>{const[st,nat,ids,reg]=c.f[f]||["n","n",[],[]];const g=(D.global[f]||[]);
+      return `<h4>${esc(famL(f))} ${srcSt(st)} <small>national: ${srcSt(nat)}</small></h4>${ids.length||reg.length?`<table class="px-tab">${head}<tbody>${ids.map(dsRow).join("")}${reg.map(dsRow).join("")}</tbody></table>`:`<p class="px-src">No national or regional source listed.</p>`}${g.length?`<p class="px-src">Worldwide: ${g.map(i=>{const d=D.datasets[i];return d?`${esc(d.n)} (${esc((SRC_ST[d.s]||[,""])[1])})`:""}).join("; ")}</p>`:""}`}).join("")}
+  else{const rows=Object.entries(C).sort((x,y)=>x[1].n.localeCompare(y[1].n));
+    const cnt=(c,k,i)=>F.filter(f=>(c.f[f]||[])[i]===k).length;
+    html+=`<h3>Worldwide sources, by family</h3><table class="px-tab"><thead><tr><th>Family</th><th>Held</th><th>Other worldwide sources</th></tr></thead><tbody>${F.filter(f=>(D.global[f]||[]).length).map(f=>{const g=D.global[f];
+      return `<tr><td>${esc(famL(f))}</td><td>${g.filter(i=>D.datasets[i].s==="h").map(i=>esc(D.datasets[i].n)).join("<br>")||"—"}</td><td>${g.filter(i=>D.datasets[i].s!=="h").map(i=>`${esc(D.datasets[i].n)} <small>(${esc(SRC_ST[D.datasets[i].s][1])})</small>`).join("<br>")}</td></tr>`}).join("")}</tbody></table>
+     <h3>By country: national sources (${F.length} families)</h3><p><input id="cv-q" type="search" placeholder="Filter countries" aria-label="Filter countries"></p>
+     <div class="px-scroll"><table class="px-tab" id="cv-ct"><thead><tr><th>Country</th><th>Held</th><th>Open, not yet held</th><th>Restricted</th><th>Unverified</th><th>Nothing listed</th></tr></thead><tbody>${rows.map(([k,c])=>`<tr data-n="${esc(c.n.toLowerCase())} ${k.toLowerCase()}"><td><a href="#coverage/${esc(k)}">${esc(c.n)}</a></td>${["h","a","r","u","n"].map(z=>`<td>${cnt(c,z,1)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+  html+=`<p class="px-src">Catalogue built ${esc(day(D.generated_at))}. Licences are copied from each publisher's page; listing a source does not mean we may republish its data.</p>`;
+  out.innerHTML=html;
+  const q=H.$("#cv-q");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();out.querySelectorAll("#cv-ct tbody tr").forEach(r=>{r.hidden=v&&!r.dataset.n.includes(v)})};
+  if(iso)H.$("#cv-sources").scrollIntoView()}).catch(e=>fail(out,e))}
+PX.coverageBind=function(){const out=H.$("#cv-out");cvSources();loadIntel().then(()=>{
   const c=IN.coverage,g=c.geoint,e=c.evidence||{},k=c.knesset||{},s=c.sources||{},n=c.network||{};
   const bars=(o,max)=>{const t=Object.entries(o||{}),m=max||Math.max(...t.map(x=>x[1]),1);return `<div class="px-bars">${t.map(([a,v])=>`<div><span>${esc(a.replace(/_/g," "))}</span><i><b style="width:${100*v/m}%"></b></i><em>${num(v)}</em></div>`).join("")}</div>`};
   const st=(ok,l)=>`<span class="px-st ${ok}">${l}</span>`;
@@ -511,7 +535,7 @@ PX.instBind=function(){const out=H.$("#in-out"),hp=H.hashParts();if(hp[1]&&ITABS
     sel.onchange=()=>{IS.iso=sel.value;IS.code=null;inGo()};inGo()}).catch(e=>fail(out,e))};
 // ------------------------------------------------------------ actors worldwide (Wikidata, GLEIF, ROR)
 let AW=null;const AWF={};const AS={c:"ISR",k:"p",q:"",sub:-1,n:200};
-const AWK=["p","o","y","f","i","s","e"];
+const AWK=["p","n","o","y","f","i","s","e"];
 const loadAw=()=>AW?Promise.resolve(AW):H.load("actors/index.json").then(d=>(AW=d));
 const loadAwf=(c,k)=>AWF[c+k]?Promise.resolve(AWF[c+k]):H.load(`actors/c/${c}-${k}.json`).then(d=>{d.forEach(r=>r.h=(r[1]+" "+r[3]).toLowerCase());return AWF[c+k]=d});
 PX.actors=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Actors worldwide · Wikidata, GLEIF, ROR</p>
@@ -540,19 +564,84 @@ function awList(out,rows,c){const q=AS.q.trim().toLowerCase(),ws=q?q.split(/\s+/
     const ror=r[6]||(r[0].startsWith("R:")?"https://ror.org/"+r[0].slice(2):"");if(ror)L.push(`<a href="${esc(ror)}" rel="noopener">ROR</a>`);return L.join(" · ")};
   out.innerHTML=`${Object.keys(subs).length>1?`<div class="px-tabs" id="aw-s"><button type="button" data-as="-1" aria-selected="${AS.sub<0}">All types</button>${Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<button type="button" data-as="${s}" aria-selected="${AS.sub===+s}">${esc(AW.subkinds[s])} (${num(n)})</button>`).join("")}</div>`:""}
    <p class="px-src">${num(hit.length)} of ${num(rows.length)} ${esc(AW.kinds[AS.k].toLowerCase())} in ${esc(c.n)}${hit.length>AS.n?` · showing ${num(AS.n)}, most referenced first: filter to narrow`:""}.${AS.k==="o"&&c.gleif?` GLEIF also lists ${num(c.gleif)} legal entities here; those not linked to Wikidata are searchable at <a href="https://search.gleif.org/" rel="noopener">GLEIF</a>.`:""}</p>
-   <table class="px-tab px-awtab"><thead><tr><th>Name</th><th>Type</th><th>Description</th><th>Records</th></tr></thead><tbody>${hit.slice(0,AS.n).map(r=>`<tr><td dir="auto">${esc(r[1])}</td><td>${esc(AW.subkinds[r[2]])}</td><td dir="auto" class="px-src">${esc(r[3]||"")}</td><td>${link(r)}</td></tr>`).join("")}</tbody></table>
+   <table class="px-tab px-awtab"><thead><tr><th>Name</th><th>Type</th><th>Description</th><th>Records</th></tr></thead><tbody>${hit.slice(0,AS.n).map(r=>`<tr><td>${PI&&PI.set.has(r[0])?`<a href="#profile/${esc(r[0])}" dir="auto">${esc(r[1])}</a>`:`<span dir="auto">${esc(r[1])}</span>`}</td><td>${esc(AW.subkinds[r[2]])}</td><td dir="auto" class="px-src">${esc(r[3]||"")}</td><td>${link(r)}</td></tr>`).join("")}</tbody></table>
    ${hit.length>AS.n?`<button type="button" class="px-btn" id="aw-more">Show ${num(Math.min(1000,hit.length-AS.n))} more</button>`:""}
    <details class="px-method"><summary>How this list is made</summary><pre class="px-irules">${esc(AW.rules)}</pre><p class="px-src">Licences: Wikidata, GLEIF and ROR data are CC0. Excluded from Wikidata: ${Object.entries(AW.excluded.wikidata).map(([k,n])=>`${esc(k)} ${num(n)}`).join("; ")}. Excluded from GLEIF: ${Object.entries(AW.excluded.gleif).map(([k,n])=>`${esc(k)} ${num(n)}`).join("; ")}.</p></details>`;
   out.querySelectorAll("#aw-s [data-as]").forEach(b=>b.onclick=()=>{AS.sub=+b.dataset.as;AS.n=200;awList(out,rows,c)});
   const m=H.$("#aw-more");if(m)m.onclick=()=>{AS.n+=1000;awList(out,rows,c)}}
 PX.actorsBind=function(){const out=H.$("#aw-out"),hp=H.hashParts();if(hp[1])AS.c=hp[1].toUpperCase();if(hp[2]&&AWK.includes(hp[2]))AS.k=hp[2];
-  loadAw().then(d=>{awHead();if(!d.countries.some(c=>c.iso3===AS.c))AS.c="ISR";const sel=H.$("#aw-c");
+  Promise.all([loadAw(),loadPi()]).then(([d])=>{awHead();if(!d.countries.some(c=>c.iso3===AS.c))AS.c="ISR";const sel=H.$("#aw-c");
     sel.innerHTML=d.countries.map(c=>`<option value="${esc(c.iso3)}" ${c.iso3===AS.c?"selected":""}>${esc(c.n)} (${num(Object.values(c.k).reduce((a,b)=>a+b,0))})</option>`).join("");
     sel.onchange=()=>{AS.c=sel.value;AS.sub=-1;AS.n=200;awGo()};
     let t=null;const q=H.$("#aw-q");q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{AS.q=q.value;AS.n=200;const c=AW.countries.find(x=>x.iso3===AS.c);loadAwf(AS.c,AS.k).then(r=>awList(out,r,c))},200)};
     H.$("#aw-f").onsubmit=e=>e.preventDefault();awGo()}).catch(e=>fail(out,e))};
 const tag2=l=>`<span class="px-k px-k-o">${l}</span>`;
+// ------------------------------------------------------------ investigation journeys (#journeys/<ISO3>)
+let JR=null;
+PX.journeys=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Investigations · five countries in depth</p>
+  <h1>Follow one question through people, institutions, trade and evidence.</h1>
+  <p class="lede">Each journey links profiles and views that already exist on this site. Every fact in a step is read from the published data when the site is built; each step names the kind of evidence it shows.</p>
+  <div class="px-tabs" id="jr-t" role="tablist"></div><div id="jr-out" class="px-out">${skel(5)}</div></div></section>`};
+function jrShow(iso){const j=JR.journeys.find(x=>x.iso3===iso)||JR.journeys[0];history.replaceState(null,"",`#journeys/${j.iso3}`);
+  H.$("#jr-t").innerHTML=JR.journeys.map(x=>`<button type="button" role="tab" data-j="${x.iso3}" aria-selected="${x.iso3===j.iso3}">${esc(x.iso3)}</button>`).join("");
+  document.querySelectorAll("#jr-t [data-j]").forEach(b=>b.onclick=()=>jrShow(b.dataset.j));
+  H.$("#jr-out").innerHTML=`<h2>${esc(j.title)}</h2><p class="lede">${esc(j.question)}</p>
+   <ol class="px-journey">${j.steps.map(s=>`<li><a href="${esc(s.link)}"><b dir="auto">${esc(s.label||s.link)}</b></a>${s.kind?` <span class="px-k px-k-o">${esc(s.kind)}</span>`:""}<p>${esc(s.what)}</p><p class="px-src">Evidence: ${esc(s.evidence)}</p></li>`).join("")}</ol>
+   <p class="px-src px-method">${esc(JR.note)}</p>`}
+PX.journeysBind=function(){const out=H.$("#jr-out");H.load("journeys.json").then(d=>{JR=d;jrShow((H.hashParts()[1]||"ISR").toUpperCase())}).catch(e=>fail(out,e))};
+// ------------------------------------------------------------ actor profiles (#profile/<QID>): people, offices, organisations
+let PI=null;const PF={};
+const loadPi=()=>PI?Promise.resolve(PI):H.load("profiles/index.json").then(d=>{d.set=new Set(d.rows.map(r=>r[0]));d.rows.forEach(r=>r.h=(r[1]+" "+r[4]).toLowerCase());return PI=d}).catch(()=>(PI={rows:[],set:new Set(),kinds:{},deep:[]}));
+const loadPf=id=>PF[id]?Promise.resolve(PF[id]):H.load(`profiles/e/${id}.json`).then(d=>PF[id]=d);
+const wdUrl=(id,st)=>`https://www.wikidata.org/wiki/${encodeURIComponent(id)}${st?"#"+encodeURIComponent(st):""}`;
+const pLink=(id,label,pub)=>id&&(pub||PI&&PI.set.has(id))?`<a href="#profile/${esc(id)}" dir="auto">${esc(label||id)}</a>`:`<span dir="auto">${esc(label||id||"—")}</span>${id&&/^Q\d+$/.test(id)?` <a class="px-src" href="${wdUrl(id)}" rel="noopener" title="Wikidata">↗</a>`:""}`;
+const yr=(s,e,cur)=>`${s?esc(s.slice(0,4)):"?"}–${cur?"now":e?esc(e.slice(0,4)):""}`;
+const evid=(sub,st,ref)=>`<a href="${wdUrl(sub,st)}" rel="noopener" title="${esc(st||"")}">statement</a>${ref?` · <a href="${esc(ref)}" rel="noopener">reference</a>`:` · <span class="px-src">no reference</span>`}`;
+const cchips=cs=>(cs||[]).map(c=>`<a class="px-k px-k-o" href="#world/${esc(c)}">${esc(c)}</a>`).join(" ");
+PX.profile=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Profile · evidence from Wikidata statements and official registers</p>
+  <form id="pf-f" class="px-ask" role="search"><div class="px-search"><label for="pf-q">Find a person, office, organisation or party</label><input id="pf-q" autocomplete="off" placeholder="e.g. Bundestag, Central Bank of Iran, Tshisekedi"></div><div id="pf-hits"></div></form>
+  <div id="pf-out" class="px-out">${skel(6)}</div></div></section>`};
+function pfImg(im){if(!im)return "";const src=im.asset||im.thumb_url;if(!src)return "";
+  return `<figure class="px-pimg"><img src="${esc(src)}" alt="" loading="lazy"><figcaption class="px-src">${esc(im.kind||"image")}: <a href="${esc(im.page_url||"")}" rel="noopener">${esc((im.file||"").slice(0,60))}</a>${im.author?`, ${esc(String(im.author).slice(0,80))}`:""}, ${esc(im.licence||"licence on file page")}. Linked from the entity's own Wikidata item (${esc(im.verification||"not verified")}).</figcaption></figure>`}
+function pfRel(d){const rs=d.relations||[];if(!rs.length)return "";const g={};rs.forEach(r=>{const k=(r.dir==="in"?"← ":"")+r.relation;(g[k]=g[k]||[]).push(r)});
+  const xb=rs.filter(r=>r.cross_border).length;
+  return `<h3>Relationships <span class="px-src">${num(rs.length)} statements${xb?`, ${num(xb)} cross-border`:""}</span></h3>
+   <p class="px-src">Each row is one Wikidata statement. "Cross-border" only means the two ends share no stated country; it is not a finding about influence or control. "←" marks statements made on the other entity's item.</p>
+   ${Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>`<details ${v.length<=12?"open":""}><summary><b>${esc(k)}</b> (${num(v.length)})</summary><table class="px-tab"><tbody>${v.map(r=>`<tr><td>${pLink(r.id,r.label,r.published)}${r.cross_border?` ${tag2("cross-border")}`:""}</td><td>${r.start||r.end?yr(r.start,r.end):""}</td><td class="px-src">${evid(r.dir==="in"?r.id:d.id,r.statement,r.ref_url)}</td></tr>`).join("")}</tbody></table></details>`).join("")}`}
+function pfPerson(d){const P=d.positions||[];const cur=P.filter(p=>p.current);
+  return `<h3>Positions <span class="px-src">${num(P.length)} recorded, ${num(cur.length)} current</span></h3>
+   <table class="px-tab"><thead><tr><th>Office</th><th>Country</th><th>Period</th><th>Succession</th><th>Evidence</th></tr></thead><tbody>${P.map(p=>`<tr${p.current?' class="px-cur"':""}><td>${pLink(p.office,p.label,p.published)}</td><td>${cchips(p.iso3?[p.iso3]:[])}</td><td>${yr(p.start,p.end,p.current)}</td><td class="px-src">${p.replaces?`after ${pLink(p.replaces,p.replaces)}`:""}${p.replaced_by?` · before ${pLink(p.replaced_by,p.replaced_by)}`:""}</td><td class="px-src">${evid(d.id,p.statement,p.ref_url)}</td></tr>`).join("")}</tbody></table>
+   ${(d.parties||[]).length?`<h3>Parties</h3><ul>${d.parties.map(y=>`<li>${pLink(y.id,y.label,y.published)} ${y.start||y.end?`<span class="px-src">${yr(y.start,y.end)}</span>`:""} <span class="px-src">${evid(d.id,y.statement)}</span></li>`).join("")}</ul>`:""}`}
+function pfOffice(d){const Hs=d.holders||[];
+  return `<p class="px-src">${d.generic_role?"A generic role (no jurisdiction stated): holders are not counted under any country.":`Jurisdiction: ${cchips([d.iso3])}`}${(d.institutions||[]).length?` · Institution: ${d.institutions.map(i=>pLink(i.institution,i.label)).join(", ")}`:""}${(d.appointed_by||[]).length?` · Appointed by: ${d.appointed_by.map(a=>pLink(a.authority,a.label)).join(", ")}`:""}</p>
+   <h3>Holders <span class="px-src">${num(d.n_holders)} recorded, ${num(d.n_current)} current${d.holders_truncated?`; the ${num(d.holders_truncated)} oldest not shown`:""}</span></h3>
+   <table class="px-tab"><thead><tr><th>Holder</th><th>Period</th><th>Evidence</th></tr></thead><tbody>${Hs.map(h=>`<tr${h.current?' class="px-cur"':""}><td>${pLink(h.id,h.label,h.published)}</td><td>${yr(h.start,h.end,h.current)}</td><td class="px-src"><a href="${wdUrl(h.id,h.statement)}" rel="noopener">statement</a></td></tr>`).join("")}</tbody></table>`}
+function pfOrg(d){const L=d.legal_records||[];
+  return L.length?`<h3>Legal records <span class="px-src">official register (GLEIF), joined by exact LEI on the Wikidata item</span></h3><table class="px-tab"><thead><tr><th>Legal name</th><th>LEI</th><th>Jurisdiction</th><th>Status</th><th>Updated</th></tr></thead><tbody>${L.map(x=>`<tr><td dir="auto">${esc(x.legal_name)}</td><td><a href="https://search.gleif.org/#/record/${encodeURIComponent(x.lei)}" rel="noopener">${esc(x.lei)}</a></td><td>${esc(x.jurisdiction||"")}</td><td>${esc(x.entity_status||"")} · ${esc(x.registration_status||"")}</td><td>${esc((x.last_update||"").slice(0,10))}</td></tr>`).join("")}</tbody></table>`:""}
+function pfShow(out,d){const kind=d.kind||"";
+  out.innerHTML=`<div class="px-phead">${pfImg(d.image)}<div><p class="eyebrow">${esc(kind)}${d.deceased?" · historical (deceased)":""}</p><h1 dir="auto">${esc(d.label||d.id)}</h1>${d.description?`<p class="lede" dir="auto">${esc(d.description)}</p>`:""}
+   <p>${cchips(d.countries||(d.iso3?[d.iso3]:[]))} <a class="px-src" href="${wdUrl(d.id)}" rel="noopener">Wikidata ${esc(d.id)}</a> ${(d.countries||[]).length?`· <a class="px-src" href="#actors/${esc((d.countries||[])[0])}">more actors in ${esc((d.countries||[])[0])}</a>`:""}</p></div></div>
+   ${kind==="person"?pfPerson(d):kind==="office"?pfOffice(d):pfOrg(d)}${pfRel(d)}
+   <p class="px-src px-method">${esc(d.caveat||"")} Evidence labels: a referenced statement cites a source on Wikidata; an unreferenced one is Wikidata's own claim. Possible sanctions matches are not shown on profiles: they are unreviewed name matches. See <a href="#sanctions">Sanctions</a> for the listings themselves.</p>`}
+function pfSearch(){const q=H.$("#pf-q"),hits=H.$("#pf-hits");let t=null;
+  q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const ws=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!ws.length){hits.innerHTML="";return}
+    const r=PI.rows.filter(x=>ws.every(w=>x.h.includes(w))).slice(0,30);
+    hits.innerHTML=r.length?`<ul class="px-hits">${r.map(x=>`<li><a href="#profile/${esc(x[0])}" dir="auto">${esc(x[1])}</a> <span class="px-src">${esc(PI.kinds[x[2]]||"")} ${esc((x[3]||[]).join(" "))} · ${esc(x[4])}</span></li>`).join("")}</ul>`:`<p class="px-src">No published profile matches. Profiles cover the five demo countries in depth and leading actors elsewhere; try <a href="#actors">Actors worldwide</a>.</p>`},150)};
+  H.$("#pf-f").onsubmit=e=>{e.preventDefault();const a=hits.querySelector("a");if(a)location.hash=a.getAttribute("href")}}
+PX.profileBind=function(){const out=H.$("#pf-out"),id=(H.hashParts()[1]||"").toUpperCase();
+  loadPi().then(()=>{pfSearch();if(!id){pfHome(out);return}
+    if(!/^Q\d+$/.test(id)){out.innerHTML=`<div class="px-empty">Not a profile id.</div>`;return}
+    loadPf(id).then(d=>pfShow(out,d)).catch(()=>{out.innerHTML=`<div class="px-empty">No published profile for ${esc(id)}. <a href="${wdUrl(id)}" rel="noopener">Open it on Wikidata</a>.</div>`})})};
+function pfCov(V){const K=["p","n","o","y","f"],deep=new Set(PI.deep),pct=(a,b)=>b?Math.round(100*a/b)+"%":"—";
+  const thin=V.rows.filter(r=>(r.k.p||[0])[0]<100).length,noimg=V.rows.filter(r=>(r.k.p||[0,0,0])[2]===0&&(r.k.p||[0])[0]>0).length;
+  return `<h3>Coverage by country and category</h3><p class="px-src">${esc(V.validation)} Freshness: ${esc(V.freshness)}.</p>
+   <p class="px-src"><b>Imbalances, measured:</b> ${num(thin)} of ${num(V.rows.length)} countries have fewer than 100 people in public roles recorded; ${num(noimg)} countries with recorded people have no displayable portrait. Counts follow Wikidata's own coverage, which is densest for Europe and North America: read them as coverage of the record, not of the country.</p>
+   <div class="px-scroll"><table class="px-tab"><thead><tr><th>Country</th>${K.map(k=>`<th>${esc(V.kinds[k])}</th>`).join("")}<th>Referenced (people)</th><th>Images (people)</th><th>Current holders</th><th>GLEIF records</th><th>Profiles here</th></tr></thead><tbody>${V.rows.filter(r=>r.iso3!=="(no country)").map(r=>{const p=r.k.p||[0,0,0,0,0],o=r.k.o||[0,0,0,0,0];
+     return `<tr${deep.has(r.iso3)?' class="px-cur"':""}><td><a href="#actors/${esc(r.iso3)}">${esc(r.n)}</a></td>${K.map(k=>`<td>${num((r.k[k]||[0])[0])}</td>`).join("")}<td>${pct(p[1],p[0])}</td><td>${pct(p[2],p[0])}</td><td>${num(p[3])}</td><td>${num(o[4]+((r.k.n||[0,0,0,0,0])[4]))}</td><td>${num(r.published)}</td></tr>`}).join("")}</tbody></table></div>`}
+function pfHome(out){Promise.all([H.load("profiles/countries.json"),H.load("profiles/coverage.json").catch(()=>null)]).then(([C,V])=>{
+  out.innerHTML=`<p class="px-src">${num(PI.rows.length)} published profiles. Deep coverage: ${PI.deep.map(c=>`<a href="#world/${c}">${c}</a>`).join(", ")}; leading actors and international organisations worldwide.</p>
+   ${PI.deep.map(c=>{const x=C[c]||{offices:[]};return `<h3><a href="#world/${c}">${c}</a> · key offices</h3><table class="px-tab"><thead><tr><th>Office</th><th>Current holder(s)</th><th>Recorded holders</th></tr></thead><tbody>${x.offices.slice(0,12).map(o=>`<tr><td>${pLink(o.id,o.label,true)}</td><td>${o.current.map(h=>pLink(h.id,h.label,h.published)).join(", ")||'<span class="px-src">none current in Wikidata</span>'}</td><td>${num(o.n_holders)}</td></tr>`).join("")}</tbody></table>`}).join("")}${V?pfCov(V):""}`}).catch(e=>fail(out,e))}
 
 window.POLYINT_X=function(helpers){H=helpers;return {
-  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind],sanctions:[PX.sanctions,PX.sanctionsBind],inst:[PX.inst,PX.instBind],actors:[PX.actors,PX.actorsBind]}};
+  world:[PX.world,PX.worldBind],hop:[PX.hop,PX.hopBind],research:[PX.research,PX.researchBind],coverage:[PX.coverage,PX.coverageBind],sanctions:[PX.sanctions,PX.sanctionsBind],inst:[PX.inst,PX.instBind],actors:[PX.actors,PX.actorsBind],profile:[PX.profile,PX.profileBind],journeys:[PX.journeys,PX.journeysBind]}};
 })();

@@ -1,0 +1,359 @@
+{
+ "journeys": [
+  {
+   "iso3": "ISR",
+   "title": "Israel: who governs, and how it connects abroad",
+   "question": "Who holds executive power in Israel, which institutions and companies stand around it, and what ties Israel to other countries?",
+   "steps": [
+    {
+     "type": "office",
+     "id": "Q208487",
+     "label": "Prime Minister of Israel",
+     "kind": "office",
+     "link": "#profile/Q208487",
+     "what": "22 holders recorded; current: Benjamin Netanyahu; before: Yair Lapid (2022–2022), Naftali Bennett (2021–2022), Benjamin Netanyahu (2009–2021).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q43723",
+     "label": "Benjamin Netanyahu",
+     "kind": "person",
+     "link": "#profile/Q43723",
+     "what": "36 positions recorded, current: Prime Minister of Israel, Knesset member; parties: Likud; 16 relationship statements, 1 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q187009",
+     "label": "Likud",
+     "kind": "party",
+     "link": "#profile/Q187009",
+     "what": "162 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q898750",
+     "label": "Teva Pharmaceutical Industries Ltd.",
+     "kind": "organisation",
+     "link": "#profile/Q898750",
+     "what": "50 relationship statements, 45 cross-border; GLEIF legal record: טבע תעשיות פרמצבטיות בע\"מ (IL).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present; official register: GLEIF legal entity records joined by exact LEI"
+    },
+    {
+     "type": "org",
+     "id": "Q1325369",
+     "label": "Elbit Systems Ltd.",
+     "kind": "organisation",
+     "link": "#profile/Q1325369",
+     "what": "51 relationship statements, 32 cross-border; GLEIF legal record: Elbit Systems Ltd. (IL).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present; official register: GLEIF legal entity records joined by exact LEI"
+    },
+    {
+     "type": "view",
+     "link": "#world/ISR",
+     "what": "Country view: trade partners each way, conflict records and actor counts for ISR.",
+     "evidence": "calculated: BACI bilateral trade (CEPII) and UCDP conflict events, aggregated by POLYINT"
+    },
+    {
+     "type": "view",
+     "link": "#hop/C%3AISR/C%3AQAT",
+     "what": "Multi-hop explorer: ranked paths between the two countries, with the evidence behind each edge.",
+     "evidence": "calculated: multi-hop paths over source-checked news claims and trade edges, evidence per edge"
+    },
+    {
+     "type": "view",
+     "link": "#inst/compare/ISR",
+     "what": "Institutions: World Bank, IMF, OECD and UN figures for ISR side by side, with each disagreement classified.",
+     "evidence": "officially reported by each institution, compared by POLYINT rules (agreement, methodological, temporal…)"
+    }
+   ]
+  },
+  {
+   "iso3": "DEU",
+   "title": "Germany: government and industrial base",
+   "question": "Who leads Germany's government, which industrial groups anchor its economy, and how do official statistics on Germany agree?",
+   "steps": [
+    {
+     "type": "office",
+     "id": "Q4970706",
+     "label": "Federal Chancellor of Germany",
+     "kind": "office",
+     "link": "#profile/Q4970706",
+     "what": "11 holders recorded; current: Friedrich Merz; before: Olaf Scholz (2021–2025), Angela Merkel (2005–2021), Gerhard Schröder (1998–2005).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q566257",
+     "label": "Friedrich Merz",
+     "kind": "person",
+     "link": "#profile/Q566257",
+     "what": "10 positions recorded, current: Federal Chancellor of Germany, member of the German Bundestag, leader of the Christian Democratic Union; parties: Christian Democratic Union; 26 relationship statements, 4 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "office",
+     "id": "Q56022",
+     "label": "Chancellor of Germany",
+     "kind": "office",
+     "link": "#profile/Q56022",
+     "what": "14 holders recorded; before: Lutz Graf Schwerin von Krosigk (1945–1945), Franz von Papen (1932–1932), Wilhelm Marx (1926–1928).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q81230",
+     "label": "Siemens",
+     "kind": "organisation",
+     "link": "#profile/Q81230",
+     "what": "213 relationship statements, 107 cross-border; GLEIF legal record: Siemens Aktiengesellschaft (DE).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present; official register: GLEIF legal entity records joined by exact LEI"
+    },
+    {
+     "type": "org",
+     "id": "Q246",
+     "label": "Volkswagen",
+     "kind": "organisation",
+     "link": "#profile/Q246",
+     "what": "23 relationship statements, 3 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "view",
+     "link": "#world/DEU",
+     "what": "Country view: trade partners each way, conflict records and actor counts for DEU.",
+     "evidence": "calculated: BACI bilateral trade (CEPII) and UCDP conflict events, aggregated by POLYINT"
+    },
+    {
+     "type": "view",
+     "link": "#inst/compare/DEU",
+     "what": "Institutions: World Bank, IMF, OECD and UN figures for DEU side by side, with each disagreement classified.",
+     "evidence": "officially reported by each institution, compared by POLYINT rules (agreement, methodological, temporal…)"
+    }
+   ]
+  },
+  {
+   "iso3": "SYR",
+   "title": "Syria: a transfer of power",
+   "question": "How has the Syrian presidency changed hands, who are the new office holders, and what restrictions and conflict records surround the state?",
+   "steps": [
+    {
+     "type": "office",
+     "id": "Q648464",
+     "label": "President of Syria",
+     "kind": "office",
+     "link": "#profile/Q648464",
+     "what": "24 holders recorded; current: Ahmed al-Sharaa; before: Bashar al-Assad (2000–2024), Abdul Halim Khaddam (2000–2000), Q118725 (1971–2000).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q44329",
+     "label": "Bashar al-Assad",
+     "kind": "person",
+     "link": "#profile/Q44329",
+     "what": "2 positions recorded; parties: Arab Socialist Ba'ath Party – Syria Region; 5 relationship statements, 1 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q7934206",
+     "label": "Ahmed al-Sharaa",
+     "kind": "person",
+     "link": "#profile/Q7934206",
+     "what": "2 positions recorded, current: President of Syria; 1 relationship statement, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q131522602",
+     "label": "Asaad al-Shaibani",
+     "kind": "person",
+     "link": "#profile/Q131522602",
+     "what": "1 position recorded, current: Minister of Foreign Affairs and Expatriates; 0 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q7172",
+     "label": "Arab League",
+     "kind": "international organisation",
+     "link": "#profile/Q7172",
+     "what": "76 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "view",
+     "link": "#sanctions/Syria",
+     "what": "Sanctions: listings that match this search, by authority and regime, as each authority publishes them.",
+     "evidence": "officially reported: listings as published by each sanctions authority"
+    },
+    {
+     "type": "view",
+     "link": "#world/SYR",
+     "what": "Country view: trade partners each way, conflict records and actor counts for SYR.",
+     "evidence": "calculated: BACI bilateral trade (CEPII) and UCDP conflict events, aggregated by POLYINT"
+    }
+   ]
+  },
+  {
+   "iso3": "COD",
+   "title": "DR Congo: state, minerals and external ties",
+   "question": "Who governs the DRC, how concentrated are its exports, and which international bodies and firms appear in the record?",
+   "steps": [
+    {
+     "type": "office",
+     "id": "Q3409199",
+     "label": "President of the Democratic Republic of the Congo",
+     "kind": "office",
+     "link": "#profile/Q3409199",
+     "what": "6 holders recorded; current: Félix Tshisekedi; before: Joseph Kabila (2001–2019), Eddy Kapend (2001–2001), Laurent-Désiré Kabila (1997–2001).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q29032770",
+     "label": "Félix Tshisekedi",
+     "kind": "person",
+     "link": "#profile/Q29032770",
+     "what": "4 positions recorded, current: President of the Democratic Republic of the Congo; parties: Union for Democracy and Social Progress; 8 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q117472023",
+     "label": "Judith Suminwa",
+     "kind": "person",
+     "link": "#profile/Q117472023",
+     "what": "2 positions recorded, current: Prime Minister of the Democratic Republic of the Congo; parties: Union for Democracy and Social Progress; 2 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q57416",
+     "label": "Joseph Kabila",
+     "kind": "person",
+     "link": "#profile/Q57416",
+     "what": "1 position recorded; parties: People's Party for Reconstruction and Democracy; 4 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q169339",
+     "label": "Glencore",
+     "kind": "organisation",
+     "link": "#profile/Q169339",
+     "what": "22 relationship statements, 19 cross-border; GLEIF legal record: GLENCORE PLC (JE).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present; official register: GLEIF legal entity records joined by exact LEI"
+    },
+    {
+     "type": "org",
+     "id": "Q7159",
+     "label": "African Union",
+     "kind": "international organisation",
+     "link": "#profile/Q7159",
+     "what": "90 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "view",
+     "link": "#world/COD",
+     "what": "Country view: trade partners each way, conflict records and actor counts for COD.",
+     "evidence": "calculated: BACI bilateral trade (CEPII) and UCDP conflict events, aggregated by POLYINT"
+    },
+    {
+     "type": "view",
+     "link": "#sanctions/Congo",
+     "what": "Sanctions: listings that match this search, by authority and regime, as each authority publishes them.",
+     "evidence": "officially reported: listings as published by each sanctions authority"
+    }
+   ]
+  },
+  {
+   "iso3": "IRN",
+   "title": "Iran: the state, the energy sector and sanctions",
+   "question": "Where does authority sit in Iran, which state bodies run its energy sector and security, and which authorities restrict them?",
+   "steps": [
+    {
+     "type": "office",
+     "id": "Q332486",
+     "label": "Supreme Leader of Iran",
+     "kind": "office",
+     "link": "#profile/Q332486",
+     "what": "3 holders recorded; current: Mojtaba Khamenei; before: Ali Khamenei (1989–2026), Ruhollah Khomeini (1979–1989).",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q57336",
+     "label": "Ali Khamenei",
+     "kind": "person",
+     "link": "#profile/Q57336",
+     "what": "10 positions recorded; parties: Islamic Republican Party, Combatant Clergy Association; 6 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q5933752",
+     "label": "Masoud Pezeshkian",
+     "kind": "person",
+     "link": "#profile/Q5933752",
+     "what": "5 positions recorded, current: President of Iran; 3 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "person",
+     "id": "Q7459020",
+     "label": "Abbas Araghchi",
+     "kind": "person",
+     "link": "#profile/Q7459020",
+     "what": "5 positions recorded, current: Foreign Affairs Minister of Iran; 1 relationship statement, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q593733",
+     "label": "National Iranian Oil Company",
+     "kind": "organisation",
+     "link": "#profile/Q593733",
+     "what": "22 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q271110",
+     "label": "Islamic Revolutionary Guard Corps",
+     "kind": "organisation",
+     "link": "#profile/Q271110",
+     "what": "29 relationship statements, 1 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "org",
+     "id": "Q7795",
+     "label": "Organization of the Petroleum Exporting Countries",
+     "kind": "international organisation",
+     "link": "#profile/Q7795",
+     "what": "17 relationship statements, 0 cross-border.",
+     "evidence": "source-reported: Wikidata statements, each with its statement id and reference when present"
+    },
+    {
+     "type": "view",
+     "link": "#sanctions/Islamic Revolutionary Guard Corps",
+     "what": "Sanctions: listings that match this search, by authority and regime, as each authority publishes them.",
+     "evidence": "officially reported: listings as published by each sanctions authority"
+    },
+    {
+     "type": "view",
+     "link": "#world/IRN",
+     "what": "Country view: trade partners each way, conflict records and actor counts for IRN.",
+     "evidence": "calculated: BACI bilateral trade (CEPII) and UCDP conflict events, aggregated by POLYINT"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "note": "Every fact in a step is read from the published profile at build time. Relationships are documented statements, not findings about influence or control. Wikidata can lag events."
+}
