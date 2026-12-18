@@ -536,8 +536,8 @@ PX.instBind=function(){const out=H.$("#in-out"),hp=H.hashParts();if(hp[1]&&ITABS
 // ------------------------------------------------------------ actors worldwide (Wikidata, GLEIF, ROR)
 let AW=null;const AWF={};const AS={c:"ISR",k:"p",q:"",sub:-1,n:200};
 const AWK=["p","n","o","y","f","i","s","e"];
-const loadAw=()=>AW?Promise.resolve(AW):H.load("actors/index.json").then(d=>(AW=d));
-const loadAwf=(c,k)=>AWF[c+k]?Promise.resolve(AWF[c+k]):H.load(`actors/c/${c}-${k}.json`).then(d=>{d.forEach(r=>r.h=(r[1]+" "+r[3]).toLowerCase());return AWF[c+k]=d});
+const loadAw=()=>AW?Promise.resolve(AW):H.load("actors_world/index.json").then(d=>(AW=d));
+const loadAwf=(c,k)=>AWF[c+k]?Promise.resolve(AWF[c+k]):H.load(`actors_world/c/${c}-${k}.json`).then(d=>{d.forEach(r=>r.h=(r[1]+" "+r[3]).toLowerCase());return AWF[c+k]=d});
 PX.actors=function(){return `<section class="band px-dark"><div class="wrap"><p class="eyebrow">Actors worldwide · Wikidata, GLEIF, ROR</p>
   <h1>Who acts, where: people in public roles, organisations, parties and offices.</h1>
   <p class="lede">One index built from open registers. Records from different registers are joined only when they share an exact identifier (a Wikidata item stating an LEI, ROR stating a Wikidata item), never by name. Artworks, patents, post offices, roads, ships, journals and fictional people are removed by stated rules, each with its reason.</p>
