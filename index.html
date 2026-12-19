@@ -1740,7 +1740,7 @@ ru:{g_vio_n:"UCDP относит каждое событие к государс
 ar:{g_vio_n:"يُسند UCDP كل حدث إلى دولة من قائمته للدول المستقلة، ولذلك تُحتسب الأحداث في قطاع غزة والضفة الغربية تحت إسرائيل. أفضل تقديرات لعدد القتلى.",mt_trade:"التجارة (في الاتجاهين، آخر سنة)",mt_war:"القتال بين حكومتيهما (القتلى)",g_trade_h:"التجارة، {y}",g_exp:"الصادرات",g_imp:"الواردات",g_top_exp:"أكبر أسواق التصدير",g_top_imp:"أكبر المورّدين",g_groups:"الصادرات حسب المجموعة التقنية (Lall)، {y}",g_groups_f:"{a} ← {b} حسب المجموعة التقنية (Lall)، {y}",g_flow:"{a} ← {b}",g_ind:"مؤشرات (البنك الدولي)",g_vio:"العنف المنظم في الدولة (UCDP)",g_state:"بمشاركة الدولة",g_nonstate:"بين جهات غير حكومية",g_onesided:"من طرف واحد",g_deaths:"{n} قتيلًا",g_events:"{n} حدثًا",g_war:"القتال بين الحكومتين (UCDP، القتلى)",g_src:"المصادر",
  map_note:"الخريطة: Natural Earth بمقياس 1:110 مليون (ملك عام). أزواج الدول: CEPII Gravity ‏(Conte, Cotterlaz & Mayer 2022) وبيانات التجارة CEPII BACI ‏(Gaulier & Zignago 2010)، وكلاهما برخصة Etalab Open Licence 2.0؛ البنك الدولي WDI ‏(CC BY 4.0)؛ UCDP GED ‏(CC BY 4.0). التجارة بالدولار الأمريكي الجاري كما أُبلغ عنها. الخطوط سجلات لا أحكام."}};
 Object.entries(GEO_I18N).forEach(([l,o])=>Object.assign(I[l],o));
-const usd=k=>{try{return new Intl.NumberFormat(loc(),{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1}).format((k||0)*1000)}catch(e){return "$"+nf(Math.round((k||0)*1000))}};
+const usd=k=>{if(k==null||typeof k!=="number"||isNaN(k))return "–";try{return new Intl.NumberFormat(loc(),{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:1}).format((k||0)*1000)}catch(e){return "$"+nf(Math.round((k||0)*1000))}};
 const fnv=s=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h>>>0};
 const actPath=id=>("0"+(fnv(id)%256).toString(16)).slice(-2)+"/"+id.replace(/[:/]/g,"_")+".json";
 const AC={idx:null,recs:{},issuesAll:false};
@@ -2288,9 +2288,32 @@ ar:{g3_brief:"موجز الدولة",g3_full:"أدوات المحلل",g3_lede:"
  g3_q_vio_g:"العنف المنظم في كل دولة (آخر سنة سُجّل فيها قتلى)",g3_miss:"لا بيانات تجارة لـ {l}؛ لذلك استُبعدت من أرقام التجارة.",
  g2_s_IIS:"الواردات من داخل المجموعة (IIS)",g2_s_IES:"الصادرات إلى المجموعة (IES)",g2_s_IVRI:"الاكتفاء الذاتي المرجّح تقنيًا (IVRI)"}};
 Object.entries(G3_I18N).forEach(([l,o])=>Object.assign(I[l],o));
+/* GEO INT: why a figure is absent (missing data is never shown as $0) */
+const G4_I18N={
+en:{g4_v_none:"none recorded",g4_v_nocov:"not covered",g4_v_nodata:"no data",g4_v_fail:"failed to load",
+ g4_na_key:"“none recorded”: both countries are in BACI that year and no flow is listed. “not covered”: a country is not in BACI in those years. “no data”: no trade file is published for that country. Only amounts in dollars are measured values.",
+ g4_nocov:"No trade figures for {l} in {y}: not covered by CEPII BACI in those years.",g4_notrade_c:"No goods-trade figures are published for {c}: it is not covered by the CEPII BACI release we use.",
+ g4_noecon:"No World Bank indicators are published for {c} in the data we use.",g4_trade_none:"No trade data for {l}, so trade figures and indexes are not shown.",
+ g4_pair_na:"{a} → {b}, {y}: {why}.",g4_fail:"Could not load the data for {l}. This is a loading error, not missing data; reload the page to try again."},
+he:{g4_v_none:"לא נרשם סחר",g4_v_nocov:"לא מכוסה",g4_v_nodata:"אין נתונים",g4_v_fail:"הטעינה נכשלה",
+ g4_na_key:"„לא נרשם סחר”: שתי המדינות מכוסות ב-BACI באותה שנה ולא רשום זרם. „לא מכוסה”: מדינה אינה ב-BACI באותן שנים. „אין נתונים”: לא מתפרסם קובץ סחר למדינה. רק סכומים בדולרים הם ערכים שנמדדו.",
+ g4_nocov:"אין נתוני סחר עבור {l} ב-{y}: לא מכוסה ב-CEPII BACI באותן שנים.",g4_notrade_c:"לא מתפרסמים נתוני סחר בסחורות עבור {c}: היא אינה מכוסה במהדורת CEPII BACI שבה אנו משתמשים.",
+ g4_noecon:"לא מתפרסמים מדדי הבנק העולמי עבור {c} בנתונים שבהם אנו משתמשים.",g4_trade_none:"אין נתוני סחר עבור {l}, ולכן נתוני הסחר והמדדים אינם מוצגים.",
+ g4_pair_na:"{a} ← {b}, {y}: {why}.",g4_fail:"לא ניתן לטעון את הנתונים עבור {l}. זו שגיאת טעינה, לא נתונים חסרים; טענו מחדש את הדף כדי לנסות שוב."},
+ru:{g4_v_none:"не зарегистрировано",g4_v_nocov:"нет охвата",g4_v_nodata:"нет данных",g4_v_fail:"ошибка загрузки",
+ g4_na_key:"«не зарегистрировано»: обе страны есть в BACI в этом году, но поток не указан. «нет охвата»: страны нет в BACI в эти годы. «нет данных»: файл торговли для страны не публикуется. Измеренными значениями являются только суммы в долларах.",
+ g4_nocov:"Нет торговых данных для: {l} ({y}) — нет охвата в CEPII BACI в эти годы.",g4_notrade_c:"Данные о торговле товарами для страны {c} не публикуются: она не охвачена используемым выпуском CEPII BACI.",
+ g4_noecon:"Показатели Всемирного банка для страны {c} в используемых данных не публикуются.",g4_trade_none:"Нет торговых данных для: {l}, поэтому торговые показатели и индексы не показаны.",
+ g4_pair_na:"{a} → {b}, {y}: {why}.",g4_fail:"Не удалось загрузить данные для: {l}. Это ошибка загрузки, а не отсутствие данных; обновите страницу, чтобы повторить."},
+ar:{g4_v_none:"لم يُسجَّل",g4_v_nocov:"غير مشمول",g4_v_nodata:"لا بيانات",g4_v_fail:"تعذّر التحميل",
+ g4_na_key:"«لم يُسجَّل»: الدولتان مشمولتان في BACI في تلك السنة ولا يوجد تدفق مسجّل. «غير مشمول»: دولة غير موجودة في BACI في تلك السنوات. «لا بيانات»: لا يُنشر ملف تجارة لتلك الدولة. القيم بالدولار وحدها قيم مقيسة.",
+ g4_nocov:"لا أرقام تجارة لـ {l} في {y}: غير مشمولة في CEPII BACI في تلك السنوات.",g4_notrade_c:"لا تُنشر أرقام تجارة السلع لـ {c}: فهي غير مشمولة في إصدار CEPII BACI الذي نستخدمه.",
+ g4_noecon:"لا تُنشر مؤشرات البنك الدولي لـ {c} في البيانات التي نستخدمها.",g4_trade_none:"لا بيانات تجارة لـ {l}، لذلك لا تُعرض أرقام التجارة والمؤشرات.",
+ g4_pair_na:"{a} ← {b}، {y}: {why}.",g4_fail:"تعذّر تحميل بيانات {l}. هذا خطأ في التحميل وليس نقصًا في البيانات؛ أعد تحميل الصفحة للمحاولة مرة أخرى."}};
+Object.entries(G4_I18N).forEach(([l,o])=>Object.assign(I[l],o));
 /* ---------------------------------------------------------------- GEO INT: pick countries, see their trade and integration */
 const GS={mode:(()=>{try{return localStorage.getItem("geoMode")==="full"?"full":"brief"}catch(e){return "brief"}})(),sel:[],bloc:false,show:{trade:1,groups:1,IIS:1,IES:1,IVRI:1,ind:0,vio:0,war:1},yi:null,q:"",ind:null,flow:null};
-const G2={idx:null,im:{},cf:{},pr:{}};
+const G2={idx:null,im:{},cf:{},pr:{},fail:new Set(),seq:0};
 function gIso(){const h=(location.hash||"").split("/")[1];return h?decodeURIComponent(h).split(",").filter(x=>/^[A-Z]{3}$/.test(x)):null}
 function gSaveHash(){try{history.replaceState(null,"","#geo"+(GS.sel.length?"/"+GS.sel.join(","):""))}catch(e){}}
 function geoView(){
@@ -2315,59 +2338,79 @@ function geoView(){
 }
 function geoBind(){
   const fromHash=gIso();if(fromHash&&fromHash.length)GS.sel=fromHash;else if(!GS.sel.length)GS.sel=["ISR"];
-  const need=[G2.idx?null:load("geoint/index.json").then(x=>G2.idx=x).catch(()=>G2.idx={countries:{},has:{imports:[],country:[]}}),
-    D.world?null:load("world.json").then(w=>D.world=w)].filter(Boolean);
+  /* a failed index or map load is shown as a loading error; it is never replaced by an empty index (that made every country look unsupported) */
+  const need=[G2.idx?null:load("geoint/index.json").then(x=>{if(!x||!x.countries||!x.has||!Array.isArray(x.has.imports)||!Array.isArray(x.has.country))throw new Error("geoint/index.json");G2.idx=x}),
+    D.world&&D.world.all&&D.world.countries?null:load("world.json").then(w=>{if(!w||!w.all||!w.countries)throw new Error("world.json");D.world=w})].filter(Boolean);
   document.querySelectorAll("#geo2 [data-show]").forEach(c=>{c.checked=!!GS.show[c.dataset.show];c.onchange=()=>{GS.show[c.dataset.show]=c.checked?1:0;gRender()}});
   $("#g2-bloc").checked=GS.bloc;$("#g2-bloc").onchange=e=>{GS.bloc=e.target.checked;gRender()};
-  $("#g2-q").oninput=e=>{GS.q=e.target.value;gList()};
+  $("#g2-q").oninput=e=>{GS.q=e.target.value;gPickList()};
   document.querySelectorAll("#geo2 .gmode [data-gmode]").forEach(b=>b.onclick=()=>gSetMode(b.dataset.gmode));
-  $("#g2-try").onclick=e=>{const b=e.target.closest("[data-try]");if(!b)return;GS.sel=b.dataset.try.split(",");gList();gLoadSel()};
+  $("#g2-try").onclick=e=>{const b=e.target.closest("[data-try]");if(!b)return;GS.sel=b.dataset.try.split(",");gPickList();gLoadSel()};
   gModeApply();
-  Promise.all(need).then(()=>{$("#g2-try").innerHTML=gTryHtml();gList();gRegions();gLoadSel()}).catch(e=>{$("#g2-out").innerHTML=`<p class="note">${esc(t("loadErr",e.message))}</p>`});
+  Promise.all(need).then(()=>{GS.sel=GS.sel.filter(iso=>iso in D.world.all);$("#g2-try").innerHTML=gTryHtml();gPickList();gRegions();gLoadSel()})
+    .catch(e=>{const m=`<p class="note gerr" role="alert">${esc(t("loadErr",e.message))}</p>`;$("#g2-out").innerHTML=m;$("#g2-list").innerHTML=m});
 }
 function gAll(){const W=D.world||{all:{}};return Object.keys(W.all||{}).map(iso=>[iso,cName(iso,(W.all[iso]||{}).name)]).sort((a,b)=>a[1].localeCompare(b[1],loc()))}
-function gList(){
+function gPickList(){
   const q=GS.q.trim().toLowerCase(),has=new Set((G2.idx.has||{}).imports||[]);
   const rows=gAll().filter(([iso,nm])=>!q||nm.toLowerCase().includes(q)||iso.toLowerCase()===q);
   $("#g2-list").innerHTML=rows.map(([iso,nm])=>`<label class="grow${GS.sel.includes(iso)?" on":""}"><input type="checkbox" data-iso="${esc(iso)}"${GS.sel.includes(iso)?" checked":""}> <span>${esc(nm)}</span>${has.size&&!has.has(iso)?` <span class="meta">${esc(t("g2_notrade"))}</span>`:""}</label>`).join("")||`<p class="note">${esc(t("g2_none"))}</p>`;
   $("#g2-list").onchange=e=>{const c=e.target.closest("[data-iso]");if(!c)return;gToggle(c.dataset.iso,c.checked)};
   $("#g2-chips").innerHTML=GS.sel.map(iso=>`<button class="gchip" data-rm="${esc(iso)}" aria-label="${esc(tf("g2_rm",{c:cName(iso)}))}">${esc(cName(iso))} ×</button>`).join("")+(GS.sel.length?`<button class="gchip clear" data-rm="*">${esc(t("g2_clear"))}</button>`:"");
-  $("#g2-chips").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;if(b.dataset.rm==="*")GS.sel=[];else GS.sel=GS.sel.filter(x=>x!==b.dataset.rm);gList();gLoadSel()};
+  $("#g2-chips").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;if(b.dataset.rm==="*")GS.sel=[];else GS.sel=GS.sel.filter(x=>x!==b.dataset.rm);gPickList();gLoadSel()};
 }
 function gRegions(){
   const C=G2.idx.countries||{},reg={};for(const [iso,[r]] of Object.entries(C))if(r)(reg[r]??=[]).push(iso);
   $("#g2-reg").innerHTML=Object.keys(reg).sort().map(r=>`<button class="gchip" data-reg="${esc(r)}" lang="en" dir="ltr">${esc(r)}</button>`).join("");
-  $("#g2-reg").onclick=e=>{const b=e.target.closest("[data-reg]");if(!b)return;GS.sel=[...new Set(reg[b.dataset.reg])].sort();gList();gLoadSel()};
+  $("#g2-reg").onclick=e=>{const b=e.target.closest("[data-reg]");if(!b)return;GS.sel=[...new Set(reg[b.dataset.reg])].sort();gPickList();gLoadSel()};
 }
-function gToggle(iso,on){GS.sel=on?[...new Set([...GS.sel,iso])]:GS.sel.filter(x=>x!==iso);gList();gLoadSel()}
+function gToggle(iso,on){GS.sel=on?[...new Set([...GS.sel,iso])]:GS.sel.filter(x=>x!==iso);gPickList();gLoadSel()}
+/* load what the selection needs. G2.im/cf/pr[iso] = the file, or null when the index lists no file for the country;
+   a listed file that fails to load is recorded in G2.fail (a loading error, not missing data) and retried next time */
 function gLoadSel(){
   gSaveHash();GS.flow=null;
-  const has=new Set((G2.idx.has||{}).imports||[]),hasC=new Set((G2.idx.has||{}).country||[]);
+  const has=new Set(G2.idx.has.imports),hasC=new Set(G2.idx.has.country),seq=G2.seq=(G2.seq||0)+1;
+  const get=(iso,st,f)=>{G2.fail.delete(iso+":"+st);return load(f).then(x=>x,e=>{G2.fail.add(iso+":"+st);return undefined})};
   const L=[];for(const iso of GS.sel){
-    if(!(iso in G2.im))L.push(has.has(iso)?load("geoint/imports/"+iso+".json").then(x=>G2.im[iso]=x).catch(()=>G2.im[iso]=null):Promise.resolve(G2.im[iso]=null));
-    if(!(iso in G2.cf))L.push(hasC.has(iso)?load("geoint/country/"+iso+".json").then(x=>G2.cf[iso]=x).catch(()=>G2.cf[iso]=null):Promise.resolve(G2.cf[iso]=null));
-    if(!(iso in G2.pr))L.push(load("geoint/pairs/"+iso+".json").then(x=>G2.pr[iso]=x).catch(()=>G2.pr[iso]=null));}
+    if(!(iso in G2.im))L.push(has.has(iso)?get(iso,"im","geoint/imports/"+iso+".json").then(x=>{if(x)G2.im[iso]=x}):Promise.resolve(G2.im[iso]=null));
+    if(!(iso in G2.cf))L.push(hasC.has(iso)?get(iso,"cf","geoint/country/"+iso+".json").then(x=>{if(x)G2.cf[iso]=x}):Promise.resolve(G2.cf[iso]=null));
+    /* there is no list of pair files: a 404 means "no pair data", any other failure is a loading error */
+    if(!(iso in G2.pr)){G2.fail.delete(iso+":pr");L.push(load("geoint/pairs/"+iso+".json").then(x=>G2.pr[iso]=x,e=>{if(e&&e.message==="404")G2.pr[iso]=null;else G2.fail.add(iso+":pr")}))}}
+  gHead();gMap();
   $("#g2-out").innerHTML=`<p class="note">${esc(t("g2_loading"))}</p>`;
-  Promise.all(L).then(gRender);
+  Promise.all(L).then(()=>{if(seq===G2.seq)gRender()});
 }
 /* the chosen years: one index, or [first, last] whose values are summed (ratios are taken of the sums) */
 function gK(){return GS.y0===GS.y1?GS.y1:[GS.y0,GS.y1]}
 function V(arr,k){if(!arr)return 0;if(Array.isArray(k)){let s=0;for(let i=k[0];i<=k[1];i++)s+=arr[i]||0;return s}return arr[k]||0}
 function yLab(k){const ys=gYears();return Array.isArray(k)?tf("g2_range",{a:ltr(ys[k[0]]),b:ltr(ys[k[1]]),n:nf(k[1]-k[0]+1)}):ltr(ys[k])}
 function gYears(){for(const iso of GS.sel){const m=G2.im[iso];if(m)return m.y}return []}
-function gRender(){
-  const n=GS.sel.length,ys=gYears();
+function gHead(){const n=GS.sel.length;
   $("#g2-mode").textContent=n===0?t("g2_m0"):n===1?cName(GS.sel[0]):n===2?tf("g2_m2",{a:cName(GS.sel[0]),b:cName(GS.sel[1])}):n===3?tf("g2_m3",{l:GS.sel.map(c=>cName(c)).join(", ")}):tf("g2_mn",{n});
-  $("#g2-blocw").hidden=n<3;
-  if(GS.y1==null||GS.y1>=ys.length)GS.y1=ys.length-1;if(GS.y0==null||GS.y0>GS.y1)GS.y0=GS.y1;
+  $("#g2-blocw").hidden=n<3}
+/* the selection's files are still loading (or a load failed and has not been retried) */
+const gPending=()=>GS.sel.some(iso=>!(iso in G2.im)&&!G2.fail.has(iso+":im")||!(iso in G2.cf)&&!G2.fail.has(iso+":cf")||!(iso in G2.pr)&&!G2.fail.has(iso+":pr"));
+/* no trade file published for the country (not: its file failed to load, which gFailNote reports) */
+const gNoFile=c=>!G2.im[c]&&!G2.fail.has(c+":im"),gFailed=c=>G2.fail.has(c+":im");
+function gFailNote(){const f=GS.sel.filter(iso=>G2.fail.has(iso+":im")||G2.fail.has(iso+":cf")||G2.fail.has(iso+":pr"));
+  return f.length?`<p class="note gerr" role="alert">${esc(tf("g4_fail",{l:f.map(c=>cName(c)).join(", ")}))}</p>`:""}
+function gRender(){
+  if(!G2.idx||!D.world||!document.getElementById("geo2"))return;
+  const n=GS.sel.length,ys=gYears();
+  gHead();
+  if(!ys.length){GS.y0=GS.y1=null}
+  else{if(GS.y1==null||GS.y1<0||GS.y1>=ys.length)GS.y1=ys.length-1;if(GS.y0==null||GS.y0<0||GS.y0>GS.y1)GS.y0=GS.y1}
   const opt=sel=>ys.map((y,i)=>`<option value="${i}"${i===sel?" selected":""}>${esc(ltr(y))}</option>`).join("");
   const y0=$("#g2-year"),y1=$("#g2-year2");y0.innerHTML=opt(GS.y0);y1.innerHTML=opt(GS.y1);
   y0.onchange=e=>{GS.y0=+e.target.value;if(GS.y0>GS.y1)GS.y1=GS.y0;gRender()};y1.onchange=e=>{GS.y1=+e.target.value;if(GS.y1<GS.y0)GS.y0=GS.y1;gRender()};
+  y0.disabled=y1.disabled=!ys.length;
   gMap();
   if(!n){$("#g2-out").innerHTML=`<p class="note">${esc(t("g2_m0"))}</p>`;return}
-  if(GS.mode!=="full"){$("#g2-out").innerHTML=gBrief();gBriefBind();return}
-  const k=gK(),y=yLab(k);let h="";
+  if(gPending()){$("#g2-out").innerHTML=`<p class="note">${esc(t("g2_loading"))}</p>`;return}
+  if(GS.mode!=="full"){$("#g2-out").innerHTML=gFailNote()+gBrief();gBriefBind();return}
+  const k=gK();let h=gFailNote();
   if(n===1)h+=gOne(GS.sel[0],k);
+  else if(!ys.length)h+=`<p class="note">${esc(tf("g4_trade_none",{l:GS.sel.map(c=>cName(c)).join(", ")}))}</p>`;
   else{
     if(GS.show.trade)h+=gTrade(k);
     if(GS.show.IIS||GS.show.IES||GS.show.IVRI)h+=gIndexes(k);
@@ -2408,6 +2451,20 @@ function gMap(){
 }
 /* imports of `imp` from `exp` in year index k (thousand USD); g = Lall group index or undefined for all products */
 function gFlow(exp,imp,k,g){const m=G2.im[imp];if(!m)return 0;const p=m.p[exp];if(!p)return 0;return g==null?(V(p.t,k)):V((p.g||[])[g]||[],k)}
+/* is `iso` in BACI in year index (or range) k? The published series hold 0 both for "no flow recorded" and for years in which
+   the country is not in BACI at all (e.g. South Sudan before 2012), so coverage is read from the country's own totals */
+function gCov(iso,k){const m=G2.im[iso];if(!m||k==null)return false;
+  if(!m._mt)m._mt=m.y.map((_,i)=>{let s=0;for(const p of Object.values(m.p))s+=p.t[i]||0;return s});
+  const one=i=>(m.x[i]||0)>0||(m._mt[i]||0)>0;if(Array.isArray(k)){for(let i=k[0];i<=k[1];i++)if(one(i))return true;return false}return one(k)}
+/* one flow exp -> imp: {s:"ok",v} a recorded value; "none" both countries covered, BACI records no flow; "nocov" a country is not
+   in BACI in those years; "nodata" no trade file for a country; "fail" a file failed to load */
+function gCell(a,b,k){for(const c of [a,b])if(G2.fail.has(c+":im"))return {s:"fail"};for(const c of [a,b])if(!G2.im[c])return {s:"nodata"};
+  if(!gCov(a,k)||!gCov(b,k))return {s:"nocov"};const v=gFlow(a,b,k);return v?{s:"ok",v}:{s:"none"}}
+const gCellTxt=c=>c.s==="ok"?usd(c.v):t("g4_v_"+c.s);
+/* a flow series for charts: not-covered years are gaps (null), not zeros */
+/* money on trade charts: a year with no recorded flow reads "none recorded", not $0 */
+const gUsdF=v=>v===0?t("g4_v_none"):usd(v);
+const gSer=(a,b,gi)=>gYears().map((_,i)=>{const c=gCell(a,b,i);return c.s==="ok"?gFlow(a,b,i,gi):c.s==="none"?0:null});
 function gGroups(){for(const iso of GS.sel){const m=G2.im[iso];if(m)return {names:m.groups,w:m.weights}}return {names:[],w:[]}}
 /* the three indexes for region R in year k (see the definitions shown with them) */
 function gIdx(R,k){
@@ -2421,9 +2478,11 @@ function gIdx(R,k){
 }
 const gPct=v=>v==null?"–":fx(100*v,1)+"%",gRat=v=>v==null?"–":fx(v,3);
 function gIndexes(k){
-  const R=GS.sel,miss=R.filter(c=>!G2.im[c]);
+  const R=GS.sel,miss=R.filter(gNoFile),nocov=R.filter(c=>G2.im[c]&&!gCov(c,k)),failed=R.filter(gFailed);
   let h=`<h2>${esc(t("g2_idx_h"))}</h2>`;
+  if(failed.length)return h+`<p class="note gerr">${esc(tf("g4_fail",{l:failed.map(c=>cName(c)).join(", ")}))}</p>`;
   if(miss.length)return h+`<p class="note">${esc(tf("g2_idx_miss",{l:miss.map(c=>cName(c)).join(", ")}))}</p>`;
+  if(nocov.length)return h+`<p class="note">${esc(tf("g4_nocov",{l:nocov.map(c=>cName(c)).join(", "),y:ltr(yLab(k))}))}</p>`;
   const ys=gYears(),r=gIdx(R,k),series=ys.map((_,i)=>gIdx(R,i));
   const cards=[["IIS",gPct(r.IIS),tf("g2_iis_v",{a:usd(r.intra),b:usd(r.M)})],["IES",gPct(r.IES),tf("g2_ies_v",{a:usd(r.intra),b:usd(r.X)})],["IVRI",gRat(r.IVRI),tf("g2_ivri_v",{a:usd(r.win),b:usd(r.wout)})]].filter(c=>GS.show[c[0]]);
   h+=`<div class="gcards">${cards.map(([key,v,sub])=>`<div class="gcard"><div class="meta" lang="en" dir="ltr">${esc(key)} · ${esc(t("g2_n_"+key))}</div><div class="gbig">${esc(v)}</div><div class="meta">${esc(sub)}</div><p class="note">${esc(t("g2_d_"+key))}</p></div>`).join("")}</div>`;
@@ -2438,9 +2497,12 @@ function gIndexes(k){
 function gTrade(k){
   const R=GS.sel,y=yLab(k);let h=`<h2>${esc(tf("g2_trade_h",{y:ltr(y)}))}</h2>`;
   if(R.length===2||!GS.bloc){
-    h+=`<div class="scroll"><table class="tbl gmat"><thead><tr><th>${esc(t("g2_from_to"))}</th>${R.map(c=>`<th class="n">${esc(cName(c))}</th>`).join("")}</tr></thead><tbody>${R.map(a=>`<tr><th>${esc(cName(a))}</th>${R.map(b=>a===b?`<td class="n meta">–</td>`:`<td class="n"><a href="#" data-flow="${esc(a+"|"+b)}">${esc(usd(gFlow(a,b,k)))}</a></td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="meta">${esc(t("g2_mat_note"))}</p>`;
+    h+=`<div class="scroll"><table class="tbl gmat"><thead><tr><th>${esc(t("g2_from_to"))}</th>${R.map(c=>`<th class="n">${esc(cName(c))}</th>`).join("")}</tr></thead><tbody>${R.map(a=>`<tr><th>${esc(cName(a))}</th>${R.map(b=>a===b?`<td class="n meta">–</td>`:(c=>c.s==="ok"||c.s==="none"?`<td class="n"><a href="#" data-flow="${esc(a+"|"+b)}">${esc(gCellTxt(c))}</a></td>`:`<td class="n meta" data-na="${c.s}">${esc(gCellTxt(c))}</td>`)(gCell(a,b,k))).join("")}</tr>`).join("")}</tbody></table></div><p class="meta">${esc(t("g2_mat_note"))} ${esc(t("g4_na_key"))}</p>`;
   }else{
-    const r=gIdx(R,k);if(r)h+=`<table class="tbl"><tbody><tr><td>${esc(t("g2_intra"))}</td><td class="n">${esc(usd(r.intra))}</td></tr><tr><td>${esc(t("g2_extra_m"))}</td><td class="n">${esc(usd(r.M-r.intra))}</td></tr><tr><td>${esc(t("g2_extra_x"))}</td><td class="n">${esc(usd(r.X-r.intra))}</td></tr></tbody></table>`;
+    const r=gIdx(R,k),miss=R.filter(gNoFile),nocov=R.filter(c=>G2.im[c]&&!gCov(c,k));
+    if(miss.length)h+=`<p class="note">${esc(tf("g3_miss",{l:miss.map(c=>cName(c)).join(", ")}))}</p>`;
+    if(nocov.length)h+=`<p class="note">${esc(tf("g4_nocov",{l:nocov.map(c=>cName(c)).join(", "),y:ltr(y)}))}</p>`;
+    if(r&&!nocov.length)h+=`<table class="tbl"><tbody><tr><td>${esc(t("g2_intra"))}</td><td class="n">${esc(usd(r.intra))}</td></tr><tr><td>${esc(t("g2_extra_m"))}</td><td class="n">${esc(usd(r.M-r.intra))}</td></tr><tr><td>${esc(t("g2_extra_x"))}</td><td class="n">${esc(usd(r.X-r.intra))}</td></tr></tbody></table>`;
     const ext={};for(const c of R){const m=G2.im[c];if(!m)continue;for(const [o,p] of Object.entries(m.p))if(!R.includes(o))ext[o]=(ext[o]||0)+(V(p.t,k))}
     const top=Object.entries(ext).sort((a,b)=>b[1]-a[1]).slice(0,10);
     if(top.length)h+=`<p class="meta">${esc(t("g2_top_out"))}</p>${top.map(([o,v])=>`<div class="tie">${esc(cName(o))} <span class="meta">${esc(usd(v))}</span> <a href="#" data-add="${esc(o)}" class="meta">${esc(t("g2_add"))}</a></div>`).join("")}`;
@@ -2452,8 +2514,11 @@ function gTrade(k){
 function gFlowDetail(a,b,k,both){
   const ys=gYears(),{names}=gGroups(),y=yLab(k);
   let h=`<div id="g2-flow"><h3>${esc(both?tf("g2_flows",{a:cName(a),b:cName(b)}):tf("g2_flow",{a:cName(a),b:cName(b)}))}</h3>`;
-  const ser=[[ys.map((_,i)=>gFlow(a,b,i)),"var(--teal)",tf("g2_arrow",{a:cName(a),b:cName(b)})]];if(both)ser.push([ys.map((_,i)=>gFlow(b,a,i)),"var(--plum)",tf("g2_arrow",{a:cName(b),b:cName(a)})]);
-  if(ys.length>1)h+=gChart(ys,ser,v=>usd(v),k);
+  if([a,b].some(gFailed))return h+`<p class="note gerr" data-na="fail">${esc(tf("g4_fail",{l:[a,b].filter(gFailed).map(c=>cName(c)).join(", ")}))}</p></div>`;
+  const nd=[a,b].filter(gNoFile);   /* a side without a trade file: say so once instead of empty charts and product buttons */
+  if(nd.length)return h+`<p class="note" data-na="nodata">${esc(tf("g4_trade_none",{l:nd.map(c=>cName(c)).join(", ")}))}</p></div>`;
+  const ser=[[gSer(a,b),"var(--teal)",tf("g2_arrow",{a:cName(a),b:cName(b)})]];if(both)ser.push([gSer(b,a),"var(--plum)",tf("g2_arrow",{a:cName(b),b:cName(a)})]);
+  if(ys.length>1)h+=gChart(ys,ser,gUsdF,k);
   if(GS.show.groups&&names.length){const dirs=both?[[a,b],[b,a]]:[[a,b]];
     for(const [x,z] of dirs){const rows=names.map((g,gi)=>[g,gFlow(x,z,k,gi)]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]),tot=rows.reduce((s,r)=>s+r[1],0)||1;
       if(rows.length)h+=`<p class="meta">${esc(tf("g2_by_group",{a:cName(x),b:cName(z),y:ltr(y)}))}</p><table class="tbl"><tbody>${rows.map(([g,v])=>`<tr><td lang="en" dir="ltr">${esc(g)}</td><td class="n">${esc(usd(v))} <span class="meta">${esc(fx(100*v/tot,0))}%</span></td></tr>`).join("")}</tbody></table>`}}
@@ -2470,7 +2535,7 @@ function gCatHtml(key){
   let h=`<div class="gcat"><h3>${esc(tf("g2_cat_h",{a:cName(x),b:cName(z)}))}</h3><div class="ctrl"><label class="meta">${esc(t("g2_cat_by"))} <select data-catlvl>${["lg","lc","ls","h2","h4","h6"].map(l=>`<option value="${l}"${l===lvl?" selected":""}>${esc(t("g2_cl_"+l))}</option>`).join("")}</select></label>
     <label class="meta">${esc(t("g2_cat_n"))} <select data-catn>${[5,8,12].map(n=>`<option${n===N?" selected":""}>${n}</option>`).join("")}</select></label></div>`;
   let ys,ser;
-  if(lvl==="lg"){const {names}=gGroups();ys=gYears();ser=names.map((g,gi)=>[ys.map((_,i)=>gFlow(x,z,i,gi)),g])}
+  if(lvl==="lg"){const {names}=gGroups();ys=gYears();ser=names.map((g,gi)=>[gSer(x,z,gi),g])}
   else{const c=G2.cat,d=(G2.pp||{})[key];
     if(c===undefined||(c&&c.pairs.includes(key)&&!d)){
       return h+`<button type="button" class="chip" data-catload="${esc(key)}">${esc(t("g2_cat_load"))}</button></div>`}
@@ -2478,12 +2543,12 @@ function gCatHtml(key){
     ys=d.y;const kf={lc:code=>(c.codes[code]||[])[1],ls:code=>(c.codes[code]||[])[2],h2:code=>"HS "+code.slice(0,2),h4:code=>"HS "+code.slice(0,4),h6:code=>code}[lvl];
     const agg=new Map();d.c.forEach((code,i)=>{const key2=kf(code)||t("g2_unclassified");if(!agg.has(key2))agg.set(key2,ys.map(()=>0));const a=agg.get(key2);d.v[i].forEach((v,j)=>a[j]+=v||0)});
     ser=[...agg.entries()].map(([nm,v])=>[v,lvl==="h6"&&(c.codes[nm]||[])[3]?nm+" "+c.codes[nm][3]:nm])}
-  ser.sort((p,q)=>q[0].reduce((s,v)=>s+v,0)-p[0].reduce((s,v)=>s+v,0));
+  ser.sort((p,q)=>q[0].reduce((s,v)=>s+(v||0),0)-p[0].reduce((s,v)=>s+(v||0),0));
   const top=ser.slice(0,N),rest=ser.slice(N);
-  if(rest.length)top.push([ys.map((_,i)=>rest.reduce((s,r)=>s+r[0][i],0)),tf("g2_cat_other",{n:nf(rest.length)})]);
+  if(rest.length)top.push([ys.map((_,i)=>rest.every(r=>r[0][i]==null)?null:rest.reduce((s,r)=>s+(r[0][i]||0),0)),tf("g2_cat_other",{n:nf(rest.length)})]);
   const K=gK(),gy=gYears(),want=Array.isArray(K)?gy.slice(K[0],K[1]+1):[gy[K]],kk=ys.map((y,i)=>want.includes(y)?i:-1).filter(i=>i>=0);
   const kSel=kk.length?(kk.length>1?[kk[0],kk[kk.length-1]]:kk[0]):null;
-  return h+(ys.length>1?gChart(ys,top.map(([v,l],i)=>[v,CATC[i%CATC.length],l]),v=>usd(v),kSel):`<p class="note">${esc(t("g2_none_data"))}</p>`)+
+  return h+(ys.length>1?gChart(ys,top.map(([v,l],i)=>[v,CATC[i%CATC.length],l]),gUsdF,kSel):`<p class="note">${esc(t("g2_none_data"))}</p>`)+
     (lvl!=="lg"?`<p class="note">${esc(tf("g2_prod_years",{a:ltr(ys[0]),b:ltr(ys[ys.length-1])}))}</p>`:"")+`</div>`;
 }
 /* products: Lall group > category > subcategory > HS4 > HS6, summed over the chosen years; each level opens */
@@ -2537,7 +2602,7 @@ function gGroupsRegion(k){
   const {names}=gGroups();if(!names.length)return "";const S=new Set(R),y=yLab(k);
   const intra=names.map(()=>0),extra=names.map(()=>0);
   for(const c of R){const m=G2.im[c];if(!m)continue;for(const [o,p] of Object.entries(m.p)){if(!p.g||o===c)continue;p.g.forEach((s,gi)=>{(S.has(o)?intra:extra)[gi]+=V(s,k)})}}
-  return `<h2>${esc(tf("g2_grp_h",{y:ltr(y)}))}</h2><table class="tbl"><thead><tr><th>${esc(t("g2_group"))}</th><th class="n">${esc(t("g2_intra_m"))}</th><th class="n">${esc(t("g2_extra_m"))}</th><th class="n">${esc(t("g2_inshare"))}</th></tr></thead><tbody>${names.map((g,gi)=>`<tr><td lang="en" dir="ltr">${esc(g)}</td><td class="n">${esc(usd(intra[gi]))}</td><td class="n">${esc(usd(extra[gi]))}</td><td class="n">${esc(gPct(intra[gi]+extra[gi]?intra[gi]/(intra[gi]+extra[gi]):null))}</td></tr>`).join("")}</tbody></table>`;
+  return `<h2>${esc(tf("g2_grp_h",{y:ltr(y)}))}</h2><div class="scroll"><table class="tbl"><thead><tr><th>${esc(t("g2_group"))}</th><th class="n">${esc(t("g2_intra_m"))}</th><th class="n">${esc(t("g2_extra_m"))}</th><th class="n">${esc(t("g2_inshare"))}</th></tr></thead><tbody>${names.map((g,gi)=>`<tr><td lang="en" dir="ltr">${esc(g)}</td><td class="n">${esc(usd(intra[gi]))}</td><td class="n">${esc(usd(extra[gi]))}</td><td class="n">${esc(gPct(intra[gi]+extra[gi]?intra[gi]/(intra[gi]+extra[gi]):null))}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function gOne(iso,k){
   const c=G2.cf[iso],m=G2.im[iso],ys=gYears();let h="";
@@ -2546,9 +2611,11 @@ function gOne(iso,k){
       (T.y&&T.y.length>1?gChart(T.y,[[T.exp_y,"var(--teal)",t("g_exp")],[T.imp_y,"var(--plum)",t("g_imp")]],v=>usd(v)):"")+
       `<div class="g2"><div><p class="meta">${esc(t("g_top_exp"))}</p>${T.top_exp.map(([o,v])=>`<div class="tie">${esc(cName(o))} <span class="meta">${esc(usd(v))}</span> <a href="#" data-add="${esc(o)}" class="meta">${esc(t("g2_add"))}</a></div>`).join("")}</div>`+
       `<div><p class="meta">${esc(t("g_top_imp"))}</p>${T.top_imp.map(([o,v])=>`<div class="tie">${esc(cName(o))} <span class="meta">${esc(usd(v))}</span> <a href="#" data-add="${esc(o)}" class="meta">${esc(t("g2_add"))}</a></div>`).join("")}</div></div>`}
-  if(GS.show.groups&&m){const {names}=gGroups(),imp=names.map(()=>0);for(const p of Object.values(m.p))(p.g||[]).forEach((s,gi)=>imp[gi]+=V(s,k));const tot=imp.reduce((a,b)=>a+b,0)||1;
+  if(GS.show.groups&&m&&!gCov(iso,k))h+=`<p class="note">${esc(tf("g4_nocov",{l:cName(iso),y:ltr(yLab(k))}))}</p>`;
+  else if(GS.show.groups&&m){const {names}=gGroups(),imp=names.map(()=>0);for(const p of Object.values(m.p))(p.g||[]).forEach((s,gi)=>imp[gi]+=V(s,k));const tot=imp.reduce((a,b)=>a+b,0)||1;
     h+=`<h3>${esc(tf("g2_imp_groups",{y:yLab(k)}))}</h3><table class="tbl"><tbody>${names.map((g,gi)=>[g,imp[gi]]).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<tr><td lang="en" dir="ltr">${esc(g)}</td><td class="n">${esc(usd(v))} <span class="meta">${esc(fx(100*v/tot,0))}%</span></td></tr>`).join("")}</tbody></table>`}
   if(GS.show.IIS||GS.show.IES||GS.show.IVRI)h+=`<p class="note">${esc(t("g2_one_idx"))}</p>`;
+  if(GS.show.trade&&!(c&&c.trade)&&!G2.fail.has(iso+":im")&&!G2.fail.has(iso+":cf"))h+=`<p class="note">${esc(tf("g4_notrade_c",{c:cName(iso)}))}</p>`;
   if(!c&&!m)h+=`<p class="note">${esc(t("no_geo"))}</p>`;
   return h;
 }
@@ -2573,13 +2640,14 @@ function gWar(){
 /* a small line chart; null values leave gaps; k marks the chosen year */
 function gChart(ys,series,fmt,k){
   const w=520,h=150,pl=8,pr=8,pt=10,pb=22,vals=series.flatMap(s=>s[0]).filter(v=>v!=null),mx=Math.max(1e-12,...vals),mn=Math.min(0,...vals);
+  if(!vals.length)return `<p class="note" data-na="nodata">${esc(t("g2_none_data"))}</p>`;   /* nothing observed: no empty chart with a $0 axis */
   const x=i=>pl+i*(w-pl-pr)/Math.max(1,ys.length-1),yv=v=>pt+(h-pt-pb)*(1-(v-mn)/(mx-mn||1));
   const line=v=>{let d="",up=false;v.forEach((q,i)=>{if(q==null){up=false;return}d+=(up?"L":"M")+x(i).toFixed(1)+" "+yv(q).toFixed(1);up=true});return d};
   return `<figure class="gfig"><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(series.map(s=>s[2]).join(", "))}">`+
     (Array.isArray(k)?`<rect x="${x(k[0])}" y="${pt}" width="${Math.max(1,x(k[1])-x(k[0]))}" height="${h-pt-pb}" fill="var(--teal)" opacity=".08"/>`:k!=null?`<line x1="${x(k)}" x2="${x(k)}" y1="${pt}" y2="${h-pb}" stroke="var(--rule)" stroke-dasharray="3 3"/>`:"")+
     series.map(([v,c])=>`<path d="${line(v)}" fill="none" stroke="${c}" stroke-width="1.8"/>`).join("")+
     `<text x="${pl}" y="${h-6}" font-size="10" fill="currentColor">${esc(ltr(ys[0]))}</text><text x="${w-pr}" y="${h-6}" font-size="10" text-anchor="end" fill="currentColor">${esc(ltr(ys[ys.length-1]))}</text>`+
-    `<text x="${w-pr}" y="${pt+8}" font-size="10" text-anchor="end" fill="currentColor">${esc(fmt(mx))}</text>`+
+    `<text x="${w-pr}" y="${pt+8}" font-size="10" text-anchor="end" fill="currentColor">${esc(fmt(Math.max(...vals)))}</text>`+
     ys.map((y,i)=>{const x0=i?(x(i-1)+x(i))/2:pl,x1=i<ys.length-1?(x(i)+x(i+1))/2:w-pr;
       const tip=ltr(y)+"\n"+series.map(([v,c,l])=>`${l}: ${v[i]==null?"–":fmt(v[i])}`).join("\n");
       return `<rect class="hov" x="${x0.toFixed(1)}" y="${pt}" width="${Math.max(1,x1-x0).toFixed(1)}" height="${h-pt-pb}" data-tip="${esc(tip)}" data-cx="${x(i).toFixed(1)}"/>`}).join("")+
@@ -2610,8 +2678,10 @@ function gBrief(){
 }
 function gBriefOne(iso,K){
   const c=G2.cf[iso]||{},m=G2.im[iso],T=c.trade,nm=cName(iso),ys=gYears();
-  if(!T&&!m&&!c.violence&&!c.indicators)return `<p class="note">${esc(t("no_geo"))}</p>`;
+  const failed=G2.fail.has(iso+":im")||G2.fail.has(iso+":cf");
+  if(!failed&&!T&&!m&&!c.violence&&!c.indicators)return `<p class="note">${esc(t("no_geo"))}</p>`;
   let h=`<div class="bgrid">`;
+  if(!T&&!failed)h+=gCard(tf("g3_q_trade",{c:nm}),`<p class="bsay" data-na="nodata">${esc(tf("g4_notrade_c",{c:nm}))}</p>`,t("g3_src_baci"),"");
   if(T){const bal=T.exports-T.imports;
     h+=gCard(tf("g3_q_trade",{c:nm}),`<p class="bsay">${esc(tf("g3_trade_s",{c:nm,y:ltr(T.year),x:usd(T.exports),m:usd(T.imports)}))}</p><p class="bsay">${esc(tf(bal>=0?"g3_surplus":"g3_deficit",{d:usd(Math.abs(bal))}))}</p>`+
       (T.y&&T.y.length>1?gChart(T.y,[[T.exp_y,"var(--teal)",t("g_exp")],[T.imp_y,"var(--plum)",t("g_imp")]],v=>usd(v)):""),t("g3_src_baci"),t("g3_not_trade"))}
@@ -2630,20 +2700,23 @@ function gBriefOne(iso,K){
   const li=[["FP.CPI.TOTL.ZG","g3_ind_cpi",v=>fx(v,1)+"%"],["NY.GDP.TOTL.RT.ZS","g3_ind_rent",v=>fx(v,1)+"%"],["NE.GDI.FTOT.CD","g3_ind_inv",v=>usd(v/1000)]]
     .map(([code,key,f])=>{const r=last(code);return r?`<li>${esc(tf(key,{v:f(r[1]),y:ltr(r[0])}))}</li>`:""}).join("");
   if(li)h+=gCard(tf("g3_q_econ",{c:nm}),`<ul class="blist">${li}</ul>`,t("g3_src_wdi"),t("g3_not_econ"));
+  else if(!failed)h+=gCard(tf("g3_q_econ",{c:nm}),`<p class="bsay" data-na="nodata">${esc(tf("g4_noecon",{c:nm}))}</p>`,t("g3_src_wdi"),"");
   h+=`</div>`;
   if(T&&(T.top_exp||[]).length){const o=T.top_exp[0][0];h+=`<p class="gnext"><button type="button" class="chip" data-add="${esc(o)}">${esc(tf("g3_next",{a:nm,b:cName(o)}))}</button></p>`}
   return h;
 }
 function gBriefGroup(K){
-  const R=GS.sel,ys=gYears(),y=K>=0?ltr(ys[K]):"",has=R.filter(c=>G2.im[c]),miss=R.filter(c=>!G2.im[c]);
+  const R=GS.sel,ys=gYears(),y=K>=0?ltr(ys[K]):"",has=R.filter(c=>G2.im[c]),miss=R.filter(gNoFile);
   let h=`<div class="bgrid">`;
   if(miss.length)h+=`<p class="note bwide">${esc(tf("g3_miss",{l:miss.map(c=>cName(c)).join(", ")}))}</p>`;
   const {names}=gGroups();
   if(K>=0&&has.length===2&&R.length===2){const [a,b]=R;
-    const side=(x,z)=>{const v=gFlow(x,z,K),tot=V(G2.im[x].x,K);if(!v)return `<p class="bsay">${esc(tf("g3_pair_none",{a:cName(x),b:cName(z),y}))}</p>`;
+    const side=(x,z)=>{const cell=gCell(x,z,K),v=cell.v,tot=V(G2.im[x].x,K);
+      if(cell.s==="none")return `<p class="bsay">${esc(tf("g3_pair_none",{a:cName(x),b:cName(z),y}))}</p>`;
+      if(cell.s!=="ok")return `<p class="bsay" data-na="${cell.s}">${esc(tf("g4_pair_na",{a:cName(x),b:cName(z),y,why:gCellTxt(cell)}))}</p>`;
       const g=names.map((nm,gi)=>[nm,gFlow(x,z,K,gi)]).sort((p,q)=>q[1]-p[1])[0];
       return `<p class="bsay">${esc(tf("g3_pair_s",{a:cName(x),b:cName(z),x:usd(v),y}))}${tot?" "+esc(tf("g3_pair_share",{a:cName(x),p:gP(v/tot,1)})):""}${g&&g[1]?" "+esc(tf("g3_pair_top",{g:gLall(g[0]).toLowerCase(),p:gP(g[1]/v)})):""}</p>`};
-    h+=gCard(tf("g3_q_pair",{a:cName(a),b:cName(b)}),side(a,b)+side(b,a)+(ys.length>1&&ys.some((_,i)=>gFlow(a,b,i)||gFlow(b,a,i))?gChart(ys,[[ys.map((_,i)=>gFlow(a,b,i)),"var(--teal)",tf("g2_arrow",{a:cName(a),b:cName(b)})],[ys.map((_,i)=>gFlow(b,a,i)),"var(--plum)",tf("g2_arrow",{a:cName(b),b:cName(a)})]],v=>usd(v),K):""),
+    h+=gCard(tf("g3_q_pair",{a:cName(a),b:cName(b)}),side(a,b)+side(b,a)+(ys.length>1&&ys.some((_,i)=>gFlow(a,b,i)||gFlow(b,a,i))?gChart(ys,[[gSer(a,b),"var(--teal)",tf("g2_arrow",{a:cName(a),b:cName(b)})],[gSer(b,a),"var(--plum)",tf("g2_arrow",{a:cName(b),b:cName(a)})]],gUsdF,K):""),
       tf("g3_src_baci_y",{y}),t("g3_not_partners"),true)}
   else if(K>=0&&has.length>=2){const r=gIdx(has,K);
     if(r){const pairs=[];for(const a of has)for(const b of has)if(a!==b){const v=gFlow(a,b,K);if(v)pairs.push([a,b,v])}pairs.sort((p,q)=>q[2]-p[2]);

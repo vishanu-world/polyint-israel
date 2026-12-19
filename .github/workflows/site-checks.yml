@@ -21,9 +21,22 @@ jobs:
           python-version: "3.12"
       - name: published data agrees with itself (counts, directory, profiles, crosswalk, journeys)
         run: python tests/consistency_check.py
+      - name: one global name, one declaration; GEO INT data contract
+        run: python tests/static_check.py
       - name: install the browser
         run: |
           pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
       - name: site in a browser, four languages
         run: python tests/ui_check.py
+      - name: GEO INT (country brief and analyst tools) in a browser under the Pages base path, four languages, desktop and phone
+        run: python tests/geo_check.py
+        env:
+          SHOTS: geo-shots
+      - name: keep the GEO INT screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-screenshots
+          path: geo-shots
+          if-no-files-found: ignore
