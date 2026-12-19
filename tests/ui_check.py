@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["en", "he", "ru", "ar"]
-VIEWS = ["#humint", "#socint", "#geoint", "#eventint", "#prospectint", "#world", "#world/ISR", "#sanctions", "#sanctions/Hezbollah", "#inst", "#inst/weo/USA", "#inst/oecd_eo/DEU", "#inst/method/ISR", "#actors", "#actors/USA/o", "#actors/FRA/p", "#profile", "#profile/Q43723", "#profile/Q648464", "#journeys", "#journeys/COD", "#hop/C%3AIRN/C%3AUSA", "#research/How%20is%20Iran%20connected%20to%20Qatar%3F", "#coverage", "#coverage/DEU", "#overview", "#pol", "#pol/people", "#pol/countries/ISR", "#poll", "#poll/groups", "#forecasts", "#news", "#geo", "#method", "#a",
+VIEWS = ["#humint", "#socint", "#geoint", "#eventint", "#prospectint", "#events", "#events/source/bbc", "#world", "#world/ISR", "#sanctions", "#sanctions/Hezbollah", "#inst", "#inst/weo/USA", "#inst/oecd_eo/DEU", "#inst/method/ISR", "#actors", "#actors/USA/o", "#actors/FRA/p", "#profile", "#profile/Q43723", "#profile/Q648464", "#journeys", "#journeys/COD", "#hop/C%3AIRN/C%3AUSA", "#research/How%20is%20Iran%20connected%20to%20Qatar%3F", "#coverage", "#coverage/DEU", "#overview", "#pol", "#pol/people", "#pol/countries/ISR", "#poll", "#poll/groups", "#forecasts", "#news", "#geo", "#method", "#a",
          "#a/IL%3Aparty%3A1113", "#a/IL%3Amk%3A965", "#network/IL%3Amk%3A965", "#/person/IL:mk:965"]
 KEY = re.compile(r"\b(kg|nt|pr|lb|dr|tr|gr|pp|dt|cat|sph)_[a-z0-9_]+\b")
 IGNORE = ("Failed to load resource", "fonts.g")   # web fonts are blocked in some sandboxes; a 404 for optional files is handled by the site
@@ -46,6 +46,11 @@ async def main():
                 if cur != 1 and not v.startswith(("#coverage", "#method")): fails.append(f"{lang} {v}: {cur} tabs marked current")
                 d = await pg.evaluate("document.documentElement.dir")
                 if d != ("rtl" if lang in ("he", "ar") else "ltr"): fails.append(f"{lang} {v}: dir={d}")
+                if v.startswith("#events"):
+                    rows = await pg.evaluate("document.querySelectorAll('#ev-t tbody tr').length")
+                    if rows < 20: fails.append(f"{lang} {v}: only {rows} pages listed")
+                    if v.endswith("/bbc") and not await pg.evaluate("!!document.querySelector('#ev-t a[href=\"#profile/Q9531\"]')"):
+                        fails.append(f"{lang} {v}: BBC does not link to its actor page")
                 if v.startswith("#network"):
                     n = await pg.evaluate("document.querySelectorAll('#kg-c .kn').length")
                     if n < 10: fails.append(f"{lang} network: only {n} actors drawn")
