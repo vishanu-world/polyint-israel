@@ -200,11 +200,11 @@ abbr.mt{font-size:10px;color:var(--mute);text-decoration:none;border:1px solid v
     <path d="M33 103H812"/><circle cx="33" cy="103" r="6" class="dot"/><circle cx="812" cy="103" r="6" class="dot"/>
     <path d="M100 63V141M100 63H131A21 21 0 0 1 131 105H100"/><circle cx="243" cy="103" r="58"/><path d="M243 18V188"/><circle cx="243" cy="103" r="9" class="dot"/>
     <path d="M338 63V141H384M428 63L470 106L512 63M470 106V141M562 63V141M612 141V63L670 141V63M706 63H772M739 63V141"/></svg><span id="tagline">evidence-based global intelligence</span></a>
-  <nav aria-label="Divisions"><div class="nav-g"><span class="nav-l" data-t="nav_g_global">Global</span><a href="#world" data-t="nav_world">World</a><a href="#actors" data-t="nav_wactors">Actors worldwide</a><a href="#profile" data-t="nav_profile">Profiles</a><a href="#journeys" data-t="nav_journeys">Journeys</a><a href="#hop" data-t="nav_hop">Investigate</a><a href="#sanctions" data-t="nav_sanctions">Sanctions</a><a href="#inst" data-t="nav_inst">Institutions</a></div><div class="nav-g"><span class="nav-l" data-t="nav_g_israel">Israel in depth</span><a href="#overview" data-t="nav_overview">Israel</a><a href="#pol" data-t="nav_pol">POL INT</a><a href="#poll" data-t="nav_poll">POLL INT</a><a href="#forecasts" data-t="nav_forecasts">Forecasts</a><a href="#news" data-t="nav_news">NEWS INT</a><a href="#geo" data-t="nav_geo">GEO INT</a><a href="#network" data-t="nav_network">Network</a><a href="#a" data-t="nav_actors" id="nav-a" hidden>Actors</a></div><div class="nav-g"><span class="nav-l" data-t="nav_g_data">Data</span><a href="#coverage" data-t="nav_coverage">Coverage</a><a href="#method" data-t="nav_method">Method</a></div></nav>
+  <nav aria-label="Divisions"><div class="nav-g"><a href="#humint" data-t="nav_humint">HUMIN-INT</a><a href="#socint" data-t="nav_socint">SOCIO-INT</a><a href="#geoint" data-t="nav_geoint">GEO-INT</a><a href="#eventint" data-t="nav_eventint">EVENT-INT</a><a href="#prospectint" data-t="nav_prospectint">PROSPECT-INT</a></div></nav>
   <label class="lang" id="lang-label"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option></select></label>
 </div></header>
 <main id="main"><section class="band"><div class="wrap"><p class="note" id="loading">Loading the record…</p></div></section></main>
-<footer class="band"><div class="wrap" id="foot">POLYINT · Israel · data from the Knesset's official open-data service</div><div class="wrap"><a id="wmlink" href="world-model.html">How POLYINT models the world</a></div></footer>
+<footer class="band"><div class="wrap" id="foot">POLYINT · Israel · data from the Knesset's official open-data service</div><div class="wrap"><a id="wmlink" href="world-model.html">How POLYINT models the world</a> · <a href="#coverage" data-t="nav_coverage">Coverage</a> · <a href="#method" data-t="nav_method">Method</a></div></footer>
 
 <link rel="stylesheet" href="css/intel.css">
 <script src="js/kg.js"></script>
@@ -222,7 +222,7 @@ en:{
   nav_world:"World",nav_hop:"Investigate",nav_coverage:"Coverage",nav_sanctions:"Sanctions",nav_inst:"Institutions",nav_wactors:"Actors worldwide",nav_profile:"Profiles",nav_journeys:"Journeys",nav_overview:"Israel",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Forecasts",nav_news:"NEWS INT",nav_method:"Method",nav_g_global:"Global",nav_g_israel:"Israel in depth",nav_g_data:"Data",
   loading:"Loading the record…",
   footer:d=>`POLYINT · Israel · Knesset data exported ${d} from the Knesset's official open-data service`,
-  footer0:"POLYINT · Israel · data from the Knesset's official open-data service",wm_link:"How POLYINT models the world",
+  footer0:"POLYINT · Israel · data from the Knesset's official open-data service",wm_link:"How POLYINT models the world",nav_humint:"HUMIN-INT",nav_socint:"SOCIO-INT",nav_geoint:"GEO-INT",nav_eventint:"EVENT-INT",nav_prospectint:"PROSPECT-INT",dt_overview:"Overview",dt_humint_lede:"Every actor except countries: people, organisations, parties, media, institutions, and the set groups they form, such as a newspaper's journalists.",dt_socint_lede:"Custom groupings built across actors by what they share, such as British journalists or Haredi members of the Knesset, and where each group stands.",dt_geoint_lede:"Countries as actors, and everything that does not act: territory, trade, infrastructure, sanctions and economic data.",dt_eventint_lede:"Events by date, country and source, from today's news back to the distant past. Each source opens its own actor page.",dt_prospectint_lede:"Estimates of future events from the record. The first models cover Israeli legislation; more will follow.",dt_building:"This tab is being built: most of its data is not published yet.",dt_geo_tools:"Trade and geography",dt_ev_news:"News sources and events",dt_d_actors:"Search people and organisations in every country.",dt_d_profile:"Full profiles from the worldwide record.",dt_d_people:"Israel's politicians: careers, votes and positions.",dt_d_knesset:"The Knesset's parties and votes.",dt_d_network:"Who is tied to whom, with the evidence.",dt_d_journeys:"Careers across offices and organisations.",dt_d_hop:"Find how two actors are connected.",dt_d_groups:"Build a group from shared traits and see where it stands.",dt_d_blocs:"Blocs found from how Knesset parties vote together.",dt_d_world:"Every country: its actors, data and ties.",dt_d_countries:"Politicians and parties by country.",dt_d_overview:"Israel's country page.",dt_d_geo:"Trade, partners and geography, country by country.",dt_d_sanctions:"Who sanctions whom, from the official lists.",dt_d_inst:"Economic outlooks from international institutions.",dt_d_news:"The sources we read and the events found in them.",dt_d_forecasts:"Which Knesset bills will pass, scored against outcomes.",dt_d_events_hist:"Coming: historical events, from the French Revolution on.",dt_d_prospect_more:"Coming: estimates for elections, conflicts and other events worldwide.",
   missing:w=>`${w} arrives with the next data export from the research cluster.`,
   m_dir:"The full MK directory",m_laws:"Latest laws with each party's vote",m_coh:"Cohorts and party agreement",m_vb:"The MK-vote scorecard",
   loadErr:m=>`Could not load the data (${m}). Open this site from a web server, not from a file.`,
@@ -321,7 +321,7 @@ he:{
   nav_world:"עולם",nav_hop:"חקירה",nav_coverage:"כיסוי",nav_sanctions:"סנקציות",nav_inst:"מוסדות",nav_wactors:"שחקנים בעולם",nav_profile:"פרופילים",nav_journeys:"מסלולי חקירה",nav_overview:"ישראל",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"תחזיות",nav_news:"NEWS INT",nav_method:"שיטה",nav_g_global:"גלובלי",nav_g_israel:"ישראל לעומק",nav_g_data:"נתונים",
   loading:"טוען את הנתונים…",
   footer:d=>`POLYINT · ישראל · נתוני הכנסת יוצאו ב-${d} משירות המידע הפתוח הרשמי של הכנסת`,
-  footer0:"POLYINT · ישראל · נתונים משירות המידע הפתוח הרשמי של הכנסת",wm_link:"איך POLYINT ממדל את העולם (באנגלית)",
+  footer0:"POLYINT · ישראל · נתונים משירות המידע הפתוח הרשמי של הכנסת",wm_link:"איך POLYINT ממדל את העולם (באנגלית)",nav_humint:"HUMIN-INT",nav_socint:"SOCIO-INT",nav_geoint:"GEO-INT",nav_eventint:"EVENT-INT",nav_prospectint:"PROSPECT-INT",dt_overview:"סקירה",dt_humint_lede:"כל השחקנים מלבד מדינות: אנשים, ארגונים, מפלגות, כלי תקשורת, מוסדות, והקבוצות הקבועות שהם יוצרים, כמו העיתונאים של עיתון מסוים.",dt_socint_lede:"קבוצות מותאמות הנבנות מתוך שחקנים לפי מה שמשותף להם, כמו עיתונאים בריטים או חברי כנסת חרדים, והעמדות של כל קבוצה.",dt_geoint_lede:"מדינות כשחקנים, וכל מה שאינו פועל: שטח, סחר, תשתיות, סנקציות ונתונים כלכליים.",dt_eventint_lede:"אירועים לפי תאריך, מדינה ומקור, מהחדשות של היום ועד העבר הרחוק. כל מקור נפתח בדף השחקן שלו.",dt_prospectint_lede:"הערכות של אירועים עתידיים מתוך הרשומות. המודלים הראשונים עוסקים בחקיקה בישראל; עוד יבואו.",dt_building:"הלשונית הזו בבנייה: רוב הנתונים שלה עדיין לא פורסמו.",dt_geo_tools:"סחר וגאוגרפיה",dt_ev_news:"מקורות חדשות ואירועים",dt_d_actors:"חיפוש אנשים וארגונים בכל מדינה.",dt_d_profile:"פרופילים מלאים מהרשומות העולמיות.",dt_d_people:"הפוליטיקאים של ישראל: קריירה, הצבעות ועמדות.",dt_d_knesset:"המפלגות וההצבעות בכנסת.",dt_d_network:"מי קשור למי, עם הראיות.",dt_d_journeys:"מסלולי קריירה בין תפקידים וארגונים.",dt_d_hop:"מציאת הקשר בין שני שחקנים.",dt_d_groups:"בניית קבוצה לפי מאפיינים משותפים ובחינת עמדותיה.",dt_d_blocs:"גושים שזוהו לפי האופן שבו מפלגות הכנסת מצביעות יחד.",dt_d_world:"כל מדינה: השחקנים, הנתונים והקשרים שלה.",dt_d_countries:"פוליטיקאים ומפלגות לפי מדינה.",dt_d_overview:"דף המדינה של ישראל.",dt_d_geo:"סחר, שותפות וגאוגרפיה, מדינה אחר מדינה.",dt_d_sanctions:"מי מטיל סנקציות על מי, מהרשימות הרשמיות.",dt_d_inst:"תחזיות כלכליות של מוסדות בינלאומיים.",dt_d_news:"המקורות שאנו קוראים והאירועים שנמצאו בהם.",dt_d_forecasts:"אילו הצעות חוק בכנסת יעברו, עם ציון מול התוצאות.",dt_d_events_hist:"בקרוב: אירועים היסטוריים, מהמהפכה הצרפתית ואילך.",dt_d_prospect_more:"בקרוב: הערכות לבחירות, לסכסוכים ולאירועים אחרים בעולם.",
   missing:w=>`${w}: יתווסף עם ייצוא הנתונים הבא מאשכול המחקר.`,
   m_dir:"מדריך חברי הכנסת המלא",m_laws:"החוקים האחרונים והצבעת כל סיעה",m_coh:"קבוצות והסכמה בין סיעות",m_vb:"טבלת הציונים של הצבעות חברי הכנסת",
   loadErr:m=>`לא ניתן לטעון את הנתונים (${m}). יש לפתוח את האתר משרת אינטרנט, לא מקובץ.`,
@@ -420,7 +420,7 @@ ru:{
   nav_world:"Мир",nav_hop:"Расследование",nav_coverage:"Охват",nav_sanctions:"Санкции",nav_inst:"Институты",nav_wactors:"Акторы мира",nav_profile:"Профили",nav_journeys:"Маршруты",nav_overview:"Израиль",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Прогнозы",nav_news:"NEWS INT",nav_method:"Метод",nav_g_global:"Глобально",nav_g_israel:"Израиль подробно",nav_g_data:"Данные",
   loading:"Загрузка данных…",
   footer:d=>`POLYINT · Израиль · данные Кнессета выгружены ${d} из официального сервиса открытых данных Кнессета`,
-  footer0:"POLYINT · Израиль · данные из официального сервиса открытых данных Кнессета",wm_link:"Как POLYINT моделирует мир (на английском)",
+  footer0:"POLYINT · Израиль · данные из официального сервиса открытых данных Кнессета",wm_link:"Как POLYINT моделирует мир (на английском)",nav_humint:"HUMIN-INT",nav_socint:"SOCIO-INT",nav_geoint:"GEO-INT",nav_eventint:"EVENT-INT",nav_prospectint:"PROSPECT-INT",dt_overview:"Обзор",dt_humint_lede:"Все акторы, кроме государств: люди, организации, партии, СМИ, учреждения и устойчивые группы, которые они образуют, например журналисты одной газеты.",dt_socint_lede:"Пользовательские группы, собранные из акторов по общим признакам, например британские журналисты или ультраортодоксальные депутаты Кнессета, и позиции каждой группы.",dt_geoint_lede:"Государства как акторы и всё, что само не действует: территория, торговля, инфраструктура, санкции и экономические данные.",dt_eventint_lede:"События по дате, стране и источнику, от сегодняшних новостей до далёкого прошлого. Каждый источник открывает страницу своего актора.",dt_prospectint_lede:"Оценки будущих событий на основе данных. Первые модели посвящены законодательству Израиля; будут и другие.",dt_building:"Этот раздел в разработке: большая часть его данных ещё не опубликована.",dt_geo_tools:"Торговля и география",dt_ev_news:"Источники новостей и события",dt_d_actors:"Поиск людей и организаций в любой стране.",dt_d_profile:"Полные профили по мировым данным.",dt_d_people:"Политики Израиля: карьера, голосования и позиции.",dt_d_knesset:"Партии и голосования Кнессета.",dt_d_network:"Кто с кем связан, с доказательствами.",dt_d_journeys:"Карьеры в должностях и организациях.",dt_d_hop:"Как связаны два актора.",dt_d_groups:"Соберите группу по общим признакам и посмотрите на её позиции.",dt_d_blocs:"Блоки, выявленные по совместным голосованиям партий Кнессета.",dt_d_world:"Каждая страна: её акторы, данные и связи.",dt_d_countries:"Политики и партии по странам.",dt_d_overview:"Страница Израиля.",dt_d_geo:"Торговля, партнёры и география по странам.",dt_d_sanctions:"Кто против кого вводит санкции, по официальным спискам.",dt_d_inst:"Экономические прогнозы международных институтов.",dt_d_news:"Источники, которые мы читаем, и найденные в них события.",dt_d_forecasts:"Какие законопроекты Кнессета будут приняты, с оценкой по результатам.",dt_d_events_hist:"Скоро: исторические события, начиная с Французской революции.",dt_d_prospect_more:"Скоро: оценки выборов, конфликтов и других событий в мире.",
   missing:w=>`${w}: появится со следующей выгрузкой данных с исследовательского кластера.`,
   m_dir:"Полный справочник депутатов",m_laws:"Последние законы и голосование каждой фракции",m_coh:"Группы и согласие фракций",m_vb:"Оценка прогнозов голосования депутатов",
   loadErr:m=>`Не удалось загрузить данные (${m}). Откройте сайт с веб-сервера, а не из файла.`,
@@ -519,7 +519,7 @@ ar:{
   nav_world:"العالم",nav_hop:"تحقيق",nav_coverage:"التغطية",nav_sanctions:"العقوبات",nav_inst:"المؤسسات",nav_wactors:"الفاعلون في العالم",nav_profile:"الملفات",nav_journeys:"مسارات التحقيق",nav_overview:"إسرائيل",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"التوقعات",nav_news:"NEWS INT",nav_method:"المنهجية",nav_g_global:"عالمي",nav_g_israel:"إسرائيل بالتفصيل",nav_g_data:"البيانات",
   loading:"جارٍ تحميل البيانات…",
   footer:d=>`POLYINT · إسرائيل · بيانات الكنيست صُدّرت في ${d} من خدمة البيانات المفتوحة الرسمية للكنيست`,
-  footer0:"POLYINT · إسرائيل · بيانات من خدمة البيانات المفتوحة الرسمية للكنيست",wm_link:"كيف يصوّر POLYINT العالم (بالإنجليزية)",
+  footer0:"POLYINT · إسرائيل · بيانات من خدمة البيانات المفتوحة الرسمية للكنيست",wm_link:"كيف يصوّر POLYINT العالم (بالإنجليزية)",nav_humint:"HUMIN-INT",nav_socint:"SOCIO-INT",nav_geoint:"GEO-INT",nav_eventint:"EVENT-INT",nav_prospectint:"PROSPECT-INT",dt_overview:"نظرة عامة",dt_humint_lede:"كل الفاعلين عدا الدول: أشخاص ومنظمات وأحزاب ووسائل إعلام ومؤسسات، والمجموعات الثابتة التي يشكّلونها، مثل صحفيي صحيفة معيّنة.",dt_socint_lede:"مجموعات مخصّصة تُبنى من الفاعلين وفق ما يجمعهم، مثل الصحفيين البريطانيين أو أعضاء الكنيست الحريديم، وموقف كل مجموعة.",dt_geoint_lede:"الدول بوصفها فاعلين، وكل ما لا يفعل: الأرض والتجارة والبنية التحتية والعقوبات والبيانات الاقتصادية.",dt_eventint_lede:"الأحداث حسب التاريخ والبلد والمصدر، من أخبار اليوم إلى الماضي البعيد. كل مصدر يفتح صفحته بوصفه فاعلًا.",dt_prospectint_lede:"تقديرات للأحداث المقبلة انطلاقًا من السجل. النماذج الأولى تخص التشريع في إسرائيل، وستتبعها أخرى.",dt_building:"هذا القسم قيد البناء: معظم بياناته لم تُنشر بعد.",dt_geo_tools:"التجارة والجغرافيا",dt_ev_news:"مصادر الأخبار والأحداث",dt_d_actors:"ابحث عن أشخاص ومنظمات في كل بلد.",dt_d_profile:"ملفات كاملة من السجل العالمي.",dt_d_people:"سياسيو إسرائيل: المسيرة والتصويت والمواقف.",dt_d_knesset:"أحزاب الكنيست وعمليات التصويت فيه.",dt_d_network:"من يرتبط بمن، مع الأدلة.",dt_d_journeys:"المسارات المهنية عبر المناصب والمنظمات.",dt_d_hop:"اكتشف كيف يرتبط فاعلان.",dt_d_groups:"كوّن مجموعة وفق سمات مشتركة واطّلع على مواقفها.",dt_d_blocs:"كتل مستخلصة من تصويت أحزاب الكنيست معًا.",dt_d_world:"كل بلد: فاعلوه وبياناته وروابطه.",dt_d_countries:"السياسيون والأحزاب حسب البلد.",dt_d_overview:"صفحة إسرائيل.",dt_d_geo:"التجارة والشركاء والجغرافيا، بلدًا بلدًا.",dt_d_sanctions:"من يفرض العقوبات على من، من القوائم الرسمية.",dt_d_inst:"التوقعات الاقتصادية للمؤسسات الدولية.",dt_d_news:"المصادر التي نقرؤها والأحداث التي وُجدت فيها.",dt_d_forecasts:"أيّ مشاريع قوانين الكنيست ستُقر، مع تقييم مقابل النتائج.",dt_d_events_hist:"قريبًا: الأحداث التاريخية، منذ الثورة الفرنسية.",dt_d_prospect_more:"قريبًا: تقديرات للانتخابات والنزاعات وأحداث أخرى حول العالم.",
   missing:w=>`${w}: يصل مع التصدير القادم للبيانات من مجموعة الحوسبة البحثية.`,
   m_dir:"الدليل الكامل لأعضاء الكنيست",m_laws:"أحدث القوانين وتصويت كل كتلة",m_coh:"المجموعات والتوافق بين الكتل",m_vb:"تقييم توقعات تصويت الأعضاء",
   loadErr:m=>`تعذّر تحميل البيانات (${m}). افتح الموقع من خادم ويب، لا من ملف.`,
@@ -2149,7 +2149,7 @@ function applyLang(l){
   root.lang=lang;root.dir=L.dir;document.title=L.title;
   $("#lang").value=lang;$("#lang").setAttribute("aria-label",L.lang);$("#lang-label").title=L.lang;
   $("#tagline").textContent=t("tagline");
-  document.querySelectorAll("nav [data-t]").forEach(a=>a.textContent=t(a.dataset.t));
+  document.querySelectorAll("nav [data-t],footer [data-t]").forEach(a=>a.textContent=t(a.dataset.t));
   const ld=$("#loading");if(ld)ld.textContent=t("loading");
   $("#foot").textContent=D.k?t("footer",ltr(D.k.generated_at.slice(0,10))):t("footer0");$("#wmlink").textContent=t("wm_link");
   try{localStorage.setItem("polyint-lang",lang)}catch(e){}
@@ -2983,9 +2983,43 @@ function gIssue(k,arr,Q){
   return `<div class="iss"><div class="iss-q">${qT(Q.q,Q.qi)}</div>${svg}<p class="meta">${esc(tf("gr_line",{a:fx(avg,2),m:fx(med,2),n:nf(n)}))}${out.length?" · "+esc(tf("gr_outliers",{n:nf(out.length)})):""}</p></div>`;
 }
 
+/* five tabs: each lists its sections; every view belongs to one tab (coverage and method sit in the footer) */
+const TABS={
+ humint:[["#humint","dt_overview"],["#actors","nav_wactors","dt_d_actors"],["#profile","nav_profile","dt_d_profile"],["#pol/people","dt_pol_people","dt_d_people"],["#pol/knesset","dt_pol_knesset","dt_d_knesset"],["#network","nav_network","dt_d_network"],["#journeys","nav_journeys","dt_d_journeys"],["#hop","nav_hop","dt_d_hop"]],
+ socint:[["#socint","dt_overview"],["#poll/groups","dt_poll_groups","dt_d_groups"],["#poll","dt_poll_blocs","dt_d_blocs"]],
+ geoint:[["#geoint","dt_overview"],["#world","nav_world","dt_d_world"],["#pol/countries","dt_pol_countries","dt_d_countries"],["#overview","nav_overview","dt_d_overview"],["#geo","dt_geo_tools","dt_d_geo"],["#sanctions","nav_sanctions","dt_d_sanctions"],["#inst","nav_inst","dt_d_inst"]],
+ eventint:[["#eventint","dt_overview"],["#news","dt_ev_news","dt_d_news"]],
+ prospectint:[["#prospectint","dt_overview"],["#forecasts","nav_forecasts","dt_d_forecasts"]]};
+const TAB_COMING={eventint:"dt_d_events_hist",prospectint:"dt_d_prospect_more"};
+function tabOf(v,sub){
+  if(TABS[v])return v;
+  if(v==="pol")return sub==="countries"?"geoint":"humint";
+  if(["a","actors","profile","journeys","network","hop","research"].includes(v))return "humint";
+  if(v==="poll")return "socint";
+  if(["world","geo","overview","sanctions","inst"].includes(v))return "geoint";
+  if(v==="news")return "eventint";
+  if(v==="forecasts")return "prospectint";
+  return null;
+}
+function tabActive(tab,v,sub){
+  if(v==="research")return "#hop";
+  if(v==="poll")return ["groups","group","edit"].includes(sub)?"#poll/groups":"#poll";
+  const cur="#"+v+(sub?"/"+sub:"");let best=null;
+  for(const [h] of TABS[tab])if(cur===h||cur.startsWith(h+"/"))if(!best||h.length>best.length)best=h;
+  return best;
+}
+function tabBar(tab,active){
+  return `<div class="divtabs" role="navigation" aria-label="${esc(t("nav_"+tab))}"><div class="wrap">${TABS[tab].map(([h,k])=>`<a href="${h}"${h===active?' aria-current="page"':""}>${esc(t(k))}</a>`).join("")}</div></div>`;
+}
+function tabHub(tab){
+  const cards=TABS[tab].slice(1).map(([h,k,d])=>`<a class="card" href="${h}"><h3>${esc(t(k))}</h3><p class="note">${esc(t(d))}</p></a>`).join("");
+  const soon=TAB_COMING[tab]?`<div class="card"><p class="note">${esc(t(TAB_COMING[tab]))}</p></div>`:"";
+  return `<section class="band"><div class="wrap"><h1>${esc(t("nav_"+tab))}</h1><p class="lede">${esc(t("dt_"+tab+"_lede"))}</p>
+  ${TAB_COMING[tab]?`<p class="note">${esc(t("dt_building"))}</p>`:""}<div class="grid3">${cards}${soon}</div></div></section>`;
+}
 function pollView(){const s=hashParts()[1]||"";if(s==="groups"||s==="group"||s==="edit")return groupsView();return poll()}
 function pollViewBind(){const s=hashParts()[1]||"";if(s==="groups"||s==="group"||s==="edit")return groupsBind();return pollBind()}
-const VIEWS={overview:[overview,ovBind],pol:[polView,polViewBind],poll:[pollView,pollViewBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],geo:[geoView,geoBind],network:[()=>network(false),networkBind],a:[actors,actorsBind],method:[method]};
+const VIEWS={humint:[()=>tabHub("humint")],socint:[()=>tabHub("socint")],geoint:[()=>tabHub("geoint")],eventint:[()=>tabHub("eventint")],prospectint:[()=>tabHub("prospectint")],overview:[overview,ovBind],pol:[polView,polViewBind],poll:[pollView,pollViewBind],forecasts:[forecasts,forecastsBind],news:[news,newsBind],geo:[geoView,geoBind],network:[()=>network(false),networkBind],a:[actors,actorsBind],method:[method]};
 if(window.POLYINT_X)Object.assign(VIEWS,window.POLYINT_X({esc,t,D,load,$,hashParts:()=>hashParts()}));
 let lastView=null;
 function route(keepScroll){
@@ -2993,10 +3027,11 @@ function route(keepScroll){
   const h=(location.hash||"#world").slice(1).split("/")[0],v=VIEWS[h]?h:"world";
   if(v===lastView&&(v==="network"||v==="geo"||v==="a"))keepScroll=v==="network"||v==="geo";
   lastView=v;
-  const sub=hashParts()[1]||"",div=v==="pol"||v==="network"?"pol":v==="poll"?"poll":v==="research"?"hop":null;
-  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+(div||v)?"page":"false"));
+  const sub=hashParts()[1]||"",tab=tabOf(v,sub);
+  if(v==="pol"&&!sub){location.replace("#humint");return}
+  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+tab?"page":"false"));
   if(!D.k){return}
-  const tabs=div==="pol"?divTabs("pol",v==="network"?"network":(sub||"home")):div==="poll"?divTabs("poll",["groups","group","edit"].includes(sub)?"groups":"blocs"):"";
+  const tabs=tab?tabBar(tab,tabActive(tab,v,sub)):"";
   $("#main").innerHTML=tabs+VIEWS[v][0]();if(VIEWS[v][1])VIEWS[v][1]();
   if(!keepScroll)window.scrollTo(0,0);
 }
@@ -3005,7 +3040,7 @@ $("#lang").addEventListener("change",e=>{applyLang(e.target.value);resetTr();rou
 window.addEventListener("hashchange",()=>route());
 Promise.all([load("knesset.json"),load("sources.json").catch(()=>null),load("i18n.json").catch(()=>null)]).then(([k,s,tr])=>{D.k=k;D.s=s;D.t=tr;resetTr();
   applyLang(lang);route();
-  fetch("data/actors/index.json",{method:"HEAD"}).then(r=>{if(r.ok)$("#nav-a").hidden=false}).catch(()=>{});
+  
   load("evidence.json").then(e=>{D.e=e;if((location.hash||"")==="#news"&&$("#elist"))evidence(e);if($("#kg-c")&&NET&&NS.level!=="country")kgRender()}).catch(()=>{});
 }).catch(e=>{$("#main").innerHTML=`<section class="band"><div class="wrap"><p class="note">${esc(t("loadErr",e.message))}</p></div></section>`});
 }
