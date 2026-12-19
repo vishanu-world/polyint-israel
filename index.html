@@ -1255,7 +1255,7 @@ function kgDir(G,view){
   const box=$("#kg-dir");if(!box)return;const ids=(view&&view.nodes)||[];
   const has=id=>!AC.idx||AC.idx.some(r=>r.id===id);
   const rows=ids.map(id=>G.nodes.get(id)).filter(Boolean).sort((a,b)=>(KG.kindOf(a)<KG.kindOf(b)?-1:KG.kindOf(a)>KG.kindOf(b)?1:0)||nodeName(a).localeCompare(nodeName(b),loc()));
-  box.innerHTML=ids.length?`<details${NS.kgDirOpen?" open":""}><summary>${esc(tf("kg_dir_h",{n:nf(ids.length)}))}</summary><div class="kgdir">${rows.map(n=>`<span>${$("#nav-a").hidden||!has(n.id)?`<span dir="auto">${esc(nodeName(n))}</span>`:`<a href="#a/${encodeURIComponent(n.id)}" dir="auto">${esc(nodeName(n))}</a>`} <small class="meta">${esc(kgKind(KG.kindOf(n)))}</small></span>`).join("")}</div></details>`:"";
+  box.innerHTML=ids.length?`<details${NS.kgDirOpen?" open":""}><summary>${esc(tf("kg_dir_h",{n:nf(ids.length)}))}</summary><div class="kgdir">${rows.map(n=>`<span>${!D.hasA||!has(n.id)?`<span dir="auto">${esc(nodeName(n))}</span>`:`<a href="#a/${encodeURIComponent(n.id)}" dir="auto">${esc(nodeName(n))}</a>`} <small class="meta">${esc(kgKind(KG.kindOf(n)))}</small></span>`).join("")}</div></details>`:"";
   const d=box.querySelector("details");if(d)d.ontoggle=()=>{NS.kgDirOpen=d.open};
 }
 /* the toolbar above the drawing: view, depth, caps, destination, recompute layout, colour, active filters */
@@ -1344,7 +1344,7 @@ function kgNodeHtml(G,id,view,ln){
   let lab=kgKind(KG.kindOf(n));
   if(n.info&&n.info.terms&&n.info.terms[0]){const tm=n.info.terms[0],p=G.nodes.get("IL:party:"+tm.faction_id);lab=`${t("role_mk")} · ${p?nodeName(p):""} · ${t("kn",tm.knesset)}`}
   else if(n.kind==="party"&&n.info&&n.info.knesset)lab+=" · "+t("kn",n.info.knesset);
-  let h=`<p class="eyebrow">${esc(lab)}</p><h2 dir="auto" style="text-align:start">${esc(nodeName(n))}</h2><p class="kgacts">${$("#nav-a").hidden?"":`<a class="chip" href="#a/${encodeURIComponent(id)}">${esc(t("kg_open_profile"))} →</a>`}${id!==view.focus?`<a class="chip" href="#network/${encodeURIComponent(id)}" data-kgn="${esc(id)}">${esc(t("kg_centre"))}</a>`:""}</p>`;
+  let h=`<p class="eyebrow">${esc(lab)}</p><h2 dir="auto" style="text-align:start">${esc(nodeName(n))}</h2><p class="kgacts">${!D.hasA?"":`<a class="chip" href="#a/${encodeURIComponent(id)}">${esc(t("kg_open_profile"))} →</a>`}${id!==view.focus?`<a class="chip" href="#network/${encodeURIComponent(id)}" data-kgn="${esc(id)}">${esc(t("kg_centre"))}</a>`:""}</p>`;
   if(n.info&&n.info.mentions)h+=`<p class="meta">${esc(t("mentions"))}: ${nf(n.info.mentions)}</p>`;
   h+=`<h3>${esc(t("kg_ties_by"))}</h3><p class="kgcounts">${KG.TYPE_ORDER.filter(ty=>by[ty]).map(ty=>`<span><svg width="18" height="8" aria-hidden="true"><line x1="1" y1="4" x2="17" y2="4" stroke="${kgCol(ty)}" stroke-width="2"${kgDash(ty)?` stroke-dasharray="${kgDash(ty)}"`:""}/></svg> ${esc(t("kg_t_"+ty))} <b>${nf(by[ty])}</b></span>`).join("")||esc(t("kg_none_shown"))}</p>`;
   const rank=v=>(v.layer==="institutional"?3e6:v.layer==="legislative"?2e6:0)+(v.nClaims||v.recs.length);
@@ -1594,7 +1594,7 @@ function netUI(){
   function kindsTxt(r){return Object.entries(r.kinds).map(([k,v])=>t("k_"+k)+" "+nf(v)).join(", ")}
   function info(n,ties){
     const nm0=nodeName(n);
-    let h=`<p class="eyebrow">${esc(kindLabel(n))}</p><h2 dir="auto" style="text-align:start">${esc(nm0)}</h2>${$("#nav-a").hidden?"":`<p><a href="#a/${encodeURIComponent(n.id)}">${esc(t("a_open"))} →</a></p>`}`;
+    let h=`<p class="eyebrow">${esc(kindLabel(n))}</p><h2 dir="auto" style="text-align:start">${esc(nm0)}</h2>${!D.hasA?"":`<p><a href="#a/${encodeURIComponent(n.id)}">${esc(t("a_open"))} →</a></p>`}`;
     if(n.info&&n.info.mentions)h+=`<p class="meta">${esc(t("mentions"))}: ${nf(n.info.mentions)}</p>`;
     const max=60;
     h+=`<h3 style="margin-top:16px">${esc(t("ties"))}</h3>`+ties.slice(0,max).map(x=>`<div class="tie k-${mainKind(x.r)}"><a href="#" data-go="${esc(x.o)}" dir="auto">${esc(nodeName(byId.get(x.o)))}</a> <span class="meta">${esc(tf("agg_n",{n:nf(x.r.n),k:kindsTxt(x.r)}))}</span> <a href="#" class="meta" data-drill="${esc(x.r.s+"\u0001"+x.r.t)}">${esc(t("drill"))}</a></div>`).join("")+
@@ -1646,7 +1646,7 @@ function netUI(){
     $("#nt-key").innerHTML=`<span class="note">${esc(t("sel_hint"))}</span><span class="note">${esc(t("map_note"))}</span>`;
     const noGeo=NS.metric!=="news"&&selIso.every(i=>!(D.gp||{})[i]);
     box.innerHTML=`<p class="eyebrow">${esc(t("lv_country"))}</p><h2 dir="auto" style="text-align:start">${esc(NS.sel.map(c=>cName(c.slice(2))).join(" · "))}</h2>`+
-      (NS.sel.length===1&&!$("#nav-a").hidden?`<p><a href="#a/${encodeURIComponent(NS.sel[0])}">${esc(t("a_open"))} →</a></p>`:"")+(noGeo||!arr.length?`<p class="note">${esc(t(NS.metric==="news"?"no_ties_c":"no_geo"))}</p>`:"")+
+      (NS.sel.length===1&&!!D.hasA?`<p><a href="#a/${encodeURIComponent(NS.sel[0])}">${esc(t("a_open"))} →</a></p>`:"")+(noGeo||!arr.length?`<p class="note">${esc(t(NS.metric==="news"?"no_ties_c":"no_geo"))}</p>`:"")+
       arr.sort((x,y)=>Math.abs(y.v)-Math.abs(x.v)).slice(0,40).map(l=>`<div class="tie"><a href="#" data-pairx="${esc(l.a+"|"+l.b)}" dir="auto">${esc(l.b==="BLOC"?"":cName(l.b))}</a> <span class="meta">${esc(NS.metric==="news"?tf("agg_n",{n:nf(l.v),k:""}).replace(" ()",""):NS.metric==="dist"?"":NS.metric==="trade"?usd(l.v):NS.metric==="war"?tf("g_deaths",{n:nf(Math.round(l.v))}):fx(l.v,NS.metric==="un"?2:0))}</span></div>`).join("");
     box.onclick=e=>{const a=e.target.closest("[data-pairx]");if(a){e.preventDefault();pairInfo(...a.dataset.pairx.split("|"))}const g=e.target.closest("[data-go]");if(g){e.preventDefault();pick(g.dataset.go)}};
     if(NS.sel.length===1){const iso=selIso[0];const at_=document.createElement("div");box.appendChild(at_);
@@ -3029,7 +3029,7 @@ function route(keepScroll){
   lastView=v;
   const sub=hashParts()[1]||"",tab=tabOf(v,sub);
   if(v==="pol"&&!sub){location.replace("#humint");return}
-  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+tab?"page":"false"));
+  document.querySelectorAll("header nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+tab?"page":"false"));
   if(!D.k){return}
   const tabs=tab?tabBar(tab,tabActive(tab,v,sub)):"";
   $("#main").innerHTML=tabs+VIEWS[v][0]();if(VIEWS[v][1])VIEWS[v][1]();
@@ -3040,6 +3040,7 @@ $("#lang").addEventListener("change",e=>{applyLang(e.target.value);resetTr();rou
 window.addEventListener("hashchange",()=>route());
 Promise.all([load("knesset.json"),load("sources.json").catch(()=>null),load("i18n.json").catch(()=>null)]).then(([k,s,tr])=>{D.k=k;D.s=s;D.t=tr;resetTr();
   applyLang(lang);route();
+  fetch("data/actors/index.json",{method:"HEAD"}).then(r=>{if(r.ok)D.hasA=true}).catch(()=>{});
   
   load("evidence.json").then(e=>{D.e=e;if((location.hash||"")==="#news"&&$("#elist"))evidence(e);if($("#kg-c")&&NET&&NS.level!=="country")kgRender()}).catch(()=>{});
 }).catch(e=>{$("#main").innerHTML=`<section class="band"><div class="wrap"><p class="note">${esc(t("loadErr",e.message))}</p></div></section>`});
