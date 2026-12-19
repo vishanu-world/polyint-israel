@@ -204,7 +204,7 @@ abbr.mt{font-size:10px;color:var(--mute);text-decoration:none;border:1px solid v
   <label class="lang" id="lang-label"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option><option value="ru" lang="ru">Русский</option><option value="ar" lang="ar">العربية</option></select></label>
 </div></header>
 <main id="main"><section class="band"><div class="wrap"><p class="note" id="loading">Loading the record…</p></div></section></main>
-<footer class="band"><div class="wrap" id="foot">POLYINT · Israel · data from the Knesset's official open-data service</div></footer>
+<footer class="band"><div class="wrap" id="foot">POLYINT · Israel · data from the Knesset's official open-data service</div><div class="wrap"><a id="wmlink" href="world-model.html">How POLYINT models the world</a></div></footer>
 
 <link rel="stylesheet" href="css/intel.css">
 <script src="js/kg.js"></script>
@@ -222,7 +222,7 @@ en:{
   nav_world:"World",nav_hop:"Investigate",nav_coverage:"Coverage",nav_sanctions:"Sanctions",nav_inst:"Institutions",nav_wactors:"Actors worldwide",nav_profile:"Profiles",nav_journeys:"Journeys",nav_overview:"Israel",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Forecasts",nav_news:"NEWS INT",nav_method:"Method",nav_g_global:"Global",nav_g_israel:"Israel in depth",nav_g_data:"Data",
   loading:"Loading the record…",
   footer:d=>`POLYINT · Israel · Knesset data exported ${d} from the Knesset's official open-data service`,
-  footer0:"POLYINT · Israel · data from the Knesset's official open-data service",
+  footer0:"POLYINT · Israel · data from the Knesset's official open-data service",wm_link:"How POLYINT models the world",
   missing:w=>`${w} arrives with the next data export from the research cluster.`,
   m_dir:"The full MK directory",m_laws:"Latest laws with each party's vote",m_coh:"Cohorts and party agreement",m_vb:"The MK-vote scorecard",
   loadErr:m=>`Could not load the data (${m}). Open this site from a web server, not from a file.`,
@@ -321,7 +321,7 @@ he:{
   nav_world:"עולם",nav_hop:"חקירה",nav_coverage:"כיסוי",nav_sanctions:"סנקציות",nav_inst:"מוסדות",nav_wactors:"שחקנים בעולם",nav_profile:"פרופילים",nav_journeys:"מסלולי חקירה",nav_overview:"ישראל",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"תחזיות",nav_news:"NEWS INT",nav_method:"שיטה",nav_g_global:"גלובלי",nav_g_israel:"ישראל לעומק",nav_g_data:"נתונים",
   loading:"טוען את הנתונים…",
   footer:d=>`POLYINT · ישראל · נתוני הכנסת יוצאו ב-${d} משירות המידע הפתוח הרשמי של הכנסת`,
-  footer0:"POLYINT · ישראל · נתונים משירות המידע הפתוח הרשמי של הכנסת",
+  footer0:"POLYINT · ישראל · נתונים משירות המידע הפתוח הרשמי של הכנסת",wm_link:"איך POLYINT ממדל את העולם (באנגלית)",
   missing:w=>`${w}: יתווסף עם ייצוא הנתונים הבא מאשכול המחקר.`,
   m_dir:"מדריך חברי הכנסת המלא",m_laws:"החוקים האחרונים והצבעת כל סיעה",m_coh:"קבוצות והסכמה בין סיעות",m_vb:"טבלת הציונים של הצבעות חברי הכנסת",
   loadErr:m=>`לא ניתן לטעון את הנתונים (${m}). יש לפתוח את האתר משרת אינטרנט, לא מקובץ.`,
@@ -420,7 +420,7 @@ ru:{
   nav_world:"Мир",nav_hop:"Расследование",nav_coverage:"Охват",nav_sanctions:"Санкции",nav_inst:"Институты",nav_wactors:"Акторы мира",nav_profile:"Профили",nav_journeys:"Маршруты",nav_overview:"Израиль",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"Прогнозы",nav_news:"NEWS INT",nav_method:"Метод",nav_g_global:"Глобально",nav_g_israel:"Израиль подробно",nav_g_data:"Данные",
   loading:"Загрузка данных…",
   footer:d=>`POLYINT · Израиль · данные Кнессета выгружены ${d} из официального сервиса открытых данных Кнессета`,
-  footer0:"POLYINT · Израиль · данные из официального сервиса открытых данных Кнессета",
+  footer0:"POLYINT · Израиль · данные из официального сервиса открытых данных Кнессета",wm_link:"Как POLYINT моделирует мир (на английском)",
   missing:w=>`${w}: появится со следующей выгрузкой данных с исследовательского кластера.`,
   m_dir:"Полный справочник депутатов",m_laws:"Последние законы и голосование каждой фракции",m_coh:"Группы и согласие фракций",m_vb:"Оценка прогнозов голосования депутатов",
   loadErr:m=>`Не удалось загрузить данные (${m}). Откройте сайт с веб-сервера, а не из файла.`,
@@ -519,7 +519,7 @@ ar:{
   nav_world:"العالم",nav_hop:"تحقيق",nav_coverage:"التغطية",nav_sanctions:"العقوبات",nav_inst:"المؤسسات",nav_wactors:"الفاعلون في العالم",nav_profile:"الملفات",nav_journeys:"مسارات التحقيق",nav_overview:"إسرائيل",nav_pol:"POL INT",nav_poll:"POLL INT",nav_forecasts:"التوقعات",nav_news:"NEWS INT",nav_method:"المنهجية",nav_g_global:"عالمي",nav_g_israel:"إسرائيل بالتفصيل",nav_g_data:"البيانات",
   loading:"جارٍ تحميل البيانات…",
   footer:d=>`POLYINT · إسرائيل · بيانات الكنيست صُدّرت في ${d} من خدمة البيانات المفتوحة الرسمية للكنيست`,
-  footer0:"POLYINT · إسرائيل · بيانات من خدمة البيانات المفتوحة الرسمية للكنيست",
+  footer0:"POLYINT · إسرائيل · بيانات من خدمة البيانات المفتوحة الرسمية للكنيست",wm_link:"كيف يصوّر POLYINT العالم (بالإنجليزية)",
   missing:w=>`${w}: يصل مع التصدير القادم للبيانات من مجموعة الحوسبة البحثية.`,
   m_dir:"الدليل الكامل لأعضاء الكنيست",m_laws:"أحدث القوانين وتصويت كل كتلة",m_coh:"المجموعات والتوافق بين الكتل",m_vb:"تقييم توقعات تصويت الأعضاء",
   loadErr:m=>`تعذّر تحميل البيانات (${m}). افتح الموقع من خادم ويب، لا من ملف.`,
@@ -2151,7 +2151,7 @@ function applyLang(l){
   $("#tagline").textContent=t("tagline");
   document.querySelectorAll("nav [data-t]").forEach(a=>a.textContent=t(a.dataset.t));
   const ld=$("#loading");if(ld)ld.textContent=t("loading");
-  $("#foot").textContent=D.k?t("footer",ltr(D.k.generated_at.slice(0,10))):t("footer0");
+  $("#foot").textContent=D.k?t("footer",ltr(D.k.generated_at.slice(0,10))):t("footer0");$("#wmlink").textContent=t("wm_link");
   try{localStorage.setItem("polyint-lang",lang)}catch(e){}
 }
 const G2_I18N={
