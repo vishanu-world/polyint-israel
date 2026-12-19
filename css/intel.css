@@ -41,7 +41,7 @@
 .px-sugg{position:absolute;inset-inline:0;top:100%;z-index:20;background:#0d1618;border:1px solid var(--pln);border-radius:6px;margin-top:2px;box-shadow:0 12px 30px #0008;max-height:340px;overflow:auto}
 .px-sugg button{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--pln);color:var(--pink);padding:8px 12px;text-align:start;cursor:pointer;font:14px Inter,system-ui,sans-serif}
 .px-sugg button:hover,.px-sugg button.on{background:var(--pac2)}.px-sugg em{color:var(--pmu);font-style:normal;font-size:12px}
-.px-feedgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}.px-feedgrid h2{font-size:22px}
+.px-feedgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.px-feedgrid h2{font-size:22px}
 .px-feed{list-style:none;padding:0;margin:0 0 10px}.px-feed li{display:grid;grid-template-columns:86px 1fr;gap:0 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .px-feed time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;grid-row:span 2}.px-feed em{grid-column:2;color:var(--mute);font-style:normal;font-size:12.5px}
 .px-wsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}

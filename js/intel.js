@@ -93,12 +93,11 @@ PX.world=function(){
      <aside id="px-side" class="px-side"><div class="px-empty">Select a country on the map, or search for one, for its trade, conflict record and actors.</div></aside></div>
   </div></section>
   <section class="band"><div class="wrap px-feedgrid">
-   <div><p class="eyebrow">Latest from the official record</p><h2>Laws passed in the Knesset</h2><div id="px-dev">${skel(4)}</div></div>
    <div><p class="eyebrow">Largest trade flows · observed</p><h2>Global trade network</h2><div id="px-flows">${skel(4)}</div></div>
    <div><p class="eyebrow">Conflict · observed</p><h2>Highest death tolls, latest year</h2><div id="px-war">${skel(4)}</div></div>
   </div></section>
   <section class="band px-ws"><div class="wrap"><p class="eyebrow">Workspaces</p><div class="px-wsgrid">
-   ${[["#overview","Israel","Parliament, parties, every MK and vote, forecasts."],["#geo","GEO INT","Trade by technology group, integration indices, bilateral and bloc views."],["#hop","Multi-hop explorer","Paths between any two entities across news and trade, each edge with its evidence."],["#research","Research","Ask a question; get the records that bear on it, with citations, contradictions and abstention."],["#network","Network","Who is tied to whom, layered by evidence class."],["#sanctions","Sanctions","Official UN, US and UK sanctions listings: who is listed, by whom, under which regime."],["#coverage","Coverage","What the data covers, how fresh it is, and what is missing."]].map(([h,a,b])=>`<a class="px-wscard" href="${h}"><b>${a}</b><span>${b}</span></a>`).join("")}
+   ${[["#geo","GEO INT","Trade by technology group, integration indices, bilateral and bloc views."],["#hop","Multi-hop explorer","Paths between any two entities across news and trade, each edge with its evidence."],["#research","Research","Ask a question; get the records that bear on it, with citations, contradictions and abstention."],["#network","Network","Who is tied to whom, layered by evidence class."],["#sanctions","Sanctions","Official UN, US and UK sanctions listings: who is listed, by whom, under which regime."],["#coverage","Coverage","What the data covers, how fresh it is, and what is missing."]].map(([h,a,b])=>`<a class="px-wscard" href="${h}"><b>${a}</b><span>${b}</span></a>`).join("")}
   </div></div></section>`;
 };
 PX.worldBind=function(){
@@ -110,7 +109,6 @@ PX.worldBind=function(){
       [num(g.trade.n),"countries with trade data",`BACI ${g.trade.first}–${g.trade.last}`],
       [num(g.conflict.n),"countries with conflict records",`UCDP ${g.conflict.first}–${g.conflict.last}`],
       [num(ev.claims),"source-checked news claims",`${num(ev.outlets)} outlets · ${Object.keys(ev.by_lang||{}).length} languages`],
-      [num(kn.mk_votes),"recorded Knesset votes",`official · updated ${ago(kn.updated)}`],
       CNT?[num(CNT.world.a),"actors recorded worldwide",`people and organisations · ${asOf()}`]:[num(ev.relations),"documented relations","news evidence"]].map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><em>${esc(c)}</em></div>`).join("");
     const draw=()=>{H.$("#px-map").innerHTML=mapSvg();H.$("#px-leg").innerHTML=legend();H.$("#px-lk").textContent=LAYERS[W.layer].k;
       document.querySelectorAll("[data-layer]").forEach(b=>b.setAttribute("aria-selected",b.dataset.layer===W.layer));
@@ -126,7 +124,7 @@ PX.worldBind=function(){
     finder(H.$("#px-q"),H.$("#px-qs"),q=>Object.entries(IN.countries).filter(([k,c])=>c.n.toLowerCase().includes(q)||k===q.toUpperCase()).slice(0,8).map(([k,c])=>[k,c.n,c.r||""]),
       iso=>{W.sel=iso;history.replaceState(null,"","#world/"+iso);draw();H.$("#px-side").scrollIntoView({block:"nearest"})});
     const dv=cv.developments||[];
-    H.$("#px-dev").innerHTML=dv.length?`<ol class="px-feed">${dv.slice(0,7).map(d=>`<li><time>${esc(day(d.when))}</time><span lang="he" dir="rtl">${esc(d.title)}</span><em>${num(d.for)} of ${num(d.n)} voting MKs for · Knesset vote ${esc(d.vote_id)}</em></li>`).join("")}</ol><a href="#overview">Israel workspace →</a>`:`<div class="px-empty">No recent laws in the published record.</div>`;
+    if(H.$("#px-dev"))H.$("#px-dev").innerHTML=dv.length?`<ol class="px-feed">${dv.slice(0,7).map(d=>`<li><time>${esc(day(d.when))}</time><span lang="he" dir="rtl">${esc(d.title)}</span><em>${num(d.for)} of ${num(d.n)} voting MKs for · Knesset vote ${esc(d.vote_id)}</em></li>`).join("")}</ol><a href="#overview">Israel workspace →</a>`:`<div class="px-empty">No recent laws in the published record.</div>`;
     const fl=IN.trade_edges.filter(e=>e.d==="x").sort((a,b)=>b.v-a.v).slice(0,7);
     H.$("#px-flows").innerHTML=`<ol class="px-feed">${fl.map(e=>`<li><time>${e.y}</time><span><a href="#world/${e.a}">${esc(cname(e.a))}</a> → <a href="#world/${e.b}">${esc(cname(e.b))}</a></span><em>${usdK(e.v)} · ${num((e.sh||0)*100,1)}% of ${esc(cname(e.a))}'s exports</em></li>`).join("")}</ol>`;
     const war=Object.entries(IN.countries).filter(([,c])=>c.vi&&c.vi.y===g.conflict.last).sort((a,b)=>b[1].vi.d-a[1].vi.d).slice(0,7);
